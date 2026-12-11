@@ -141,9 +141,11 @@ export function shareFood(id, method) {
 
 // ---------- recipient actions (no names stored, ever) ----------
 export function activeShare(s) { return s.shares.find((x) => x.method === "sms"); }
+// Recipient portal: only food from the kitchens this person chose (choice saved on their phone)
+export function sharesFor(s, kitchenIds) { return s.shares.filter((x) => x.method === "sms" && (kitchenIds || []).includes(x.kitchenId)); }
 export function itemLeft(it) { return it.total - it.reserved; }
 
-export function reserve(shareId, itemId, n, via, language) {
+export function reserve(shareId, itemId, n, via, language, saveAsMine = true) {
   let code = null;
   DB.update((s) => {
     const sh = s.shares.find((x) => x.id === shareId);
@@ -153,7 +155,7 @@ export function reserve(shareId, itemId, n, via, language) {
     code = s.nextCode++;
     s.recipients.push({ code, kitchenId: sh.kitchenId, shareId, itemId, reserved: n, language, via, collected: false, at: Date.now() });
   }, "Reservation");
-  if (code) { try { localStorage.setItem(MY_CODE_KEY, String(code)); } catch { /* ignore */ } }
+  if (code && saveAsMine) { try { localStorage.setItem(MY_CODE_KEY, String(code)); } catch { /* ignore */ } }
   return code;
 }
 export function myCode() { try { return Number(localStorage.getItem(MY_CODE_KEY)) || null; } catch { return null; } }

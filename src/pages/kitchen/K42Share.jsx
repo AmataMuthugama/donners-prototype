@@ -1,11 +1,13 @@
 // K4.2 · Share (after the receipt check). Accepted food only.
 // "Text families on our list": SMS preview in 3 languages with a real SMS count. "Serve it here tonight": no SMS.
 import { Link, Navigate } from "react-router-dom";
-import { MessageSquare, Lock, Smartphone, Store, Check, House, CircleCheck, Ticket } from "lucide-react";
+import { MessageSquare, Lock, Smartphone, Store, Check, House, CircleCheck, Ticket, UserPlus, Minus, Plus, Users } from "lucide-react";
 import { Screen, TopBar, Hero, Steps, useToast } from "../../components/Shell.jsx";
 import { useDB, fmtTime, fmtShort, toMin } from "../../core/store.js";
+import { useState } from "react";
 import { useT, translate } from "../../core/prefs.js";
-import { activeFor, kitchenById, shareFood, setShareMethod, receiptMeals, pickupsFor, markCollected } from "../../core/flow.js";
+import { Sheet } from "../../components/Shell.jsx";
+import { activeFor, kitchenById, shareFood, setShareMethod, receiptMeals, pickupsFor, markCollected, reserve, itemLeft } from "../../core/flow.js";
 import { KITCHEN_ID, KitchenNav } from "./common.jsx";
 
 // GSM-7 (plain English) fits 160 per SMS (153 per part when split); Sinhala/Tamil need Unicode: 70 (67 per part)
@@ -20,6 +22,7 @@ export default function K42Share() {
   const s = useDB();
   const t = useT();
   const toast = useToast();
+  const [walkIn, setWalkIn] = useState(false);
   // the most recent delivered donation of this kitchen (stays visible after sharing)
   const d = activeFor(s, KITCHEN_ID) || [...s.donations].reverse().find((x) => x.match?.kitchenId === KITCHEN_ID && x.status === "delivered");
   if (!d || d.status !== "delivered") return <Navigate to="/kitchen" replace />;
@@ -53,6 +56,9 @@ export default function K42Share() {
           </fieldset>
         )}
 
+        {method === "sms" && !share && (
+          <div className="note"><Users size={20} aria-hidden />{t("k42.families", { n: k.smsListSize || 50 })}</div>
+        )}
         {method === "sms" && !share && ["en", "si", "ta"].map((lang) => {
           const text = translate(lang, "sms.offer", vars);
           const info = smsInfo(text);
@@ -94,7 +100,7 @@ export default function K42Share() {
                 return (
                   <li key={r.code}>
                     <span className="code-chip" aria-label={t("k42.code", { code: r.code })}>{r.code}</span>
-                    <span className="grow small"><strong>{t(it && it.food === "rice" ? "food.rice_n" : "food.bread_n", { n: r.reserved })}</strong><br />
+                    <span className="grow small"><strong>{t((it && it.food === "rice" ? "food.rice" : "food.bread") + (r.reserved === 1 ? "_1" : "_n"), { n: r.reserved })}</strong><br />
                       <span className="muted">{t("k42.via_" + (r.via || "sms"))}</span></span>
                     {r.collected
                       ? <span className="pill success"><CircleCheck size={16} aria-hidden />{t("k42.collected")}</span>
@@ -103,6 +109,7 @@ export default function K42Share() {
                 );
               })}
             </ul>
+            <button className="btn secondary" onClick={() => setWalkIn(true)}><UserPlus size={18} aria-hidden />{t("k42.walkin")}</button>
           </section>
         )}
         {share && share.method === "serve" && (
@@ -119,6 +126,48 @@ export default function K42Share() {
         )}
       </main>
       <KitchenNav />
+      {walkIn && share && <WalkInSheet share={share} onClose={() => setWalkIn(false)} />}
     </Screen>
+  );
+}
+
+// Someone without a phone calls or walks in: kitchen staff reserve for them and tell them the code
+function WalkInSheet({ share, onClose }) {
+  const t = useT();
+  const toast = useToast();
+  const items = share.items.filter((x) => itemLeft(x) > 0);
+  const [itemId, setItemId] = useState(items[0] ? items[0].itemId : null);
+  const it = items.find((x) => x.itemId === itemId);
+  const max = it ? Math.min(share.perHousehold || 3, itemLeft(it)) : 0;
+  const [n, setN] = useState(1);
+  const count = Math.min(n, max);
+  const save = () => {
+    if (!it || count < 1) return;
+    const code = reserve(share.id, it.itemId, count, "kitchen", "si", false);
+    if (code) toast(t("k42.walkin_done", { code }));
+    onClose();
+  };
+  return (
+    <Sheet title={t("k42.walkin")} sub={t("k42.walkin_help")} onClose={onClose}>
+      {items.length === 0 ? <p style={{ margin: 0 }}>{t("sms.none_left")}</p> : (
+        <>
+          <fieldset className="radio-list">
+            <legend style={{ fontSize: "var(--fs-small)" }}>{t("r4.food")}</legend>
+            {items.map((x) => (
+              <label className="radio" key={x.itemId}><input type="radio" name="wi" checked={itemId === x.itemId} onChange={() => setItemId(x.itemId)} />
+                {t(x.food === "rice" ? "food.rice_packet" : "food.bread")} · {t("r2.left", { n: itemLeft(x) })}</label>
+            ))}
+          </fieldset>
+          <div className="stepper" role="group" aria-labelledby="wi-n">
+            <span className="label" id="wi-n">{t("r3.packets")}</span>
+            <button type="button" onClick={() => setN(Math.max(1, count - 1))} disabled={count <= 1} aria-label={t("r3.packets") + " -1"}><Minus size={20} aria-hidden /></button>
+            <output aria-live="polite">{count}</output>
+            <button type="button" onClick={() => setN(Math.min(max, count + 1))} disabled={count >= max} aria-label={t("r3.packets") + " +1"}><Plus size={20} aria-hidden /></button>
+          </div>
+          <button className="btn" onClick={save} disabled={count < 1}><Check size={20} aria-hidden />{count === 1 ? t("k42.walkin_save_1") : t("k42.walkin_save", { n: count })}</button>
+        </>
+      )}
+      <button className="btn secondary" onClick={onClose}>{t("common.close")}</button>
+    </Sheet>
   );
 }

@@ -68,7 +68,7 @@ export function StoryButton() {
   if (loc.pathname === "/") return null;
   return (
     <>
-      <button className="story-fab" onClick={() => setOpen(true)} aria-haspopup="dialog"><RouteIcon size={18} aria-hidden />Story</button>
+      <button className="story-fab" onClick={() => setOpen(true)} aria-haspopup="dialog" aria-label="Story guide" title="Story guide"><RouteIcon size={20} aria-hidden /></button>
       {open && (
         <div className="scrim" onClick={(e) => { if (e.target === e.currentTarget) setOpen(false); }}>
           <div className="sheet" role="dialog" aria-modal="true" aria-label="Story guide" tabIndex={-1}

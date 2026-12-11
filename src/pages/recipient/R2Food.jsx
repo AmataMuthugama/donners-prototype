@@ -1,14 +1,15 @@
 // R2 · Food near you (web view). Only food the kitchen ACCEPTED is shown. No names, no photos, no rankings.
 import { Link } from "react-router-dom";
-import { CircleCheck, Lock, Ticket, Inbox, Info, MapPin } from "lucide-react";
+import { CircleCheck, Lock, Inbox, Info, MapPin } from "lucide-react";
 import { NeedsButton, NeedsWarning } from "./needs.jsx";
 import { Screen, TopBar, Hero, ReadAloud } from "../../components/Shell.jsx";
 import { useDB, fmtRange } from "../../core/store.js";
-import { useT } from "../../core/prefs.js";
-import { activeShare, kitchenById, itemLeft, myReservation } from "../../core/flow.js";
+import { useT, usePrefs } from "../../core/prefs.js";
+import { RecipientNav } from "./common.jsx";
+import { sharesFor, activeShare, kitchenById, itemLeft } from "../../core/flow.js";
 
 export function foodName(t, it) { return t(it.food === "rice" ? "food.rice_packet" : "food.bread"); }
-export function foodCount(t, it, n) { return t(it.food === "rice" ? "food.rice_n" : "food.bread_n", { n }); }
+export function foodCount(t, it, n) { return t((it.food === "rice" ? "food.rice" : "food.bread") + (n === 1 ? "_1" : "_n"), { n }); }
 export function allergens(t, it) {
   return it.allergens && it.allergens.length ? it.allergens.map((a) => (a === "gluten" ? t("common.gluten") : a)).join(", ") : t("common.none");
 }
@@ -16,9 +17,10 @@ export function allergens(t, it) {
 export default function R2Food() {
   const s = useDB();
   const t = useT();
-  const share = activeShare(s);
+  const { kitchens } = usePrefs();
+  const share = sharesFor(s, kitchens)[0];
+  const elsewhere = !share && activeShare(s);
   const k = share && kitchenById(s, share.kitchenId);
-  const mine = myReservation(s);
   const time = share ? fmtRange(share.from, share.to) : "";
   const items = share ? share.items.filter((it) => it.total > 0) : [];
   const spoken = share
@@ -27,22 +29,17 @@ export default function R2Food() {
 
   return (
     <Screen>
-      <TopBar role={t("r.role")} />
+      <TopBar role={t("r.role")} back="/recipient" />
       <Hero title={t("r2.title")} sub={share ? t("r2.sub", { kitchen: k.name }) : ""}>
         <div className="row wrap"><ReadAloud text={spoken} /><NeedsButton /></div>
       </Hero>
       <main className="content" id="main">
-        {mine && !mine.collected && (
-          <Link className="card highlight role-card" to="/recipient/code">
-            <span className="ic"><Ticket aria-hidden /></span>
-            <span className="grow"><strong>{t("r4.code")}: {mine.code}</strong><br /><span className="muted small">{t("r4.title")}</span></span>
-          </Link>
-        )}
         {t.lang !== "en" && <div className="note"><Info size={20} aria-hidden />{t("common.draft_lang")}</div>}
         {!share && (
           <div className="card" style={{ justifyItems: "center", textAlign: "center" }}>
             <Inbox size={32} className="muted" aria-hidden />
             <p className="muted" style={{ margin: 0 }}>{t("r2.empty")}</p>
+            {elsewhere && <Link className="btn secondary" to="/recipient/kitchens">{t("r2.other_kitchens")}</Link>}
           </div>
         )}
         {share && <p className="row small" style={{ margin: 0, fontWeight: 600 }}><MapPin size={16} color="var(--color-brand-text)" aria-hidden />{t("r2.where", { kitchen: k.name, area: k.area })}</p>}
@@ -64,6 +61,7 @@ export default function R2Food() {
         <div className="note privacy"><Lock size={20} aria-hidden />{t("r2.privacy")}</div>
         {share && <Link className="btn" to="/recipient/reserve">{t("r2.reserve")}</Link>}
       </main>
+      <RecipientNav />
     </Screen>
   );
 }

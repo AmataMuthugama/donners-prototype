@@ -75,7 +75,7 @@ export function initialState() {
     version: 1,
     clock: { base: DEMO_START_MIN, startedAt: Date.now(), skip: 0 },
     donors: JSON.parse(JSON.stringify(DONORS)),
-    kitchens: JSON.parse(JSON.stringify(KITCHENS)).map((k) => ({ ...k, peopleTonight: k.needToday, extraPortions: 0, receivedToday: 0, extrasToday: [] })),
+    kitchens: JSON.parse(JSON.stringify(KITCHENS)).map((k) => ({ ...k, peopleTonight: k.needToday, extraPortions: 0, receivedToday: 0, extrasToday: [], smsListSize: 50 })),
     volunteers: JSON.parse(JSON.stringify(VOLUNTEERS)),
     crews: JSON.parse(JSON.stringify(CREWS)),
     missions: JSON.parse(JSON.stringify(MISSIONS)),

@@ -5,6 +5,7 @@ import { Check, Lock } from "lucide-react";
 import { Screen, TopBar, Hero, ReadAloud, useToast } from "../../components/Shell.jsx";
 import { useT } from "../../core/prefs.js";
 import { myCode, reportProblem } from "../../core/flow.js";
+import { RecipientNav } from "./common.jsx";
 
 const PROBLEMS = ["r5.p_missing", "r5.p_unsafe", "r5.p_other"];
 
@@ -48,6 +49,7 @@ export default function R5Done() {
 
         <div className="note privacy"><Lock size={20} aria-hidden />{t("r5.privacy")}</div>
       </main>
+      <RecipientNav />
     </Screen>
   );
 }

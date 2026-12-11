@@ -7,6 +7,7 @@ import { useT } from "../../core/prefs.js";
 import { myReservation, kitchenById, markCollected, releaseReservation } from "../../core/flow.js";
 import { useToast } from "../../components/Shell.jsx";
 import { foodCount } from "./R2Food.jsx";
+import { RecipientNav } from "./common.jsx";
 
 export default function R4Code() {
   const s = useDB();
@@ -24,8 +25,9 @@ export default function R4Code() {
         <TopBar role={t("r.role")} back="/recipient" />
         <main className="content" id="main">
           <div className="card"><p style={{ margin: 0 }}>{t("r4.none")}</p></div>
-          <Link className="btn" to="/recipient">{t("r2.title")}</Link>
+          <Link className="btn" to="/recipient/food">{t("r2.title")}</Link>
         </main>
+        <RecipientNav />
       </Screen>
     );
   }
@@ -60,7 +62,7 @@ export default function R4Code() {
         <button className="btn" onClick={() => { markCollected(r.code); nav("/recipient/done"); }}>{t("r4.collected")}</button>
         {!r.collected && (
           <div style={{ display: "grid", gap: 4 }}>
-            <button className="btn secondary" onClick={() => { releaseReservation(r.code); toast(t("r4.released_toast")); nav("/recipient"); }}>
+            <button className="btn secondary" onClick={() => { releaseReservation(r.code); toast(t("r4.released_toast")); nav("/recipient/food"); }}>
               <Undo2 size={18} aria-hidden />{t("r4.release")}
             </button>
             <span className="muted small">{t("r4.release_help")}</span>
@@ -68,6 +70,7 @@ export default function R4Code() {
         )}
         {t.lang !== "en" && <div className="note"><Info size={20} aria-hidden />{t("common.draft_lang")}</div>}
       </main>
+      <RecipientNav />
     </Screen>
   );
 }

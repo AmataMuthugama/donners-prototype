@@ -11,7 +11,7 @@ function load() {
   let p = {};
   try { p = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* ignore */ }
   const prefersDark = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  return { lang: p.lang || "en", theme: p.theme || (prefersDark ? "dark" : "light"), lowData: !!p.lowData, needs: Array.isArray(p.needs) ? p.needs : [] };
+  return { lang: p.lang || "en", theme: p.theme || (prefersDark ? "dark" : "light"), lowData: !!p.lowData, needs: Array.isArray(p.needs) ? p.needs : [], area: p.area || "Dehiwala", kitchens: Array.isArray(p.kitchens) ? p.kitchens : ["KI-1"] };
 }
 function apply() {
   const root = document.documentElement;

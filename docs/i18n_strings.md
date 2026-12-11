@@ -248,3 +248,27 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | r4.release_help | Someone else can have them. No problem, no penalty. | වෙනත් කෙනෙකුට ලබාගත හැක. ගැටලුවක් නැත, දඩුවමක් නැත. | வேறொருவர் பெறலாம். பிரச்சினை இல்லை, தண்டனை இல்லை. |
 | r4.released_toast | Released. Thank you, someone else can have this food now. | නිදහස් කළා. ස්තූතියි, දැන් වෙනත් කෙනෙකුට මෙම ආහාර ලැබිය හැක. | விடுவிக்கப்பட்டது. நன்றி, இப்போது வேறொருவர் இந்த உணவைப் பெறலாம். |
 | r4.collected_by_kitchen | The kitchen marked your food as collected. | ඔබේ ආහාර ලබාගත් ලෙස කුස්සිය සටහන් කළා. | உங்கள் உணவு பெறப்பட்டதாகச் சமையலகம் குறித்தது. |
+| r.nav_food | Food | ආහාර | உணவு |
+| r.nav_code | My code | මගේ කේතය | என் குறியீடு |
+| r0.title | Welcome | සාදරයෙන් පිළිගනිමු | வரவேற்கிறோம் |
+| r0.sub | Free food shared privately by kitchens near you. No name, no account. | ඔබ අසල කුස්සි පෞද්ගලිකව බෙදන නොමිලේ ආහාර. නමක් හෝ ගිණුමක් අවශ්‍ය නැත. | உங்கள் அருகிலுள்ள சமையலகங்கள் தனிப்பட்ட முறையில் பகிரும் இலவச உணவு. பெயர் இல்லை, கணக்கு இல்லை. |
+| r0.food | {n} kinds of food available tonight | අද රෑ ආහාර වර්ග {n}ක් ලබාගත හැක | இன்றிரவு {n} வகை உணவு கிடைக்கும் |
+| r0.kitchens | My kitchens and area | මගේ කුස්සි සහ ප්‍රදේශය | என் சமையலகங்கள் மற்றும் பகுதி |
+| r0.no_kitchens | No kitchens chosen yet | තවම කුස්සි තෝරා නැත | இன்னும் சமையலகங்கள் தேர்ந்தெடுக்கப்படவில்லை |
+| r0.needs_none | Nothing set | කිසිවක් සකසා නැත | எதுவும் அமைக்கப்படவில்லை |
+| r0.private | Nothing about you is stored by DONNERS. Your choices stay on this phone. | DONNERS ඔබ ගැන කිසිවක් ගබඩා නොකරයි. ඔබේ තේරීම් මෙම දුරකථනයේ පමණක් තිබේ. | DONNERS உங்களைப் பற்றி எதையும் சேமிப்பதில்லை. உங்கள் தேர்வுகள் இந்தத் தொலைபேசியில் மட்டுமே இருக்கும். |
+| r0.sms_hint | No internet? Reserve by SMS from any phone | අන්තර්ජාලය නැද්ද? ඕනෑම දුරකථනයකින් SMS මගින් වෙන් කරන්න | இணையம் இல்லையா? எந்தத் தொலைபேசியிலிருந்தும் SMS மூலம் முன்பதிவு செய்யுங்கள் |
+| rk.sub | Choose which kitchens' food you want to see. Saved only on this phone. | ඔබට පෙනිය යුතු කුස්සිවල ආහාර තෝරන්න. මෙම දුරකථනයේ පමණක් සුරැකේ. | எந்தச் சமையலகங்களின் உணவைப் பார்க்க வேண்டும் எனத் தேர்ந்தெடுக்கவும். இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும். |
+| rk.area | My area | මගේ ප්‍රදේශය | என் பகுதி |
+| rk.which | Kitchens I want food from | මට ආහාර ගත යුතු කුස්සි | நான் உணவு பெற விரும்பும் சமையலகங்கள் |
+| rk.near | near you | ඔබ අසල | உங்கள் அருகில் |
+| r2.other_kitchens | Food is shared by other kitchens. Change my kitchens | වෙනත් කුස්සි ආහාර බෙදයි. මගේ කුස්සි වෙනස් කරන්න | மற்ற சமையலகங்கள் உணவைப் பகிர்கின்றன. என் சமையலகங்களை மாற்று |
+| k42.families | Goes to the {n} families on your list, each in their own language. Everyone who replies gets their own code. | ඔබේ ලැයිස්තුවේ පවුල් {n}ට, එක් එක් අයගේ භාෂාවෙන් යවයි. පිළිතුරු දෙන සෑම කෙනෙකුටම වෙනම කේතයක් ලැබේ. | உங்கள் பட்டியலில் உள்ள {n} குடும்பங்களுக்கு, ஒவ்வொருவரின் மொழியிலும் அனுப்பப்படும். பதிலளிக்கும் ஒவ்வொருவருக்கும் தனிக் குறியீடு கிடைக்கும். |
+| k42.walkin | Reserve for someone who called or walked in | ඇමතූ හෝ පැමිණි කෙනෙකු වෙනුවෙන් වෙන් කරන්න | அழைத்த அல்லது நேரில் வந்தவருக்காக முன்பதிவு செய் |
+| k42.walkin_help | For people with no phone. Tell them the code; no name is needed. | දුරකථනයක් නැති අය සඳහා. ඔවුන්ට කේතය කියන්න; නමක් අවශ්‍ය නැත. | தொலைபேசி இல்லாதவர்களுக்கு. குறியீட்டை அவர்களிடம் சொல்லுங்கள்; பெயர் தேவையில்லை. |
+| k42.walkin_save | Reserve {n} packets | පැකට් {n}ක් වෙන් කරන්න | {n} பொதிகளை முன்பதிவு செய் |
+| k42.walkin_done | Reserved. Tell them their code: {code}. | වෙන් කළා. ඔවුන්ට කේතය කියන්න: {code}. | முன்பதிவு செய்யப்பட்டது. அவர்களின் குறியீட்டைச் சொல்லுங்கள்: {code}. |
+| food.rice_1 | 1 rice and curry packet | බත් පැකට් 1 | 1 சோறு கறி பொதி |
+| food.bread_1 | 1 bread roll | පාන් රෝල් 1 | 1 ரொட்டி ரோல் |
+| r3.reserve_1 | Reserve 1 packet | පැකට් 1ක් වෙන් කරන්න | 1 பொதியை முன்பதிவு செய் |
+| k42.walkin_save_1 | Reserve 1 packet | පැකට් 1ක් වෙන් කරන්න | 1 பொதியை முன்பதிவு செய் |

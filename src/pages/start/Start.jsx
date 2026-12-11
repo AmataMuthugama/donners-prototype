@@ -15,7 +15,7 @@ export default function Start() {
     { to: "/volunteer", icon: <Bike aria-hidden />, name: "Volunteer app", text: "Sachini and Ashan carry food on their bikes · V1–V8, G1" },
     { to: "/kitchen", icon: <ChefHat aria-hidden />, name: "Kitchen portal", text: "Hope Community Kitchen accepts, checks and shares food · K1–K5" },
     { to: "/recipient/sms", icon: <MessageSquare aria-hidden />, name: "Recipient · basic phone (SMS)", text: "Harini reserves food by text message, no app · R1" },
-    { to: "/recipient", icon: <Smartphone aria-hidden />, name: "Recipient · smartphone", text: "Reserve food privately and get a pickup code · R2–R5" },
+    { to: "/recipient", icon: <Smartphone aria-hidden />, name: "Recipient portal · smartphone", text: "No name, no login: food near you, a private pickup code · R0, R2–R5" },
     { soon: true, icon: <LayoutDashboard aria-hidden />, name: "Coordinator dashboard", text: "The organiser approves matches and handles problems · C1–C6 (Member 04)" },
   ];
   return (

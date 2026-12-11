@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronDown, Info, Moon, Sun, WifiOff, RefreshCw, CircleCheck, Volume2, Square, Clock, TriangleAlert, Check } from "lucide-react";
 import { DB, useDB } from "../core/store.js";
 import { usePrefs, setPrefs, useT, LANGS } from "../core/prefs.js";
-import { StoryPanel, StoryButton } from "./StoryGuide.jsx";
+import { StoryPanel, StoryList } from "./StoryGuide.jsx";
 
 // ---------- toast ----------
 const ToastCtx = createContext(() => {});
@@ -79,6 +79,10 @@ export function AiInfoSheet({ onClose }) {
   const t = useT();
   return (
     <Sheet title={t("ai.title")} sub={t("ai.sub")} onClose={onClose}>
+      <details className="story-in-sheet" open>
+        <summary>Story guide (for judges and testers)</summary>
+        <StoryList onGo={onClose} />
+      </details>
       <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8 }}>
         <li>{t("ai.p1")}</li><li>{t("ai.p2")}</li><li>{t("ai.p3")}</li><li>{t("ai.p4")}</li>
       </ul>
@@ -201,7 +205,7 @@ export function ReadAloud({ text }) {
 export function Screen({ children }) {
   return (
     <div className="app">
-      <div className="phone">{children}<StoryButton /></div>
+      <div className="phone">{children}</div>
       <StoryPanel />
     </div>
   );
