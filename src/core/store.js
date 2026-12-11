@@ -109,6 +109,10 @@ export function fmtShort(min) { // "7:30" style for SMS (no AM/PM, plain charact
   const h = Math.floor(min / 60), m = min % 60;
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")}`;
 }
+export function fmtRange(fromHHMM, toHHMM) { // "7:30 – 8:00 PM"
+  const a = fmtTime(toMin(fromHHMM)), b = fmtTime(toMin(toHHMM));
+  return a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)} – ${b}` : `${a} – ${b}`;
+}
 export function fmtLeft(mins) {
   if (mins <= 0) return "time is up";
   const h = Math.floor(mins / 60), m = mins % 60;

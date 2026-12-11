@@ -133,8 +133,8 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | r1.title | Basic phone | සාමාන්‍ය දුරකථනය | சாதாரண தொலைபேசி |
 | r1.sub | Reserve by SMS. No app, no internet. | SMS මගින් වෙන් කරන්න. ඇප් හෝ අන්තර්ජාලය අවශ්‍ය නැත. | SMS மூலம் முன்பதிவு. செயலியோ இணையமோ தேவையில்லை. |
 | r1.step1 | The kitchen's SMS arrives | කුස්සියේ SMS එක ලැබේ | சமையலகத்தின் SMS வருகிறது |
-| r1.step2 | Press 1, then Reply | 1 ඔබා Reply ඔබන්න | 1-ஐ அழுத்தி Reply அழுத்தவும் |
-| r1.step3 | A private code comes back | පෞද්ගලික කේතයක් ලැබේ | தனிப்பட்ட குறியீடு வருகிறது |
+| r1.step2 | Harini replies 1 | හරිනි 1 යවයි | ஹரிணி 1 அனுப்புகிறார் |
+| r1.step3 | She gets a private code | ඇයට පෞද්ගලික කේතයක් ලැබේ | அவருக்கு தனிப்பட்ட குறியீடு கிடைக்கிறது |
 | r1.no_sms | No SMS yet. The kitchen has not shared food. | තවම SMS නැත. කුස්සිය ආහාර බෙදා නැත. | இன்னும் SMS இல்லை. சமையலகம் உணவைப் பகிரவில்லை. |
 | r.role | Recipient | ලබන්නා | பெறுநர் |
 | r2.title | Food near you | ඔබ අසල ආහාර | உங்கள் அருகில் உணவு |
@@ -179,4 +179,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | r5.thanks | Thank you. Enjoy your meal. | ස්තූතියි. ආහාරය රස විඳින්න. | நன்றி. உணவை அனுபவியுங்கள். |
 | food.rice | Rice and curry | බත් සහ කරි | சோறு கறி |
 | food.rice_packet | Rice and curry packet | බත් පැකට් | சோறு கறி பொதி |
+| food.rice_n | {n} rice and curry packets | බත් පැකට් {n} | {n} சோறு கறி பொதிகள் |
+| food.bread_n | {n} bread rolls | පාන් රෝල් {n} | {n} ரொட்டி ரோல்கள் |
+| common.draft_lang | Sinhala draft · to be checked by a fluent speaker | සිංහල කෙටුම්පත · චතුර කථිකයෙකු විසින් පරීක්ෂා කළ යුතුයි | தமிழ் வரைவு · சரளமாகப் பேசுபவர் சரிபார்க்க வேண்டும் |
 | food.bread | Bread rolls | පාන් රෝල් | ரொட்டி ரோல்கள் |
