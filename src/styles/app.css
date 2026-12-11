@@ -233,3 +233,14 @@ dl { margin: 0; display: grid; gap: 6px; }
 .role-card { display: flex; gap: 12px; align-items: center; text-decoration: none; color: var(--color-text); }
 .role-card .ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--color-tint); color: var(--color-brand-text); flex: none; }
 .role-card.disabled { opacity: .55; }
+
+/* ---------- large text (200% zoom) safety: let things wrap instead of overflowing ---------- */
+.content > *, .card > *, .sheet > * { min-width: 0; }
+.stepper { flex-wrap: wrap; row-gap: 6px; }
+.stepper .label { flex: 1 1 8rem; }
+.kv { flex-wrap: wrap; }
+.kv dd { flex: 1 1 auto; }
+.btn { height: auto; padding-top: 10px; padding-bottom: 10px; text-align: center; }
+.btn-row { grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); }
+.timer { flex-wrap: wrap; }
+.hero h1, .card h3, p, span, dd, dt, label { overflow-wrap: anywhere; }

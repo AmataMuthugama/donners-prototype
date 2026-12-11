@@ -108,6 +108,8 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k5.yes | Yes, confirm receipt | ඔව්, තහවුරු කරන්න | ஆம், உறுதிப்படுத்து |
 | k5.edit | Go back and edit | ආපසු ගොස් වෙනස් කරන්න | திரும்பிச் சென்று திருத்து |
 | k5.saved_toast | Receipt saved. {name} +10 points · Dehiwala mission {n} / {target} meals. | ලැබීම සුරැකුණා. {name} +10 ලකුණු · දෙහිවල මෙහෙයුම {target}න් {n} | பெறுதல் சேமிக்கப்பட்டது. {name} +10 புள்ளிகள் · தெஹிவளை இலக்கு {n} / {target} |
+| k5.saved_pending | Receipt saved. {name} gets +10 points once both sides confirm the handover. | ලැබීම සුරැකුණා. දෙපාර්ශවයම භාරදීම තහවුරු කළ පසු {name}ට ලකුණු +10ක්. | பெறுதல் சேமிக்கப்பட்டது. இரு தரப்பும் ஒப்படைப்பை உறுதிப்படுத்தியதும் {name}-க்கு +10 புள்ளிகள். |
+| sms.how_many | How many packets? Reply 1, 2 or 3. | පැකට් කීයක් ඕනෑද? 1, 2 හෝ 3 යවන්න. | எத்தனை பொதிகள்? 1, 2 அல்லது 3 அனுப்பவும். |
 | k42.title | Share privately | පෞද්ගලිකව බෙදන්න | தனிப்பட்ட முறையில் பகிர் |
 | k42.sub | SMS to your kitchen's own list. Accepted food only. | ඔබේ කුස්සියේම ලැයිස්තුවට SMS. පිළිගත් ආහාර පමණයි. | உங்கள் சமையலகத்தின் சொந்தப் பட்டியலுக்கு SMS. ஏற்கப்பட்ட உணவு மட்டும். |
 | k42.privacy | No names, no photos. People reply 1 and get a private code. | නම් නැත, ඡායාරූප නැත. 1 යවා පෞද්ගලික කේතයක් ලබාගනී. | பெயர்கள் இல்லை, புகைப்படங்கள் இல்லை. 1 அனுப்பி தனிப்பட்ட குறியீடு பெறுவார்கள். |

@@ -104,6 +104,11 @@ export function fmtTime(min) {
   const h = Math.floor(min / 60), m = min % 60, ap = h >= 12 ? "PM" : "AM";
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${ap}`;
 }
+export function fmtShort(min) { // "7:30" style for SMS (no AM/PM, plain characters)
+  min = ((min % 1440) + 1440) % 1440;
+  const h = Math.floor(min / 60), m = min % 60;
+  return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")}`;
+}
 export function fmtLeft(mins) {
   if (mins <= 0) return "time is up";
   const h = Math.floor(mins / 60), m = mins % 60;
