@@ -5,7 +5,7 @@ import { Minus, Plus, Check } from "lucide-react";
 import { Screen, TopBar, Hero, useToast } from "../../components/Shell.jsx";
 import { useDB, nowMin, fmtTime, toMin } from "../../core/store.js";
 import { saveAvailability } from "./logic.js";
-import { useMe, VolunteerNav, VolunteerDemo } from "./common.jsx";
+import { useMe, VolunteerNav } from "./common.jsx";
 
 const VEHICLES = [["bike", "Bike"], ["car", "Car"], ["walk", "Walk"], ["bus", "Bus"]];
 const AREAS = ["Dehiwala", "Wellawatte", "Mount Lavinia", "Moratuwa", "Ratmalana"];
@@ -75,7 +75,6 @@ export default function V1Availability() {
         </div>
 
         <button className="btn" onClick={save}>Save and see missions</button>
-        <VolunteerDemo />
       </main>
       <VolunteerNav />
     </Screen>

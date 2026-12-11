@@ -4,7 +4,7 @@ import { Award, Lock, Users } from "lucide-react";
 import { Screen, TopBar, Hero } from "../../components/Shell.jsx";
 import { useDB } from "../../core/store.js";
 import { badgesFor, POINTS_RULE } from "./logic.js";
-import { useMe, VolunteerNav, VolunteerDemo } from "./common.jsx";
+import { useMe, VolunteerNav } from "./common.jsx";
 
 export default function V7Profile() {
   const s = useDB();
@@ -44,7 +44,6 @@ export default function V7Profile() {
           </section>
         )}
         <Link className="btn secondary" to="/volunteer/crews">Crew leaderboard</Link>
-        <VolunteerDemo />
       </main>
       <VolunteerNav />
     </Screen>

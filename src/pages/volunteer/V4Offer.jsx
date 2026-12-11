@@ -5,8 +5,8 @@ import { Clock, ShieldCheck, Info } from "lucide-react";
 import { Screen, TopBar, Hero, useToast } from "../../components/Shell.jsx";
 import { useDB, fmtTime, toMin } from "../../core/store.js";
 import { kitchenById } from "../../core/flow.js";
-import { acceptOffer, passOffer, currentOffer, offerSecondsLeft, title, itemCount, isHot, useDevice } from "./logic.js";
-import { useMe, VolunteerDemo } from "./common.jsx";
+import { acceptOffer, passOffer, currentOffer, offerSecondsLeft, title, itemCount, isHot } from "./logic.js";
+import { useMe, ContinueAs } from "./common.jsx";
 import { useTick, mmss } from "./tick.js";
 import { NotFound } from "./V3Details.jsx";
 
@@ -16,7 +16,6 @@ export default function V4Offer() {
   useTick();
   const s = useDB();
   const me = useMe();
-  const { fast } = useDevice();
   const { id } = useParams();
   const nav = useNavigate();
   const toast = useToast();
@@ -25,7 +24,7 @@ export default function V4Offer() {
   const d = s.donations.find((x) => x.id === id);
   const offer = d && currentOffer(d);
   const mine = offer?.volunteerId === me.id;
-  const left = mine ? offerSecondsLeft(s, offer, fast) : 0;
+  const left = mine ? offerSecondsLeft(s, offer) : 0;
 
   useEffect(() => { // E3: no reply in time -> next volunteer, no penalty
     if (mine && left <= 0 && !done.current) {
@@ -53,7 +52,7 @@ export default function V4Offer() {
           {entry?.reply === "accepted"
             ? <Link className="btn" to={`/volunteer/pickup/${id}`}>Go to pickup</Link>
             : <Link className="btn secondary" to="/volunteer">Back to missions</Link>}
-          <VolunteerDemo />
+          <ContinueAs d={d} />
         </main>
       </Screen>
     );
@@ -100,7 +99,6 @@ export default function V4Offer() {
           <button className="btn secondary" onClick={decline}>Decline</button>
           <button className="btn" onClick={accept}>Accept</button>
         </div>
-        <VolunteerDemo />
       </main>
     </Screen>
   );

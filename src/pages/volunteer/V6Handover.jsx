@@ -5,8 +5,8 @@ import { CircleAlert, CircleCheck, Award, Clock } from "lucide-react";
 import { Screen, TopBar, Hero } from "../../components/Shell.jsx";
 import { useDB } from "../../core/store.js";
 import { kitchenById, receiptTotals } from "../../core/flow.js";
-import { confirmHandover, demoKitchenCheck, POINTS_RULE } from "./logic.js";
-import { useMe, VolunteerNav, VolunteerDemo } from "./common.jsx";
+import { confirmHandover, POINTS_RULE } from "./logic.js";
+import { useMe, VolunteerNav } from "./common.jsx";
 
 export default function V6Handover() {
   const s = useDB();
@@ -60,17 +60,12 @@ export default function V6Handover() {
 
         {volDone && !kitDone && <>
           <span className="pill info"><Clock size={14} aria-hidden /> You confirmed. The kitchen is checking the food.</span>
-          <div className="demo-bar">
-            <h2>Demo only</h2>
-            <p className="small" style={{ margin: 0 }}>The kitchen does this on its own screen (K5). For a one-person demo, act as the kitchen here.</p>
-            <button className="btn secondary" onClick={() => demoKitchenCheck(id)}>Act as Hope Kitchen: receipt check</button>
-          </div>
+          <p className="muted small" style={{ margin: 0 }}>The kitchen counts what arrived on its receipt screen. This page updates by itself when they finish.</p>
         </>}
 
         {kitDone && <Receipt s={s} d={d} me={me} />}
         {!kitDone && rule}
         {kitDone && <Link className="btn" to="/volunteer/profile">Done</Link>}
-        <VolunteerDemo />
       </main>
       <VolunteerNav />
     </Screen>

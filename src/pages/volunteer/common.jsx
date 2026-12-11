@@ -1,10 +1,9 @@
 // Small pieces shared by the volunteer screens (Member 03)
 import { NavLink } from "react-router-dom";
-import { ListChecks, Clock, User, Users, TriangleAlert, Play, SkipForward } from "lucide-react";
-import { DB, useDB, fmtLeft, timerState, fmtTime, toMin, nowMin } from "../../core/store.js";
+import { ListChecks, Clock, User, Users, TriangleAlert, Smartphone } from "lucide-react";
+import { useDB, fmtLeft, timerState, fmtTime, toMin, nowMin } from "../../core/store.js";
 import { volunteerById } from "../../core/flow.js";
-import { useDevice, setMe, setFast, startVolunteerDemo, passOffer, currentOffer } from "./logic.js";
-import { useToast } from "../../components/Shell.jsx";
+import { useDevice, setMe, currentOffer } from "./logic.js";
 
 export const VOLUNTEER_IDS = ["VO-1", "VO-2", "VO-3"]; // Sachini, Ashan, Ravi (sample data)
 
@@ -39,32 +38,31 @@ export function VolunteerNav() {
   );
 }
 
-// Demo controls for testing and the video. Clearly labelled; not part of the product.
-export function VolunteerDemo() {
+// Whose phone this is. In real use each volunteer has their own phone; the prototype runs the story
+// (Sachini declines, Ashan accepts) on one screen, so the Missions screen has this one small switch.
+export function PhoneSwitch() {
   const s = useDB();
-  const { me, fast } = useDevice();
-  const toast = useToast();
-  const waiting = s.donations.find((d) => currentOffer(d));
+  const { me } = useDevice();
   return (
-    <section className="demo-bar" aria-label="Volunteer demo controls">
-      <h2>Demo controls (testing only) · clock {fmtTime(nowMin(s))}</h2>
-      <label className="row small" style={{ fontWeight: 600 }}>
-        Viewing as
-        <select className="select" style={{ minHeight: 40, width: "auto" }} value={me} onChange={(e) => setMe(e.target.value)}>
-          {VOLUNTEER_IDS.map((id) => <option key={id} value={id}>{volunteerById(s, id)?.name}</option>)}
-        </select>
-      </label>
-      <div className="grid">
-        <button className="btn secondary" onClick={() => { startVolunteerDemo(); toast("Offer DN-0142 sent to Sachini"); }}>
-          <Play size={16} aria-hidden /> Start: offer to Sachini
-        </button>
-        <button className="btn secondary" disabled={!waiting}
-          onClick={() => { const n = passOffer(waiting.id, "no_reply"); toast(n ? `No reply. Offered to ${n}` : "Nobody left. Coordinator alerted (E4)"); }}>
-          <SkipForward size={16} aria-hidden /> No reply (next)
-        </button>
-      </div>
-      <label className="switch"><input type="checkbox" checked={fast} onChange={(e) => setFast(e.target.checked)} /> Fast offer timer (10 s, spec demo)</label>
-      <label className="switch"><input type="checkbox" checked={!!s.offline} onChange={(e) => DB.setOffline(e.target.checked)} /> Offline (E6): queue changes on this device</label>
-    </section>
+    <label className="row small muted" style={{ gap: 8 }}>
+      Demo · phone of
+      <select className="select" style={{ minHeight: 40, width: "auto", padding: "4px 8px" }} value={me} onChange={(e) => setMe(e.target.value)}>
+        {VOLUNTEER_IDS.map((id) => <option key={id} value={id}>{volunteerById(s, id)?.name}</option>)}
+      </select>
+    </label>
+  );
+}
+
+// After the offer moves on (decline, no reply), offer to carry on the story as the volunteer who now has it.
+export function ContinueAs({ d }) {
+  const s = useDB();
+  const { me } = useDevice();
+  const holder = d && (currentOffer(d)?.volunteerId || (["accepted", "picked_up", "delivered"].includes(d.status) ? d.match?.volunteerId : null));
+  if (!holder || holder === me) return null;
+  const v = volunteerById(s, holder);
+  return (
+    <button className="btn secondary" onClick={() => setMe(holder)}>
+      <Smartphone size={18} aria-hidden /> Continue on {v?.name}'s phone (demo)
+    </button>
   );
 }

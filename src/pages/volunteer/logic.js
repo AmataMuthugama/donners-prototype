@@ -6,27 +6,25 @@
 //   Rescue Match: next feasible volunteers, then the crew lead), donation.alert = "ladder_exhausted" (E4).
 import { useSyncExternalStore } from "react";
 import { DB, nowMin, toMin, fmtTime } from "../../core/store.js";
-import { awardIfBoth, kitchenById, volunteerById, confirmReceipt, kitchenAccept, receiptTotals, missionProgress, HOPE } from "../../core/flow.js";
+import { awardIfBoth, kitchenById, volunteerById, receiptTotals, missionProgress, HOPE } from "../../core/flow.js";
 
 export const OFFER_MIN = 10;   // spec 6.3: wait 10 min (demo clock; "Skip 10 min" moves it)
-export const FAST_SEC = 10;    // spec 6.3: demo 10 s
 export const POINTS_RULE = "+10 when you and the kitchen both confirm the handover. Same for every mission, up to 50 a day.";
 
-// ---------- this device's settings: who am I (demo) and fast timer ----------
-const ME_KEY = "donners_vol_me_v1", FAST_KEY = "donners_vol_fast_v1";
+// ---------- this device's setting: whose phone this is (demo) ----------
+const ME_KEY = "donners_vol_me_v1";
 const subs = new Set();
 const local = (k, d) => { try { return localStorage.getItem(k) ?? d; } catch { return d; } };
-let device = { me: local(ME_KEY, "VO-1"), fast: local(FAST_KEY, "0") === "1" };
+let device = { me: local(ME_KEY, "VO-1") };
 function setDevice(patch) {
   device = { ...device, ...patch };
-  try { localStorage.setItem(ME_KEY, device.me); localStorage.setItem(FAST_KEY, device.fast ? "1" : "0"); } catch { /* ignore */ }
+  try { localStorage.setItem(ME_KEY, device.me); } catch { /* ignore */ }
   subs.forEach((fn) => fn());
 }
 export function useDevice() {
   return useSyncExternalStore((cb) => { subs.add(cb); return () => subs.delete(cb); }, () => device);
 }
 export const setMe = (id) => setDevice({ me: id });
-export const setFast = (on) => setDevice({ fast: !!on });
 
 
 // Same demo donation as the kitchen's demo (core/flow.js), built here so this folder needs no changes to core/.
@@ -93,9 +91,8 @@ export function currentOffer(d) {
   return d.status === "offered" && last && last.reply == null ? last : null;
 }
 
-// Seconds left to reply to an offer: 10 demo-clock minutes, or 10 real seconds with the fast timer.
-export function offerSecondsLeft(s, entry, fast) {
-  if (fast) return Math.ceil((entry.offeredAt + FAST_SEC * 1000 - Date.now()) / 1000);
+// Seconds left to reply to an offer: 10 minutes on the demo clock ("Skip 10 min" in the demo controls moves it).
+export function offerSecondsLeft(s, entry) {
   const c = s.clock;
   const nowSec = c.base * 60 + (Date.now() - c.startedAt) / 1000 + (c.skip || 0) * 60;
   const startMin = entry.offeredAtMin != null ? entry.offeredAtMin : nowMin(s);
@@ -185,16 +182,6 @@ export function confirmHandover(id, vId, code) {
     awardIfBoth(s, d);
   }, "Volunteer handover");
   return "ok";
-}
-
-// DEMO ONLY: act as Hope Kitchen (accept the offer if needed, then the receipt check with 2 torn rolls rejected).
-export function demoKitchenCheck(id) {
-  const d = DB.get().donations.find((x) => x.id === id);
-  if (!d) return;
-  if (d.match.kitchenReply !== "accepted") kitchenAccept(id);
-  confirmReceipt(id, d.items.map((it) => it.category === "bakery"
-    ? { itemId: it.id, accepted: it.qty - 2, rejected: 2, reason: "Bag torn" }
-    : { itemId: it.id, accepted: it.qty, rejected: 0, reason: "" }));
 }
 
 // DEMO ONLY: the story from spec step 3-4. Food check passed, Rescue Match approved, offer goes to Sachini.

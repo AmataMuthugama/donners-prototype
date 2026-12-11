@@ -5,7 +5,7 @@ import { MapPin, Lock, Phone } from "lucide-react";
 import { Screen, TopBar, Hero, useToast } from "../../components/Shell.jsx";
 import { useDB, fmtTime, toMin } from "../../core/store.js";
 import { confirmPickup, isHot, donorOf } from "./logic.js";
-import { useMe, Timer, VolunteerDemo } from "./common.jsx";
+import { useMe, Timer } from "./common.jsx";
 
 function checklist(d) {
   const list = d.items.map((i) => [`count-${i.id}`, `${i.qty} ${i.name.toLowerCase()} counted`]);
@@ -66,7 +66,6 @@ export default function V5Pickup() {
           <p className="muted small" style={{ margin: 0 }} aria-live="polite">{all ? "All checked." : `Tick all ${list.length} to continue.`}</p>
           <button className="btn" disabled={!all} onClick={go}>Picked up, go to the kitchen</button>
         </>}
-        <VolunteerDemo />
       </main>
     </Screen>
   );
