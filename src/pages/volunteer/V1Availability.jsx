@@ -21,7 +21,8 @@ export default function V1Availability() {
   const set = (patch) => setF({ ...form, ...patch });
 
   const start = Math.ceil((nowMin(s) + 30) / 30) * 30;
-  const options = Array.from({ length: 10 }, (_, i) => hhmm(start + i * 30));
+  // Same evening only (up to 11:30 PM): times after midnight would read as early morning
+  const options = Array.from({ length: 10 }, (_, i) => start + i * 30).filter((m) => m <= 23 * 60 + 30).map(hhmm);
   if (!options.includes(form.freeUntil)) options.unshift(form.freeUntil);
 
   const save = () => {

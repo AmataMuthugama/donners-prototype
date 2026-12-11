@@ -4,7 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { CircleAlert, CircleCheck, Award, Clock, ArrowRight } from "lucide-react";
 import { Screen, TopBar, Hero } from "../../components/Shell.jsx";
 import { useDB } from "../../core/store.js";
-import { kitchenById, receiptTotals } from "../../core/flow.js";
+import { kitchenById, receiptTotals, HOPE } from "../../core/flow.js";
 import { confirmHandover, POINTS_RULE } from "./logic.js";
 import { useMe, VolunteerNav } from "./common.jsx";
 
@@ -72,9 +72,11 @@ export default function V6Handover() {
             </li>
           </ol>
           <p className="muted small" style={{ margin: 0 }}>This page updates by itself when the kitchen finishes, even in another tab.</p>
-          <Link className="btn secondary" to={kitAccepted ? "/kitchen/receipt" : `/kitchen/offer/${d.id}`}>
-            {kitAccepted ? "Open the kitchen's receipt check (demo)" : "Open the kitchen's offer (demo)"} <ArrowRight size={18} aria-hidden />
-          </Link>
+          {k?.id === HOPE
+            ? <Link className="btn secondary" to={kitAccepted ? "/kitchen/receipt" : `/kitchen/offer/${d.id}`}>
+                {kitAccepted ? "Open the kitchen's receipt check (demo)" : "Open the kitchen's offer (demo)"} <ArrowRight size={18} aria-hidden />
+              </Link>
+            : <p className="muted small" style={{ margin: 0 }}>In this prototype only Hope Kitchen has a kitchen portal, so {k?.name}'s confirmation is not shown. Points come when they confirm.</p>}
         </>}
 
         {kitDone && <Receipt s={s} d={d} me={me} />}

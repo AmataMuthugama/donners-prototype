@@ -78,11 +78,11 @@ export function fits(s, v, d) {
   const pickupAt = Math.max(nowMin(s) + toPickup, toMin(d.pickup.from));
   const arrive = pickupAt + toKitchen;
   const why = [];
-  if (pickupAt > toMin(d.pickup.to)) why.push("you can't reach the pickup in time");
-  if (toMin(v.freeUntil) < arrive) why.push("they end after you are free");
-  if (loadKg(d) > v.capacityKg) why.push(v.vehicle === "car" ? "the load is too heavy" : "they need a car");
-  if (isHot(d) && !v.insulatedBag) why.push("they need an insulated bag");
-  if (arrive > toMin(d.safeBy) - 15) why.push("they can't reach the kitchen in time");
+  if (pickupAt > toMin(d.pickup.to)) why.push(`You can't reach the pickup before it closes at ${fmtTime(toMin(d.pickup.to))}`);
+  if (toMin(v.freeUntil) < arrive) why.push(`It ends after you are free: you'd reach the kitchen at ${fmtTime(arrive)}, you're free until ${fmtTime(toMin(v.freeUntil))}`);
+  if (loadKg(d) > v.capacityKg) why.push(`${v.vehicle === "car" ? "Too heavy" : "Needs a car"}: the load is about ${loadKg(d)} kg and you can carry ${v.capacityKg} kg`);
+  if (isHot(d) && !v.insulatedBag) why.push("Needs an insulated bag to keep the hot food hot");
+  if (arrive > toMin(d.safeBy) - 15) why.push(`You can't reach the kitchen 15 minutes before the safe-by time (${fmtTime(toMin(d.safeBy))})`);
   return { ok: why.length === 0, why, toPickup, toKitchen, pickupAt, arrive };
 }
 
@@ -105,10 +105,11 @@ export function feed(s, vId) {
   const open = s.donations.filter((d) => OPEN.includes(d.status) && d.alert !== "ladder_exhausted");
   const offers = open.filter((d) => currentOffer(d)?.volunteerId === vId);
   const unassigned = open.filter((d) => !currentOffer(d) && !d.match?.volunteerId);
-  const hidden = unassigned.filter((d) => !fits(s, v, d).ok);
-  const hiddenWhy = [...new Set(hidden.flatMap((d) => fits(s, v, d).why))];
+  const checked = unassigned.map((d) => ({ d, f: fits(s, v, d) }));
+  const canTake = checked.filter((x) => x.f.ok);
+  const noFit = checked.filter((x) => !x.f.ok);
   const active = s.donations.filter((d) => d.match?.volunteerId === vId && ["accepted", "picked_up"].includes(d.status));
-  return { offers, active, hiddenCount: hidden.length, hiddenWhy };
+  return { offers, active, canTake, noFit };
 }
 
 // ---------- actions ----------
@@ -126,6 +127,22 @@ export function acceptOffer(id, vId) {
     d.match.volunteerId = vId;
     d.log.push({ at: Date.now(), who: volunteerById(s, vId).name, what: "Accepted the mission" });
   }, "Volunteer accepted");
+}
+
+// V3: take an open mission that fits (nobody was offered it yet)
+export function takeMission(id, vId) {
+  let ok = false;
+  DB.update((s) => {
+    const d = s.donations.find((x) => x.id === id);
+    const v = volunteerById(s, vId);
+    if (!d || !OPEN.includes(d.status) || currentOffer(d) || d.match?.volunteerId || !fits(s, v, d).ok) return;
+    d.ladder = [...(d.ladder || []), { volunteerId: vId, offeredAt: Date.now(), offeredAtMin: nowMin(s), reply: "accepted", repliedAt: Date.now(), self: true }];
+    d.status = "accepted";
+    d.match.volunteerId = vId;
+    d.log.push({ at: Date.now(), who: v.name, what: "Took the open mission" });
+    ok = true;
+  }, "Volunteer took an open mission");
+  return ok;
 }
 
 // Decline or no reply. Spec 6.3: next feasible volunteer -> crew lead -> kitchen collects / partner pickup -> coordinator alert.
@@ -187,7 +204,7 @@ export function confirmHandover(id, vId, code) {
 // DEMO ONLY: the story from spec step 3-4. Food check passed, Rescue Match approved, offer goes to Sachini.
 export function startVolunteerDemo() {
   DB.update((s) => {
-    s.donations = s.donations.filter((d) => !["DN-0142", "DN-0143", "DN-0144"].includes(d.id));
+    s.donations = s.donations.filter((d) => !["DN-0142", "DN-0143", "DN-0144", "DN-0145", "DN-0146", "DN-0147"].includes(d.id));
     s.clock = { base: 19 * 60, startedAt: Date.now(), skip: 0 };
     s.shares = []; s.recipients = []; s.smsLog = []; s.nextCode = 58;
     const d = demoDonation(s);
@@ -198,15 +215,28 @@ export function startVolunteerDemo() {
     d.handover = { volunteerAt: null, kitchenAt: null };
     d.log = [{ at: Date.now(), who: "Coordinator", what: "Approved Rescue Match: Hope Kitchen + Sachini" }];
     s.donations.push(d);
-    // Two open missions that need a car or run too late, so the feed can show "hidden" honestly
-    const extra = (id, name, category, qty, unit, kitchenId, from, to, loadKgValue, safeBy) => ({
-      id, donorId: "DO-7", createdAt: Date.now(), items: [{ id: "IT-1", name, category, qty, unit, packaging: "Sealed", holding: "room", allergens: [] }],
-      pickup: { address: "(sample)", area: "Dehiwala, near the junction", from, to, contact: "Kasun", method: "call" },
-      loadKg: loadKgValue, status: "matched", safeBy, match: { kitchenId, volunteerId: null, kitchenReply: null }, ladder: [],
+    // Open missions (sample data) so the feed is never empty: 3 that fit Sachini and Ashan, 2 that don't.
+    // They go to kitchens other than Hope Kitchen, so the kitchen portal's story stays the same.
+    const open = (id, donorId, area, item, kitchenId, from, to, kg, safeBy, code) => ({
+      id, donorId, createdAt: Date.now(),
+      items: [{ id: "IT-1", packaging: "Sealed", allergens: [], holding: "room", ...item }],
+      pickup: { address: `${s.donors.find((x) => x.id === donorId)?.business}, ${area} (sample address)`, area, from, to,
+        contact: s.donors.find((x) => x.id === donorId)?.name.split(" ")[0], method: "call" },
+      loadKg: kg, status: "matched", safeBy, handoverCode: code,
+      match: { kitchenId, volunteerId: null, kitchenReply: null }, ladder: [],
       handover: {}, pickupCheck: {}, receipt: [], log: [{ at: Date.now(), who: "Sample", what: "Open mission (sample data)" }],
     });
-    s.donations.push(extra("DN-0143", "Dry rations", "dry", 30, "packs", "KI-2", "19:30", "20:30", 35, "23:59"));
-    s.donations.push(extra("DN-0144", "Bread and buns", "bakery", 15, "pieces", "KI-3", "21:30", "22:00", 2, "23:59"));
+    s.donations.push(open("DN-0145", "DO-2", "Mount Lavinia, near the station",
+      { name: "Bread and buns", category: "bakery", qty: 30, unit: "pieces", allergens: ["gluten"] }, "KI-4", "19:45", "20:45", 3, "23:00", "3816"));
+    s.donations.push(open("DN-0146", "DO-3", "Wellawatte, Galle Road",
+      { name: "Packed biscuits", category: "packaged", qty: 20, unit: "packs", allergens: ["gluten", "milk"] }, "KI-3", "20:00", "21:00", 4, "23:59", "5092"));
+    s.donations.push(open("DN-0147", "DO-4", "Mount Lavinia, beach side",
+      { name: "Vegetable fried rice", category: "cooked", qty: 20, unit: "portions", holding: "hot", tempC: 63, tempMeasured: true, holdingSince: "19:40" },
+      "KI-4", "19:50", "20:30", 6, "21:40", "7240"));
+    s.donations.push(open("DN-0143", "DO-7", "Dehiwala, near the junction",
+      { name: "Dry rations", category: "dry", qty: 30, unit: "packs" }, "KI-2", "19:30", "20:30", 35, "23:59", "2468"));
+    s.donations.push(open("DN-0144", "DO-7", "Dehiwala, near the junction",
+      { name: "Bread and buns", category: "bakery", qty: 15, unit: "pieces", allergens: ["gluten"] }, "KI-3", "21:30", "22:00", 2, "23:59", "1357"));
   }, "Demo: volunteer offer");
   setMe("VO-1");
 }
