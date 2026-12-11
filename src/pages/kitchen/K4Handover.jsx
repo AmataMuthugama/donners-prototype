@@ -18,6 +18,7 @@ export default function K4Handover() {
   const crew = v && s.crews.find((c) => c.id === v.crewId);
   const left = minsLeft(s, d);
   const picked = d.status === "picked_up" || !!d.handover?.volunteerAt;
+  const arrived = !!d.handover?.volunteerAt; // the volunteer typed the code on V6, so they are at the kitchen
   const arriveText = d.match.arriveAt ? fmtTime(toMin(d.match.arriveAt)) : fmtTime((picked && d.pickedUpAt ? pickedMin(d.pickedUpAt) : nowMin(s) + 10) + TRAVEL_MIN);
   const share = d.shareMethod || "sms";
   const kitchenShort = s.kitchens.find((x) => x.id === KITCHEN_ID)?.short || "";
@@ -25,8 +26,8 @@ export default function K4Handover() {
   return (
     <Screen>
       <TopBar role={t("k.role")} back="/kitchen" />
-      <Hero title={v ? t("k4.on_way", { name: v.name }) : t("k4.waiting")}
-        sub={v ? `${crew ? crew.name + " · " : ""}${t("k4.arrives", { time: arriveText })}` : ""}>
+      <Hero title={v ? t(arrived ? "k4.here" : "k4.on_way", { name: v.name }) : t("k4.waiting")}
+        sub={v ? `${crew ? crew.name + " · " : ""}${arrived ? t("k4.here_sub") : t("k4.arrives", { time: arriveText })}` : ""}>
         <HeroTimer safeBy={safeByLabel(d)} left={fmtLeft(left)} state={timerState(left)} />
         <Steps current={2} />
       </Hero>
@@ -44,11 +45,11 @@ export default function K4Handover() {
                 <span className="dot">{picked ? <CircleCheck size={18} aria-hidden /> : <Store size={18} aria-hidden />}</span>
                 {t("k4.picked")}<span className="when">{picked ? d.pickedUpAt || "✓" : "…"}</span>
               </li>
-              <li className={picked ? "now" : "next"}>
-                <span className="dot"><Bike size={18} aria-hidden /></span>{t("k4.on_way_step")}<span className="when">{picked ? "Now" : ""}</span>
+              <li className={arrived ? "" : picked ? "now" : "next"}>
+                <span className="dot">{arrived ? <CircleCheck size={18} aria-hidden /> : <Bike size={18} aria-hidden />}</span>{t("k4.on_way_step")}<span className="when">{arrived ? "✓" : picked ? t("k4.now") : ""}</span>
               </li>
-              <li className="next">
-                <span className="dot"><MapPin size={18} aria-hidden /></span>{t("k4.arrives_at", { kitchen: kitchenShort })}<span className="when">~{arriveText}</span>
+              <li className={arrived ? "now" : "next"}>
+                <span className="dot"><MapPin size={18} aria-hidden /></span>{t("k4.arrives_at", { kitchen: kitchenShort })}<span className="when">{arrived ? t("k4.now") : "~" + arriveText}</span>
               </li>
             </ol>
           </section>

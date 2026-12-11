@@ -233,6 +233,19 @@ export const DEMO = {
     }, "Demo: volunteer entered code");
   },
   skip10() { DB.update((s) => { s.clock.skip = (s.clock.skip || 0) + 10; }, "Demo: skip 10 min"); },
+  // Test set-ups (usability sessions): jump straight to the start of a task
+  readyForReceipt() {
+    DEMO.kitchenOffer(); kitchenAccept("DN-0142"); DEMO.pickedUp(); DEMO.volunteerCode();
+  },
+  readyForRecipients() {
+    DEMO.readyForReceipt();
+    const d = DB.get().donations.find((x) => x.id === "DN-0142");
+    confirmReceipt(d.id, d.items.map((it, i) => (i === 1
+      ? { itemId: it.id, accepted: it.qty - 2, rejected: 2, reason: "Packaging damaged (bag torn)" }
+      : { itemId: it.id, accepted: it.qty, rejected: 0, reason: "" })));
+    setShareMethod(d.id, "sms"); shareFood(d.id, "sms");
+    try { localStorage.removeItem("donners_my_code_v1"); } catch { /* ignore */ }
+  },
 };
 
 // ---------- added 11 Dec evening ----------

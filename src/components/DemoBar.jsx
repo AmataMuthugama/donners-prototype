@@ -16,6 +16,12 @@ export default function DemoBar() {
         <button className="btn secondary" onClick={() => run(DEMO.volunteerCode, "Ashan entered the handover code")}>3 · Ashan enters code</button>
         <button className="btn secondary" onClick={() => run(DEMO.skip10, "Clock moved 10 minutes")}>Skip 10 min</button>
       </div>
+      <h2>Test set-ups (one tap, starts fresh) · for usability sessions</h2>
+      <div className="grid">
+        <button className="btn secondary" onClick={() => { DB.reset(); run(DEMO.kitchenOffer, "Ready: new offer waiting at Hope Kitchen (T4 part 1)"); }}>T4a · Kitchen: new offer</button>
+        <button className="btn secondary" onClick={() => { DB.reset(); run(DEMO.readyForReceipt, "Ready: food arrived, receipt check waiting (T4 part 2)"); }}>T4b · Kitchen: receipt check</button>
+        <button className="btn secondary" onClick={() => { DB.reset(); run(DEMO.readyForRecipients, "Ready: food shared by SMS (T5)"); }}>T5 · Recipient: food shared</button>
+      </div>
       <label className="switch">
         <input type="checkbox" checked={!!s.offline} onChange={(e) => DB.setOffline(e.target.checked)} />
         Offline (E6): queue changes on this device

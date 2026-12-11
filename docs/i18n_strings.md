@@ -299,3 +299,6 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | s0.fictional | All names and places are fictional. | සියලු නම් සහ ස්ථාන කල්පිතයි. | எல்லாப் பெயர்களும் இடங்களும் கற்பனையானவை. |
 | s0.demo | Show demo controls (for testing and the video) | ඩෙමෝ පාලන පෙන්වන්න (පරීක්ෂණ සහ වීඩියෝව සඳහා) | டெமோ கட்டுப்பாடுகளைக் காட்டு (சோதனை மற்றும் வீடியோவுக்கு) |
 | k2.measured | measured | මැන ඇත | அளக்கப்பட்டது |
+| k4.here | {name} (volunteer) is here | {name} (ස්වේච්ඡා සේවක) පැමිණ ඇත | {name} (தன்னார்வலர்) வந்துவிட்டார் |
+| k4.here_sub | Check the food together, then do the receipt check. | ආහාර එකට පරීක්ෂා කර, ලැබීම තහවුරු කරන්න. | உணவை ஒன்றாகச் சரிபார்த்து, பெறுதலை உறுதிப்படுத்துங்கள். |
+| k4.now | Now | දැන් | இப்போது |

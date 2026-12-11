@@ -291,7 +291,10 @@
   "s0.reset": "Reset demo",
   "s0.fictional": "All names and places are fictional.",
   "s0.demo": "Show demo controls (for testing and the video)",
-  "k2.measured": "measured"
+  "k2.measured": "measured",
+  "k4.here": "{name} (volunteer) is here",
+  "k4.here_sub": "Check the food together, then do the receipt check.",
+  "k4.now": "Now"
  },
  "si": {
   "common.roles": "භූමිකා",
@@ -585,7 +588,10 @@
   "s0.reset": "ඩෙමෝව නැවත අරඹන්න",
   "s0.fictional": "සියලු නම් සහ ස්ථාන කල්පිතයි.",
   "s0.demo": "ඩෙමෝ පාලන පෙන්වන්න (පරීක්ෂණ සහ වීඩියෝව සඳහා)",
-  "k2.measured": "මැන ඇත"
+  "k2.measured": "මැන ඇත",
+  "k4.here": "{name} (ස්වේච්ඡා සේවක) පැමිණ ඇත",
+  "k4.here_sub": "ආහාර එකට පරීක්ෂා කර, ලැබීම තහවුරු කරන්න.",
+  "k4.now": "දැන්"
  },
  "ta": {
   "common.roles": "பாத்திரங்கள்",
@@ -879,6 +885,9 @@
   "s0.reset": "டெமோவை மீட்டமை",
   "s0.fictional": "எல்லாப் பெயர்களும் இடங்களும் கற்பனையானவை.",
   "s0.demo": "டெமோ கட்டுப்பாடுகளைக் காட்டு (சோதனை மற்றும் வீடியோவுக்கு)",
-  "k2.measured": "அளக்கப்பட்டது"
+  "k2.measured": "அளக்கப்பட்டது",
+  "k4.here": "{name} (தன்னார்வலர்) வந்துவிட்டார்",
+  "k4.here_sub": "உணவை ஒன்றாகச் சரிபார்த்து, பெறுதலை உறுதிப்படுத்துங்கள்.",
+  "k4.now": "இப்போது"
  }
 }
