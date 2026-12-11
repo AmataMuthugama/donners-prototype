@@ -2,6 +2,7 @@
 import { NavLink } from "react-router-dom";
 import { House, Package, Users, Clock, TriangleAlert } from "lucide-react";
 import { useT } from "../../core/prefs.js";
+import { useToast } from "../../components/Shell.jsx";
 import { fmtTime, fmtLeft, timerState, toMin } from "../../core/store.js";
 
 export const KITCHEN_ID = "KI-1"; // Hope Community Kitchen (sample data)
@@ -26,11 +27,14 @@ export function Timer({ d, left }) {
 
 export function KitchenNav() {
   const t = useT();
+  const toast = useToast();
   return (
     <nav className="bottom-nav" aria-label="Kitchen">
       <NavLink to="/kitchen" end><House size={22} aria-hidden />{t("k.nav_home")}</NavLink>
       <NavLink to="/kitchen/handover"><Package size={22} aria-hidden />{t("k.nav_offers")}</NavLink>
-      <a href="./volunteer/g1-missions.html"><Users size={22} aria-hidden />{t("k.nav_community")}</a>
+      <button type="button" className="nav-btn" onClick={() => toast(t("k.community_soon"), <Users size={22} aria-hidden />)}>
+        <Users size={22} aria-hidden />{t("k.nav_community")}
+      </button>
     </nav>
   );
 }

@@ -52,6 +52,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k4.arrives_at | Arrives at {kitchen} | {kitchen} වෙත පැමිණේ | {kitchen}-க்கு வருகிறது |
 | k.hot | Hot | උණුසුම් | சூடு |
 | k.chilled | Chilled | ශීතල | குளிர் |
+| k.community_soon | Community missions (G1) open from the Volunteer section, built by Member 03. | ප්‍රජා මෙහෙයුම් (G1) ස්වේච්ඡා කොටසින් විවෘත වේ. | சமூக இலக்குகள் (G1) தன்னார்வலர் பகுதியில் திறக்கும். |
 | k.nav_home | Home | මුල් පිටුව | முகப்பு |
 | k.nav_offers | Offers | යෝජනා | வழங்கல்கள் |
 | k.nav_community | Community | ප්‍රජාව | சமூகம் |

@@ -183,6 +183,7 @@ dl { margin: 0; display: grid; gap: 6px; }
 /* ---------- bottom nav ---------- */
 .bottom-nav { position: sticky; bottom: 0; display: grid; grid-template-columns: repeat(3, 1fr); background: var(--color-surface); border-top: 1px solid var(--color-border); z-index: 10; }
 .bottom-nav a { min-height: 60px; display: grid; place-items: center; align-content: center; gap: 2px; color: var(--color-muted); text-decoration: none; font-size: var(--fs-small); }
+.bottom-nav .nav-btn { min-height: 60px; display: grid; place-items: center; align-content: center; gap: 2px; color: var(--color-muted); background: none; border: 0; font-size: var(--fs-small); cursor: pointer; }
 .bottom-nav a[aria-current="page"] { color: var(--color-brand-text); font-weight: 700; }
 
 /* ---------- sheet, toast, offline banner ---------- */
