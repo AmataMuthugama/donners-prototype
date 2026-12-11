@@ -101,7 +101,10 @@ export function confirmReceipt(id, rows) {
     const { accepted, rejected } = receiptTotals(d);
     const rm = receiptMeals(d);
     k.receivedToday = (k.receivedToday || 0) + rm.meals; // meals only
-    k.extrasToday = [...(k.extrasToday || []), ...rm.extras];
+    // Same food twice in one night = one line with the total (found in test 11 Dec)
+    const ex = (k.extrasToday || []).map((x) => ({ ...x }));
+    rm.extras.forEach((e) => { const f = ex.find((x) => x.name === e.name); if (f) f.qty += e.qty; else ex.push({ ...e }); });
+    k.extrasToday = ex;
     d.log.push({ at: Date.now(), who: k.name, what: `Receipt check: ${accepted} accepted, ${rejected} rejected` });
     result = { accepted, rejected, points: awardIfBoth(s, d) };
   }, "Receipt check");
@@ -204,9 +207,15 @@ function demoDonation(s) {
   };
 }
 
+// Restarting the demo story starts a new night for the kitchens (found in test 11 Dec: meals piled up to "125 of 40")
+export function newNight(s) {
+  s.kitchens.forEach((k) => { k.receivedToday = 0; k.extrasToday = []; });
+}
+
 export const DEMO = {
   kitchenOffer() {
     DB.update((s) => {
+      newNight(s);
       s.donations = s.donations.filter((d) => d.id !== "DN-0142");
       s.donations.push(demoDonation(s));
       s.shares = []; s.recipients = []; s.smsLog = []; s.nextCode = 58;

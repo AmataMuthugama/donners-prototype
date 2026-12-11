@@ -6,7 +6,7 @@
 //   Rescue Match: next feasible volunteers, then the crew lead), donation.alert = "ladder_exhausted" (E4).
 import { useSyncExternalStore } from "react";
 import { DB, nowMin, toMin, fmtTime } from "../../core/store.js";
-import { awardIfBoth, kitchenById, volunteerById, receiptTotals, missionProgress, HOPE } from "../../core/flow.js";
+import { awardIfBoth, kitchenById, volunteerById, receiptTotals, missionProgress, HOPE, newNight } from "../../core/flow.js";
 
 export const OFFER_MIN = 10;   // spec 6.3: wait 10 min (demo clock; "Skip 10 min" moves it)
 export const POINTS_RULE = "+10 when you and the kitchen both confirm the handover. Same for every mission, up to 50 a day.";
@@ -207,6 +207,7 @@ export function startVolunteerDemo() {
     s.donations = s.donations.filter((d) => !["DN-0142", "DN-0143", "DN-0144", "DN-0145", "DN-0146", "DN-0147"].includes(d.id));
     s.clock = { base: 19 * 60, startedAt: Date.now(), skip: 0 };
     s.shares = []; s.recipients = []; s.smsLog = []; s.nextCode = 58;
+    newNight(s); // added by Member 02 (11 Dec test): kitchen counts start fresh when the story restarts
     const d = demoDonation(s);
     d.status = "offered";
     d.match.volunteerId = "VO-1";
