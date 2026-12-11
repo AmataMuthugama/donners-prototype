@@ -149,23 +149,38 @@ export function sharesFor(s, kitchenIds) { return s.shares.filter((x) => x.metho
 export function itemLeft(it) { return it.total - it.reserved; }
 
 export function reserve(shareId, itemId, n, via, language, saveAsMine = true) {
+  return reserveMany(shareId, [{ itemId, n }], via, language, saveAsMine);
+}
+// One family can take more than one food (tester R-01, 11 Dec): one code, one row per food.
+export function reserveMany(shareId, picks, via, language, saveAsMine = true) {
   let code = null;
+  const wanted = picks.filter((p) => p.n > 0);
+  if (!wanted.length) return null;
   DB.update((s) => {
     const sh = s.shares.find((x) => x.id === shareId);
-    const it = sh && sh.items.find((x) => x.itemId === itemId);
-    if (!it || itemLeft(it) < n) return;
-    it.reserved += n;
+    if (!sh) return;
+    const items = wanted.map((p) => ({ p, it: sh.items.find((x) => x.itemId === p.itemId) }));
+    if (items.some(({ p, it }) => !it || itemLeft(it) < p.n)) return;
     code = s.nextCode++;
-    s.recipients.push({ code, kitchenId: sh.kitchenId, shareId, itemId, reserved: n, language, via, collected: false, at: Date.now() });
+    items.forEach(({ p, it }) => {
+      it.reserved += p.n;
+      s.recipients.push({ code, kitchenId: sh.kitchenId, shareId, itemId: it.itemId, reserved: p.n, language, via, collected: false, at: Date.now() });
+    });
   }, "Reservation");
   if (code && saveAsMine) { try { localStorage.setItem(MY_CODE_KEY, String(code)); } catch { /* ignore */ } }
   return code;
 }
 export function myCode() { try { return Number(localStorage.getItem(MY_CODE_KEY)) || null; } catch { return null; } }
 export function myReservation(s) { const c = myCode(); return c ? s.recipients.find((r) => r.code === c) : null; }
+export function myRows(s) { const c = myCode(); return c ? s.recipients.filter((r) => r.code === c) : []; }
 
 export function markCollected(code) {
-  DB.update((s) => { const r = s.recipients.find((x) => x.code === code); if (r) r.collected = true; }, "Collected");
+  DB.update((s) => { s.recipients.filter((x) => x.code === code).forEach((r) => { r.collected = true; }); }, "Collected");
+}
+// R5 "Yes, I got it": the pickup is finished, so the code leaves this phone (tester R-01, 11 Dec)
+export function confirmReceived(code) {
+  DB.update((s) => { s.recipients.filter((x) => x.code === code).forEach((r) => { r.collected = true; r.received = true; }); }, "Recipient confirmed");
+  try { if (Number(localStorage.getItem(MY_CODE_KEY)) === code) localStorage.removeItem(MY_CODE_KEY); } catch { /* ignore */ }
 }
 export function reportProblem(code, reason) {
   DB.update((s) => { s.reports.push({ at: Date.now(), code, reason, seenBy: "coordinator only" }); }, "Private report");
@@ -262,19 +277,28 @@ export const DEMO = {
 // R4: "Can't come? Release my packets" - the food goes back to the list for someone else
 export function releaseReservation(code) {
   DB.update((s) => {
-    const r = s.recipients.find((x) => x.code === code);
-    if (!r || r.collected || r.released) return;
-    const sh = s.shares.find((x) => x.id === r.shareId);
-    const it = sh && sh.items.find((x) => x.itemId === r.itemId);
-    if (it) it.reserved = Math.max(0, it.reserved - r.reserved);
-    r.released = true;
+    s.recipients.filter((x) => x.code === code && !x.collected && !x.released).forEach((r) => {
+      const sh = s.shares.find((x) => x.id === r.shareId);
+      const it = sh && sh.items.find((x) => x.itemId === r.itemId);
+      if (it) it.reserved = Math.max(0, it.reserved - r.reserved);
+      r.released = true;
+    });
   }, "Released reservation");
   try { if (Number(localStorage.getItem("donners_my_code_v1")) === code) localStorage.removeItem("donners_my_code_v1"); } catch { /* ignore */ }
 }
 
 // Kitchen side of the pickup: codes only, never names
+// One entry per code; a code can hold more than one food
 export function pickupsFor(s, shareId) {
-  return s.recipients.filter((r) => r.shareId === shareId && !r.released);
+  const out = [];
+  s.recipients.filter((r) => r.shareId === shareId && !r.released).forEach((r) => {
+    let p = out.find((x) => x.code === r.code);
+    if (!p) { p = { code: r.code, via: r.via, collected: true, reserved: 0, items: [] }; out.push(p); }
+    p.items.push({ itemId: r.itemId, n: r.reserved });
+    p.reserved += r.reserved;
+    p.collected = p.collected && r.collected;
+  });
+  return out;
 }
 
 // Story guide: where the demo story (spec section 1) has got to, read from the shared data

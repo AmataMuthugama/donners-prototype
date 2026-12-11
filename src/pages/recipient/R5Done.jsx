@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Check, Lock } from "lucide-react";
 import { Screen, TopBar, Hero, ReadAloud, useToast } from "../../components/Shell.jsx";
 import { useT } from "../../core/prefs.js";
-import { myCode, reportProblem } from "../../core/flow.js";
+import { myCode, reportProblem, confirmReceived } from "../../core/flow.js";
 import { RecipientNav } from "./common.jsx";
 
 const PROBLEMS = ["r5.p_missing", "r5.p_unsafe", "r5.p_other"];
@@ -17,7 +17,7 @@ export default function R5Done() {
   const [sent, setSent] = useState(false);
   const [reporting, setReporting] = useState(false);
 
-  const yes = () => { toast(t("r5.thanks")); nav("/recipient"); };
+  const yes = () => { const c = myCode(); if (c) confirmReceived(c); toast(t("r5.thanks")); nav("/recipient"); };
   const send = (e) => {
     e.preventDefault();
     reportProblem(myCode(), t.lang === "en" ? t(problem) : `${t(problem)} (${problem})`);

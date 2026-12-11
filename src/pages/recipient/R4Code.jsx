@@ -4,7 +4,7 @@ import { MapPin, Info, Undo2, CircleCheck } from "lucide-react";
 import { Screen, TopBar, ReadAloud } from "../../components/Shell.jsx";
 import { useDB, fmtRange } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
-import { myReservation, kitchenById, markCollected, releaseReservation } from "../../core/flow.js";
+import { myReservation, myRows, kitchenById, markCollected, releaseReservation } from "../../core/flow.js";
 import { useToast } from "../../components/Shell.jsx";
 import { foodCount } from "./R2Food.jsx";
 import { RecipientNav } from "./common.jsx";
@@ -16,10 +16,9 @@ export default function R4Code() {
   const toast = useToast();
   const r = myReservation(s);
   const share = r && s.shares.find((x) => x.id === r.shareId);
-  const it = share && share.items.find((x) => x.itemId === r.itemId);
   const k = r && kitchenById(s, r.kitchenId);
 
-  if (!r || !share || r.released) {
+  if (!r || !share || r.released || r.received) {
     return (
       <Screen>
         <TopBar role={t("r.role")} back="/recipient" />
@@ -32,7 +31,8 @@ export default function R4Code() {
     );
   }
   const time = `${t("k1.tonight").replace(/^./, (c) => c.toUpperCase())} ${fmtRange(share.from, share.to)}`;
-  const food = foodCount(t, it, r.reserved);
+  // One code can hold more than one food
+  const food = myRows(s).filter((x) => !x.released).map((x) => foodCount(t, share.items.find((y) => y.itemId === x.itemId), x.reserved)).join(" + ");
   const spoken = `${t("r4.title")}. ${t("r4.code")}: ${String(r.code).split("").join(" ")}. ${t("r4.show")} ${k.name}. ${time}. ${food}.`;
 
   return (

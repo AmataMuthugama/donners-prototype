@@ -96,11 +96,11 @@ export default function K42Share() {
             {pickupsFor(s, share.id).length === 0 && <p className="small" style={{ margin: 0 }}>{t("k42.pickups_none")}</p>}
             <ul className="pickups">
               {pickupsFor(s, share.id).map((r) => {
-                const it = share.items.find((x) => x.itemId === r.itemId);
+                const what = r.items.map((x) => { const it = share.items.find((y) => y.itemId === x.itemId); return t((it && it.food === "rice" ? "food.rice" : "food.bread") + (x.n === 1 ? "_1" : "_n"), { n: x.n }); }).join(" + ");
                 return (
                   <li key={r.code}>
                     <span className="code-chip" aria-label={t("k42.code", { code: r.code })}>{r.code}</span>
-                    <span className="grow small"><strong>{t((it && it.food === "rice" ? "food.rice" : "food.bread") + (r.reserved === 1 ? "_1" : "_n"), { n: r.reserved })}</strong><br />
+                    <span className="grow small"><strong>{what}</strong><br />
                       <span className="muted">{t("k42.via_" + (r.via || "sms"))}</span></span>
                     {r.collected
                       ? <span className="pill success"><CircleCheck size={16} aria-hidden />{t("k42.collected")}</span>

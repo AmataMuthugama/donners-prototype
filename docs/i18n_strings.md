@@ -163,7 +163,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | r4.tonight | Tonight {from} – {to} | අද රෑ {from} – {to} | இன்றிரவு {from} – {to} |
 | r4.packets_of | {n} × {food} | {food} × {n} | {food} × {n} |
 | r4.collected | I've collected my food | මට ආහාර ලැබුණා | என் உணவைப் பெற்றேன் |
-| r4.none | You have no reservation yet. | ඔබට තවම වෙන් කිරීමක් නැත. | உங்களுக்கு இன்னும் முன்பதிவு இல்லை. |
+| r4.none | You have no pickup code right now. | ඔබට දැනට ලබාගැනීමේ කේතයක් නැත. | உங்களிடம் இப்போது பெறும் குறியீடு இல்லை. |
 | r4.lang_title | Choose your language | ඔබේ භාෂාව තෝරන්න | உங்கள் மொழியைத் தேர்ந்தெடுக்கவும் |
 | r4.lang_note | The whole app and your SMS switch together. | සම්පූර්ණ ඇප් එක සහ ඔබේ SMS එකට මාරු වේ. | முழு செயலியும் உங்கள் SMS-உம் ஒன்றாக மாறும். |
 | r5.title | Did you get your food? | ඔබට ආහාර ලැබුණාද? | உங்களுக்கு உணவு கிடைத்ததா? |
@@ -345,3 +345,6 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | story.open_recipient | Open recipient portal | ලබන්නාගේ ද්වාරය විවෘත කරන්න | பெறுநர் பகுதியைத் திற |
 | story.open_impact | See the impact | බලපෑම බලන්න | தாக்கத்தைப் பார் |
 | story.note | Steps 1–2 (donor and coordinator portals) are simulated with a demo button until Members 01 and 04 add their pages. | පියවර 1–2 (පරිත්‍යාගශීලී සහ සම්බන්ධීකාරක ද්වාර) සාමාජික 01 සහ 04 ඔවුන්ගේ පිටු එක් කරන තුරු ඩෙමෝ බොත්තමකින් අනුකරණය වේ. | படிகள் 1–2 (நன்கொடையாளர், ஒருங்கிணைப்பாளர் பகுதிகள்) உறுப்பினர்கள் 01, 04 தங்கள் பக்கங்களைச் சேர்க்கும் வரை டெமோ பொத்தானால் உருவகப்படுத்தப்படுகின்றன. |
+| r3.choose | Choose what you need | ඔබට අවශ්‍ය දේ තෝරන්න | உங்களுக்குத் தேவையானதைத் தேர்ந்தெடுங்கள் |
+| r3.limit | Up to {n} of each food per family. One code for everything. | එක් පවුලකට එක් ආහාරයකින් {n}ක් දක්වා. සියල්ලටම එක කේතයක්. | ஒரு குடும்பத்திற்கு ஒவ்வொரு உணவிலும் {n} வரை. எல்லாவற்றுக்கும் ஒரே குறியீடு. |
+| r3.pick_one | Choose at least 1 packet | අවම වශයෙන් පැකට් 1ක් තෝරන්න | குறைந்தது 1 பொதியைத் தேர்ந்தெடுங்கள் |
