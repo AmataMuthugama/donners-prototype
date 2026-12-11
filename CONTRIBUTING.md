@@ -6,7 +6,7 @@
 |---|---|---|
 | 01 · Donor + start screen | `src/pages/donor/`, `src/pages/start/` | S0, D1–D8 |
 | 02 · Kitchen + Recipient | `src/pages/kitchen/`, `src/pages/recipient/`, `docs/i18n_strings.md` | K1–K5, K4.2, R1–R5 |
-| 03 · Volunteer + Gamification | `src/pages/volunteer/` (React) or `public/volunteer/` (plain HTML) | V1–V8, G1 |
+| 03 · Volunteer + Gamification | `src/pages/volunteer/` (React) or `public/volunteer/`  | V1–V8, G1 |
 | 04 · Coordinator + logic | `src/pages/coordinator/`, `src/core/` | C1–C6, store, rules, match, ladder, game |
 
 - Name files by screen ID (`D2ListItems.jsx`, `C3Match.jsx`), so names never clash.
