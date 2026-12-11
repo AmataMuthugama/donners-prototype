@@ -79,7 +79,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k3.next | We will offer this food to the next suitable kitchen. | මෙම ආහාර ඊළඟ සුදුසු කුස්සියට ලබා දෙනවා. | இந்த உணவை அடுத்த பொருத்தமான சமையலகத்துக்கு வழங்குவோம். |
 | k3.send | Send reason and decline | හේතුව යවා ප්‍රතික්ෂේප කරන්න | காரணத்தை அனுப்பி மறு |
 | k3.declined_toast | Thanks. The food is being offered to another kitchen. | ස්තූතියි. ආහාර වෙනත් කුස්සියකට ලබා දෙමින් පවතී. | நன்றி. உணவு வேறு சமையலகத்துக்கு வழங்கப்படுகிறது. |
-| k4.on_way | {name} is on the way | {name} එමින් සිටී | {name} வந்துகொண்டிருக்கிறார் |
+| k4.on_way | {name} (volunteer) is on the way | {name} (ස්වේච්ඡා සේවක) එමින් සිටී | {name} (தன்னார்வலர்) வந்துகொண்டிருக்கிறார் |
 | k4.waiting | Finding a volunteer | ස්වේච්ඡා සේවකයෙකු සොයමින් | தன்னார்வலரைத் தேடுகிறது |
 | k4.arrives | Arrives about {time} | {time} පමණ පැමිණේ | சுமார் {time}-க்கு வருவார் |
 | k4.picked | Picked up at the restaurant | අවන්හලෙන් ලබාගත්තා | உணவகத்தில் எடுக்கப்பட்டது |
@@ -87,11 +87,11 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k4.arrives_step | Arrives at your kitchen | ඔබේ කුස්සියට පැමිණේ | உங்கள் சமையலகத்துக்கு வருகிறது |
 | k4.code | Handover code · show it after you see the food | භාරදීමේ කේතය · ආහාර දැක්කාට පසු පෙන්වන්න | ஒப்படைப்புக் குறியீடு · உணவைப் பார்த்த பிறகு காட்டவும் |
 | k4.share_q | How will you share this food? | මෙම ආහාර බෙදන්නේ කෙසේද? | இந்த உணவை எப்படிப் பகிர்வீர்கள்? |
-| k4.serve | Serve tonight at the kitchen | අද රෑ කුස්සියේදී බෙදන්න | இன்றிரவு சமையலகத்தில் பரிமாறு |
-| k4.sms | Private SMS to our own list | අපේම ලැයිස්තුවට පෞද්ගලික SMS | எங்கள் சொந்தப் பட்டியலுக்கு தனிப்பட்ட SMS |
-| k4.sms_note | Sent after the receipt check. No names. | ලැබීම පරීක්ෂා කළාට පසු යවයි. නම් නැත. | பெறுதல் சோதனைக்குப் பின் அனுப்பப்படும். பெயர்கள் இல்லை. |
+| k4.serve | Serve it here tonight | අද රෑ මෙහිදීම බෙදන්න | இன்றிரவு இங்கேயே பரிமாறு |
+| k4.sms | Text families on our list to collect packets | අපේ ලැයිස්තුවේ පවුල්වලට පැකට් ගන්න SMS කරන්න | எங்கள் பட்டியலில் உள்ள குடும்பங்களுக்கு பொதிகளைப் பெற SMS அனுப்பு |
+| k4.sms_note | One SMS to families you already help. They reply and get a private code. No names. | ඔබ දැනටමත් උදව් කරන පවුල්වලට SMS එකක්. ඔවුන් පිළිතුරු දී පෞද්ගලික කේතයක් ලබාගනී. නම් නැත. | நீங்கள் ஏற்கனவே உதவும் குடும்பங்களுக்கு ஒரு SMS. அவர்கள் பதிலளித்து தனிப்பட்ட குறியீட்டைப் பெறுவார்கள். பெயர்கள் இல்லை. |
 | k4.arrived | Food arrived · go to receipt check | ආහාර ලැබුණා · ලැබීම පරීක්ෂා කරන්න | உணவு வந்தது · பெறுதல் சோதனைக்குச் செல் |
-| k4.accepted_toast | Offer accepted. {name} has been told and is on the way. | යෝජනාව පිළිගත්තා. {name}ට දැනුම් දුන්නා, එමින් සිටී. | வழங்கல் ஏற்கப்பட்டது. {name}-க்கு தெரிவிக்கப்பட்டது, வந்துகொண்டிருக்கிறார். |
+| k4.accepted_toast | Offer accepted. {name} (volunteer) has been told and is on the way. | යෝජනාව පිළිගත්තා. {name}ට (ස්වේච්ඡා සේවක) දැනුම් දුන්නා. | வழங்கல் ஏற்கப்பட்டது. {name}-க்கு (தன்னார்வலர்) தெரிவிக்கப்பட்டது. |
 | k4.urgent | Only {n} minutes left | විනාඩි {n}ක් පමණයි ඉතිරි | {n} நிமிடங்கள் மட்டுமே மீதம் |
 | k4.urgent_note | Keep the food hot or chill it as soon as it arrives. If it is late, the coordinator is told automatically. | ආහාර ලැබුණු වහාම උණුසුම්ව හෝ ශීතලව තබන්න. ප්‍රමාද වුවහොත් සම්බන්ධීකාරකට ස්වයංක්‍රීයව දැනුම් දෙයි. | உணவு வந்தவுடன் சூடாக அல்லது குளிர்ச்சியாக வையுங்கள். தாமதமானால் ஒருங்கிணைப்பாளருக்குத் தானாகத் தெரிவிக்கப்படும். |
 | k5.title | Receipt check | ලැබීම පරීක්ෂාව | பெறுதல் சோதனை |
@@ -112,11 +112,11 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k5.confirm | Confirm receipt | ලැබීම තහවුරු කරන්න | பெறுதலை உறுதிப்படுத்து |
 | k5.confirm_q | Confirm receipt? | ලැබීම තහවුරු කරනවාද? | பெறுதலை உறுதிப்படுத்தவா? |
 | k5.confirm_note | Only accepted food counts and can be shared. | පිළිගත් ආහාර පමණක් ගණන් ගනී, බෙදිය හැක. | ஏற்கப்பட்ட உணவு மட்டுமே கணக்கிடப்படும், பகிரலாம். |
-| k5.points_note | {name} gets +10 points when you confirm | ඔබ තහවුරු කළ විට {name}ට ලකුණු +10ක් | நீங்கள் உறுதிப்படுத்தும்போது {name}-க்கு +10 புள்ளிகள் |
+| k5.points_note | {name}, the volunteer, gets +10 points when you confirm | ඔබ තහවුරු කළ විට ස්වේච්ඡා සේවක {name}ට ලකුණු +10ක් | நீங்கள் உறுதிப்படுத்தும்போது தன்னார்வலர் {name}-க்கு +10 புள்ளிகள் |
 | k5.yes | Yes, confirm receipt | ඔව්, තහවුරු කරන්න | ஆம், உறுதிப்படுத்து |
 | k5.edit | Go back and edit | ආපසු ගොස් වෙනස් කරන්න | திரும்பிச் சென்று திருத்து |
-| k5.saved_toast | Receipt saved. {name} +10 points · Dehiwala mission {n} / {target} meals. | ලැබීම සුරැකුණා. {name} +10 ලකුණු · දෙහිවල මෙහෙයුම {target}න් {n} | பெறுதல் சேமிக்கப்பட்டது. {name} +10 புள்ளிகள் · தெஹிவளை இலக்கு {n} / {target} |
-| k5.saved_pending | Receipt saved. {name} gets +10 points once both sides confirm the handover. | ලැබීම සුරැකුණා. දෙපාර්ශවයම භාරදීම තහවුරු කළ පසු {name}ට ලකුණු +10ක්. | பெறுதல் சேமிக்கப்பட்டது. இரு தரப்பும் ஒப்படைப்பை உறுதிப்படுத்தியதும் {name}-க்கு +10 புள்ளிகள். |
+| k5.saved_toast | Receipt saved. {name} (volunteer) +10 points · Dehiwala mission {n} / {target} meals. | ලැබීම සුරැකුණා. {name} (ස්වේච්ඡා සේවක) +10 ලකුණු · දෙහිවල මෙහෙයුම {target}න් {n} | பெறுதல் சேமிக்கப்பட்டது. {name} (தன்னார்வலர்) +10 புள்ளிகள் · தெஹிவளை இலக்கு {n} / {target} |
+| k5.saved_pending | Receipt saved. {name} (volunteer) gets +10 points once both sides confirm the handover. | ලැබීම සුරැකුණා. දෙපාර්ශවයම තහවුරු කළ පසු {name}ට (ස්වේච්ඡා සේවක) ලකුණු +10ක්. | பெறுதல் சேமிக்கப்பட்டது. இரு தரப்பும் உறுதிப்படுத்தியதும் {name}-க்கு (தன்னார்வலர்) +10 புள்ளிகள். |
 | sms.how_many | How many packets? Reply 1, 2 or 3. | පැකට් කීයක් ඕනෑද? 1, 2 හෝ 3 යවන්න. | எத்தனை பொதிகள்? 1, 2 அல்லது 3 அனுப்பவும். |
 | k42.title | Share privately | පෞද්ගලිකව බෙදන්න | தனிப்பட்ட முறையில் பகிர் |
 | k42.sub | SMS to your kitchen's own list. Accepted food only. | ඔබේ කුස්සියේම ලැයිස්තුවට SMS. පිළිගත් ආහාර පමණයි. | உங்கள் சமையலகத்தின் சொந்தப் பட்டியலுக்கு SMS. ஏற்கப்பட்ட உணவு மட்டும். |
@@ -183,3 +183,38 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | food.bread_n | {n} bread rolls | පාන් රෝල් {n} | {n} ரொட்டி ரோல்கள் |
 | common.draft_lang | Sinhala draft · to be checked by a fluent speaker | සිංහල කෙටුම්පත · චතුර කථිකයෙකු විසින් පරීක්ෂා කළ යුතුයි | தமிழ் வரைவு · சரளமாகப் பேசுபவர் சரிபார்க்க வேண்டும் |
 | food.bread | Bread rolls | පාන් රෝල් | ரொட்டி ரோல்கள் |
+| k4.serve_help | People eat the food at the kitchen. | ආහාර කුස්සියේදීම අනුභව කරයි. | உணவு சமையலகத்திலேயே உண்ணப்படும். |
+| k.nav_today | Today | අද | இன்று |
+| k.today_none | Nothing in progress right now. | දැනට කිසිවක් සිදු නොවේ. | இப்போது எதுவும் நடைபெறவில்லை. |
+| k1.left | {n} meals still needed | තවත් ආහාර වේල් {n}ක් අවශ්‍යයි | இன்னும் {n} உணவுகள் தேவை |
+| k1.covered | Tonight's meals are covered | අද රෑ ආහාර වේල් සම්පූර්ණයි | இன்றிரவு உணவுகள் போதுமானவை |
+| k1.received_meals | {n} of {total} meals received | ආහාර වේල් {total}න් {n}ක් ලැබුණා | {total}-இல் {n} உணவுகள் கிடைத்தன |
+| k1.extras | Extras received: {list} | ලැබුණු අමතර දෑ: {list} | கிடைத்த கூடுதல் பொருட்கள்: {list} |
+| k1.edit | Edit tonight's details | අද රෑ විස්තර වෙනස් කරන්න | இன்றிரவு விவரங்களைத் திருத்து |
+| k1.people | People to feed tonight | අද රෑ කෑම දිය යුතු පිරිස | இன்றிரவு உணவளிக்க வேண்டியவர்கள் |
+| k1.extra_portions | Extra portions for bigger appetites | වැඩිපුර කන අයට අමතර කොටස් | அதிகம் உண்பவர்களுக்கு கூடுதல் பங்குகள் |
+| k1.extra_help | Some people need more than one portion. Add extras so nobody goes hungry. | සමහරුන්ට කොටසකට වඩා අවශ්‍යයි. කිසිවෙකු බඩගින්නේ නොසිටින්න අමතර එක් කරන්න. | சிலருக்கு ஒரு பங்குக்கு மேல் தேவை. யாரும் பசியோடு இருக்காமல் கூடுதல் சேர்க்கவும். |
+| k1.total | Meals needed tonight: {n} | අද රෑ අවශ්‍ය ආහාර වේල්: {n} | இன்றிரவு தேவையான உணவுகள்: {n} |
+| k1.storage_help | Untick if a fridge or warmer is not working tonight. You will only get food you can store safely. | ශීතකරණයක් හෝ උණුසුම් කරනයක් අද වැඩ නොකරයි නම් ඉවත් කරන්න. ඔබට ලැබෙන්නේ ආරක්ෂිතව තැබිය හැකි ආහාර පමණයි. | குளிர்சாதனம் அல்லது சூடாக்கி இன்று வேலை செய்யவில்லை என்றால் நீக்கவும். பாதுகாப்பாக வைக்கக்கூடிய உணவு மட்டுமே வரும். |
+| k1.open_from | Open from | විවෘත වන්නේ | திறக்கும் நேரம் |
+| k1.open_to | Open until | වසන්නේ | மூடும் நேரம் |
+| k1.save | Save | සුරකින්න | சேமி |
+| k1.saved | Saved. New offers will use these details. | සුරැකුණා. නව යෝජනා මෙම විස්තර භාවිත කරයි. | சேமிக்கப்பட்டது. புதிய வழங்கல்கள் இந்த விவரங்களைப் பயன்படுத்தும். |
+| k1.how_title | How it works | මෙය ක්‍රියා කරන ආකාරය | இது எப்படி வேலை செய்கிறது |
+| k1.how_1 | A restaurant offers spare food. | අවන්හලක් ඉතිරි ආහාර ලබා දෙයි. | ஓர் உணவகம் மீதமுள்ள உணவை வழங்குகிறது. |
+| k1.how_2 | You accept it, or say no (no penalty). | ඔබ එය පිළිගන්නවා, නැත්නම් බැහැ කියනවා (දඩුවමක් නැත). | நீங்கள் ஏற்கிறீர்கள், அல்லது மறுக்கிறீர்கள் (தண்டனை இல்லை). |
+| k1.how_3 | A volunteer brings it. Show them your code. | ස්වේච්ඡා සේවකයෙක් එය ගෙනෙයි. ඔබේ කේතය පෙන්වන්න. | ஒரு தன்னார்வலர் கொண்டு வருகிறார். உங்கள் குறியீட்டைக் காட்டுங்கள். |
+| k1.how_4 | Check each item. Keep only what is safe. | සෑම අයිතමයක්ම පරීක්ෂා කරන්න. ආරක්ෂිත දේ පමණක් තබාගන්න. | ஒவ்வொரு பொருளையும் சரிபாருங்கள். பாதுகாப்பானதை மட்டும் வைத்திருங்கள். |
+| k1.how_5 | Serve it here, or text families to collect. | මෙහිදී බෙදන්න, නැත්නම් පවුල්වලට ගන්න SMS කරන්න. | இங்கே பரிமாறுங்கள், அல்லது குடும்பங்கள் பெற SMS அனுப்புங்கள். |
+| k1.how_hide | Got it, hide this | තේරුණා, සඟවන්න | புரிந்தது, மறை |
+| k1.done | Done today | අද අවසන් කළ | இன்று முடிந்தவை |
+| k1.done_line | {meals} meals + {extras} extras accepted · {how} | ආහාර වේල් {meals} + අමතර {extras} පිළිගත්තා · {how} | {meals} உணவுகள் + {extras} கூடுதல் ஏற்கப்பட்டன · {how} |
+| k1.how_served | served here | මෙහිදී බෙදුවා | இங்கே பரிமாறப்பட்டது |
+| k1.how_sms | shared by SMS | SMS මගින් බෙදුවා | SMS மூலம் பகிரப்பட்டது |
+| k1.how_notyet | not shared yet | තවම බෙදා නැත | இன்னும் பகிரப்படவில்லை |
+| k1.current | In progress | සිදුවෙමින් පවතී | நடைபெறுகிறது |
+| k2.storage_warn | This food needs {type} storage, but you turned it off for tonight. Accept only if you can keep it safe. | මෙම ආහාරයට {type} ගබඩාවක් අවශ්‍යයි, නමුත් ඔබ අද රෑට එය අක්‍රිය කළා. ආරක්ෂිතව තැබිය හැකි නම් පමණක් පිළිගන්න. | இந்த உணவுக்கு {type} சேமிப்பு தேவை, ஆனால் இன்றிரவு அதை அணைத்துள்ளீர்கள். பாதுகாப்பாக வைக்க முடிந்தால் மட்டும் ஏற்கவும். |
+| k3.other_label | Tell us the reason | හේතුව කියන්න | காரணத்தைச் சொல்லுங்கள் |
+| k3.other_need | Please type a reason. | කරුණාකර හේතුවක් ටයිප් කරන්න. | தயவுசெய்து காரணத்தை எழுதவும். |
+| k42.back_home | Back to kitchen home | කුස්සියේ මුල් පිටුවට | சமையலக முகப்புக்குத் திரும்பு |
+| k42.serve_text | The accepted food will be served at your kitchen tonight. No SMS is sent. | පිළිගත් ආහාර අද රෑ ඔබේ කුස්සියේදී බෙදනු ඇත. SMS යවන්නේ නැත. | ஏற்கப்பட்ட உணவு இன்றிரவு உங்கள் சமையலகத்தில் பரிமாறப்படும். SMS அனுப்பப்படாது. |

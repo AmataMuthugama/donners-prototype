@@ -5,7 +5,7 @@ import { Screen, TopBar, Hero, HeroTimer, Steps } from "../../components/Shell.j
 import { useDB, nowMin, fmtTime, fmtLeft, timerState, toMin } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { activeFor, volunteerById, acceptedVolunteer, minsLeft, setShareMethod } from "../../core/flow.js";
-import { KITCHEN_ID, safeByLabel } from "./common.jsx";
+import { KITCHEN_ID, safeByLabel, KitchenNav } from "./common.jsx";
 
 const TRAVEL_MIN = 12; // from the match reason (sample data)
 
@@ -63,7 +63,7 @@ export default function K4Handover() {
           <legend>{t("k4.share_q")}</legend>
           <label className="radio">
             <input type="radio" name="share" checked={share === "serve"} onChange={() => setShareMethod(d.id, "serve")} />
-            {t("k4.serve")}
+            <span>{t("k4.serve")}<span className="help">{t("k4.serve_help")}</span></span>
           </label>
           <label className="radio">
             <input type="radio" name="share" checked={share === "sms"} onChange={() => setShareMethod(d.id, "sms")} />
@@ -73,6 +73,7 @@ export default function K4Handover() {
 
         <Link className="btn" to="/kitchen/receipt" onClick={() => { if (!d.shareMethod) setShareMethod(d.id, share); }}>{t("k4.arrived")}</Link>
       </main>
+      <KitchenNav />
     </Screen>
   );
 }

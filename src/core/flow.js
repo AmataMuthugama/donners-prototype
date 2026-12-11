@@ -23,6 +23,31 @@ export function activeFor(s, kitchenId) {
 }
 export function minsLeft(s, d) { return toMin(d.safeBy) - nowMin(s); }
 
+// Meals = accepted cooked portions. Everything else (bread, packets, fruit) is an "extra", shown apart (pilot finding 11 Dec).
+export function isMealItem(it) { return it.category === "cooked"; }
+export function receiptMeals(d) {
+  let meals = 0; const extras = [];
+  (d.receipt || []).forEach((r) => {
+    const it = d.items.find((x) => x.id === r.itemId);
+    if (!it || !r.accepted) return;
+    if (isMealItem(it)) meals += r.accepted; else extras.push({ name: it.name, qty: r.accepted, unit: it.unit });
+  });
+  return { meals, extras };
+}
+export function kitchenNeed(k) { return (k.peopleTonight ?? k.needToday) + (k.extraPortions || 0); }
+export function mealsLeft(k) { return Math.max(0, kitchenNeed(k) - (k.receivedToday || 0)); }
+export function doneToday(s, kitchenId) {
+  return s.donations.filter((d) => d.match?.kitchenId === kitchenId && d.status === "delivered");
+}
+export function updateKitchen(id, patch) {
+  DB.update((s) => {
+    const k = kitchenById(s, id);
+    Object.assign(k, patch);
+    k.needToday = kitchenNeed(k); // keep the spec field in step for Rescue Match (Member 04)
+    s.log.push({ at: Date.now(), who: k.name, what: "Updated tonight's details" });
+  }, "Kitchen details");
+}
+
 export function receiptTotals(d) {
   const acc = (d.receipt || []).reduce((a, r) => a + (r.accepted || 0), 0);
   const rej = (d.receipt || []).reduce((a, r) => a + (r.rejected || 0), 0);
@@ -74,7 +99,9 @@ export function confirmReceipt(id, rows) {
     d.handover.kitchenAt = Date.now();
     d.status = "delivered";
     const { accepted, rejected } = receiptTotals(d);
-    k.receivedToday = (k.receivedToday || 0) + accepted;
+    const rm = receiptMeals(d);
+    k.receivedToday = (k.receivedToday || 0) + rm.meals; // meals only
+    k.extrasToday = [...(k.extrasToday || []), ...rm.extras];
     d.log.push({ at: Date.now(), who: k.name, what: `Receipt check: ${accepted} accepted, ${rejected} rejected` });
     result = { accepted, rejected, points: awardIfBoth(s, d) };
   }, "Receipt check");

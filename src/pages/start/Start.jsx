@@ -9,18 +9,19 @@ import { useT } from "../../core/prefs.js";
 // S0 stand-in. Member 01 owns the real start screen; this one is here so we can test.
 export default function Start() {
   const t = useT();
+  // Story order. In real use each person only has their own portal (pilot finding 11 Dec: roles were unclear).
   const roles = [
-    { to: "/kitchen", icon: <ChefHat aria-hidden />, name: "Kitchen", text: "Hope Community Kitchen · K1–K5" },
-    { to: "/recipient/sms", icon: <MessageSquare aria-hidden />, name: "Recipient · SMS", text: "Basic phone, no app · R1" },
-    { to: "/recipient", icon: <Smartphone aria-hidden />, name: "Recipient · web", text: "Food near you · R2–R5" },
-    { to: "/volunteer", icon: <Bike aria-hidden />, name: "Volunteer", text: "Sachini, Ashan · V1–V8, G1" },
-    { soon: true, icon: <Store aria-hidden />, name: "Donor", text: "Member 01 · D1–D8" },
-    { soon: true, icon: <LayoutDashboard aria-hidden />, name: "Coordinator", text: "Member 04 · C1–C6" },
+    { soon: true, icon: <Store aria-hidden />, name: "Donor portal", text: "Restaurants and shops list spare food · D1–D8 (Member 01)" },
+    { to: "/volunteer", icon: <Bike aria-hidden />, name: "Volunteer app", text: "Sachini and Ashan carry food on their bikes · V1–V8, G1" },
+    { to: "/kitchen", icon: <ChefHat aria-hidden />, name: "Kitchen portal", text: "Hope Community Kitchen accepts, checks and shares food · K1–K5" },
+    { to: "/recipient/sms", icon: <MessageSquare aria-hidden />, name: "Recipient · basic phone (SMS)", text: "Harini reserves food by text message, no app · R1" },
+    { to: "/recipient", icon: <Smartphone aria-hidden />, name: "Recipient · smartphone", text: "Reserve food privately and get a pickup code · R2–R5" },
+    { soon: true, icon: <LayoutDashboard aria-hidden />, name: "Coordinator dashboard", text: "The organiser approves matches and handles problems · C1–C6 (Member 04)" },
   ];
   return (
     <Screen>
       <TopBar role="DONNERS" back="/" />
-      <Hero title="From surplus to a meal that arrives." sub="Choose a role to try the prototype. Every role shares the same data." />
+      <Hero title="From surplus to a meal that arrives." sub="In real use, each person only sees their own portal. Here you can switch between them to follow one donation from a restaurant to a family." />
       <main className="content" id="main">
         {roles.map((r) => {
           const body = (
@@ -35,7 +36,10 @@ export default function Start() {
         })}
         <button className="btn secondary" onClick={() => DB.reset()}><RotateCcw size={18} aria-hidden /> Reset demo</button>
         <p className="muted small" style={{ margin: 0 }}>{t("common.simulated")}. All names and places are fictional.</p>
-        <DemoBar />
+        <details className="demo-toggle">
+          <summary>Show demo controls (for testing and the video)</summary>
+          <DemoBar />
+        </details>
       </main>
     </Screen>
   );

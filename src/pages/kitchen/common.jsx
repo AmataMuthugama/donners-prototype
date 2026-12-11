@@ -1,9 +1,9 @@
 // Small pieces shared by the kitchen screens
-import { NavLink } from "react-router-dom";
+import { NavLink, Navigate, useLocation } from "react-router-dom";
 import { House, Package, Users, Clock, TriangleAlert } from "lucide-react";
 import { useT } from "../../core/prefs.js";
-import { useToast } from "../../components/Shell.jsx";
-import { fmtTime, fmtLeft, timerState, toMin } from "../../core/store.js";
+import { useDB, fmtTime, fmtLeft, timerState, toMin } from "../../core/store.js";
+import { activeFor } from "../../core/flow.js";
 
 export const KITCHEN_ID = "KI-1"; // Hope Community Kitchen (sample data)
 
@@ -25,21 +25,42 @@ export function Timer({ d, left }) {
   );
 }
 
+// Where the kitchen's current donation is up to (used by the "Today" tab and the home screen)
+export function todayPath(s) {
+  const d = activeFor(s, KITCHEN_ID);
+  if (!d) return null;
+  if (d.status !== "delivered") return "/kitchen/handover";
+  if (!s.shares.find((x) => x.donationId === d.id) && !d.served) return "/kitchen/share";
+  return null;
+}
+
+// Bottom bar on every kitchen screen (pilot finding: it was missing on some screens)
 export function KitchenNav() {
   const t = useT();
-  const toast = useToast();
+  const s = useDB();
+  const loc = useLocation();
+  const flow = ["/kitchen/handover", "/kitchen/receipt", "/kitchen/share", "/kitchen/today"].some((p) => loc.pathname.startsWith(p));
   return (
     <nav className="bottom-nav" aria-label="Kitchen">
       <NavLink to="/kitchen" end><House size={22} aria-hidden />{t("k.nav_home")}</NavLink>
-      <NavLink to="/kitchen/handover"><Package size={22} aria-hidden />{t("k.nav_offers")}</NavLink>
-      <button type="button" className="nav-btn" onClick={() => toast(t("k.community_soon"), <Users size={22} aria-hidden />)}>
-        <Users size={22} aria-hidden />{t("k.nav_community")}
-      </button>
+      <NavLink to="/kitchen/today" className={flow ? "active" : undefined} aria-current={flow ? "page" : undefined}>
+        <Package size={22} aria-hidden />{t("k.nav_today")}{todayPath(s) ? <span className="dot-badge" aria-hidden /> : null}
+      </NavLink>
+      <NavLink to="/community"><Users size={22} aria-hidden />{t("k.nav_community")}</NavLink>
     </nav>
   );
+}
+
+// "Today" tab: jump to whatever is in progress, or home if nothing is
+export function KitchenToday() {
+  const s = useDB();
+  const path = todayPath(s);
+  return <Navigate to={path || "/kitchen?none=1"} replace />;
 }
 
 export function allergenText(t, list) {
   if (!list || !list.length) return t("common.none");
   return list.map((a) => (a === "gluten" ? t("common.gluten") : a)).join(", ");
 }
+
+export const STORAGE_FOR = { hot: "hot", chilled: "chilled" };

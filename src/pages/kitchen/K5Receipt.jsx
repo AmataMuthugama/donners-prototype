@@ -6,7 +6,7 @@ import { Screen, TopBar, Hero, Steps, Sheet, useToast } from "../../components/S
 import { DB, useDB } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { activeFor, confirmReceipt, volunteerById, acceptedVolunteer, missionProgress } from "../../core/flow.js";
-import { KITCHEN_ID } from "./common.jsx";
+import { KITCHEN_ID, KitchenNav } from "./common.jsx";
 
 const REASONS = ["k5.r_packaging", "k5.r_temp", "k5.r_late", "k5.r_quality", "k5.r_count"];
 
@@ -88,6 +88,7 @@ export default function K5Receipt() {
         <div className="note"><Info size={20} aria-hidden />{t("k5.note")}</div>
         <button className="btn" onClick={open}><Check size={20} aria-hidden />{t("k5.confirm")}</button>
       </main>
+      <KitchenNav />
 
       {confirming && (
         <Sheet title={t("k5.confirm_q")} sub={t("k5.confirm_note")} onClose={() => setConfirming(false)}>

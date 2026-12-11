@@ -1,12 +1,12 @@
 // K2 · Offer details: items, allergens, safe-by, "why you" reasons (Simulated AI)
 import { useState } from "react";
 import { useParams, useNavigate, Navigate } from "react-router-dom";
-import { CircleCheck, Thermometer, Info, Check } from "lucide-react";
+import { CircleCheck, Thermometer, Info, Check, TriangleAlert } from "lucide-react";
 import { Screen, TopBar, Hero, HeroTimer, Steps, Sheet, useToast } from "../../components/Shell.jsx";
 import { useDB, fmtLeft, timerState } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { kitchenById, minsLeft, kitchenAccept, acceptedVolunteer } from "../../core/flow.js";
-import { itemsSummary, safeByLabel, allergenText } from "./common.jsx";
+import { itemsSummary, safeByLabel, allergenText, KitchenNav } from "./common.jsx";
 
 const FACTORS = [["time", "k2.f_time", 30], ["need", "k2.f_need", 25], ["travel", "k2.f_travel", 20], ["fair", "k2.f_fair", 15], ["fit", "k2.f_fit", 10]];
 
@@ -35,6 +35,12 @@ export default function K2Offer() {
       </Hero>
 
       <main className="content" id="main">
+        {["hot", "chilled"].filter((st) => d.items.some((it) => it.holding === st) && !k.storage.includes(st)).map((st) => (
+          <div className="alert" role="alert" key={st}>
+            <TriangleAlert size={22} color="var(--color-error)" aria-hidden />
+            <span className="small">{t("k2.storage_warn", { type: t("k." + st).toLowerCase() })}</span>
+          </div>
+        ))}
         <div style={{ display: "grid", gap: 4 }}>
           <span className="pill success"><CircleCheck size={16} aria-hidden />{t("k2.passed")}</span>
           <span className="muted small">{t("common.rule_note")}</span>
@@ -65,6 +71,7 @@ export default function K2Offer() {
           <button className="btn" onClick={accept}><Check size={20} aria-hidden />{t("k2.accept")}</button>
         </div>
       </main>
+      <KitchenNav />
 
       {why && (
         <Sheet title={t("k2.score_title", { kitchen: k.short || k.name })} sub={t("k2.score_sub", { n: sc.total ?? "–" })} onClose={() => setWhy(false)}>
