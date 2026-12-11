@@ -277,17 +277,16 @@ export function storySteps(s) {
   const v = accepted && volunteerById(s, accepted.volunteerId);
   const codes = share ? s.recipients.filter((r) => r.shareId === share.id && !r.released) : [];
   const after = (...st) => d && st.includes(d.status);
+  // Text comes from strings.json (story.*) so the guide follows the chosen language
   return [
-    { id: 1, who: "Donor", what: "Imesh lists 25 rice and curry + 20 bread rolls. The food check passes.", done: !!d, to: null, demo: "start" },
-    { id: 2, who: "Coordinator", what: "Rescue Match picks Hope Kitchen + Sachini, with plain reasons.", done: !!(d && d.match), to: null, demo: "start" },
-    { id: 3, who: "Volunteer", what: declined ? "Sachini declined (no penalty). The backup ladder offered it to Ashan." : "Sachini declines (no penalty). The backup ladder offers it to Ashan, who accepts.",
-      done: !!accepted, to: d ? `/volunteer/offer/${d.id}` : "/volunteer" },
-    { id: 4, who: "Kitchen", what: "Hope Kitchen accepts the offer and gets handover code 4729.", done: !!(d && d.match && d.match.kitchenReply === "accepted"), to: d ? `/kitchen/offer/${d.id}` : "/kitchen" },
-    { id: 5, who: "Volunteer", what: "Ashan ticks the pickup checklist, rides to the kitchen and types 4729.",
-      done: !!(d && d.handover && d.handover.volunteerAt), to: d ? `/volunteer/pickup/${d.id}` : "/volunteer" },
-    { id: 6, who: "Kitchen", what: "Receipt check: 25/25 rice, 18/20 rolls (2 rejected, bag torn).", done: after("delivered"), to: "/kitchen/receipt" },
-    { id: 7, who: "Kitchen", what: "The kitchen texts families on its list. Accepted food only.", done: !!share, to: "/kitchen/share" },
-    { id: 8, who: "Recipient", what: "Harini replies by SMS on a basic phone and gets pickup code 58.", done: codes.length > 0, to: "/recipient/sms" },
-    { id: 9, who: "Impact", what: `${v ? v.name : "Ashan"} gets +10 points; the Dehiwala mission moves; 43 items confirmed.`, done: !!(d && d.pointsAwarded) && codes.length > 0, to: "/community?from=kitchen" },
+    { id: 1, who: "donor", key: "story.s1", done: !!d, to: null, demo: "start" },
+    { id: 2, who: "coordinator", key: "story.s2", done: !!(d && d.match), to: null, demo: "start" },
+    { id: 3, who: "volunteer", key: declined ? "story.s3_done" : "story.s3", done: !!accepted, to: d ? `/volunteer/offer/${d.id}` : "/volunteer" },
+    { id: 4, who: "kitchen", key: "story.s4", done: !!(d && d.match && d.match.kitchenReply === "accepted"), to: d ? `/kitchen/offer/${d.id}` : "/kitchen" },
+    { id: 5, who: "volunteer", key: "story.s5", done: !!(d && d.handover && d.handover.volunteerAt), to: d ? `/volunteer/pickup/${d.id}` : "/volunteer" },
+    { id: 6, who: "kitchen", key: "story.s6", done: after("delivered"), to: "/kitchen/receipt" },
+    { id: 7, who: "kitchen", key: "story.s7", done: !!share, to: "/kitchen/share" },
+    { id: 8, who: "recipient", key: "story.s8", done: codes.length > 0, to: "/recipient/sms" },
+    { id: 9, who: "impact", key: "story.s9", vars: { name: v ? v.name : "Ashan" }, done: !!(d && d.pointsAwarded) && codes.length > 0, to: "/community?from=kitchen" },
   ];
 }

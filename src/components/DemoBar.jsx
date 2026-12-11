@@ -1,30 +1,33 @@
 // Demo controls for testing and the video. Clearly labelled; not part of the product.
 import { DB, useDB, nowMin, fmtTime } from "../core/store.js";
 import { DEMO } from "../core/flow.js";
+import { useT } from "../core/prefs.js";
 import { useToast } from "./Shell.jsx";
 
 export default function DemoBar() {
   const s = useDB();
+  const t = useT();
   const toast = useToast();
-  const run = (fn, msg) => { fn(); toast(msg); };
+  const run = (fn, key) => { fn(); toast(t(key)); };
+  const fresh = (fn, key) => { DB.reset(); run(fn, key); };
   return (
-    <section className="demo-bar" aria-label="Demo controls">
-      <h2>Demo controls (testing only) · clock {fmtTime(nowMin(s))}</h2>
+    <section className="demo-bar" aria-label={t("demo.title")}>
+      <h2>{t("demo.title")} · {t("demo.clock", { time: fmtTime(nowMin(s)) })}</h2>
       <div className="grid">
-        <button className="btn secondary" onClick={() => run(DEMO.kitchenOffer, "Offer DN-0142 sent to Hope Kitchen")}>1 · Send offer to kitchen</button>
-        <button className="btn secondary" onClick={() => run(DEMO.pickedUp, "Ashan picked up the food")}>2 · Ashan picks up</button>
-        <button className="btn secondary" onClick={() => run(DEMO.volunteerCode, "Ashan entered the handover code")}>3 · Ashan enters code</button>
-        <button className="btn secondary" onClick={() => run(DEMO.skip10, "Clock moved 10 minutes")}>Skip 10 min</button>
+        <button className="btn secondary" onClick={() => run(DEMO.kitchenOffer, "demo.offer_done")}>1 · {t("demo.offer")}</button>
+        <button className="btn secondary" onClick={() => run(DEMO.pickedUp, "demo.picked_done")}>2 · {t("demo.picked")}</button>
+        <button className="btn secondary" onClick={() => run(DEMO.volunteerCode, "demo.code_done")}>3 · {t("demo.code")}</button>
+        <button className="btn secondary" onClick={() => run(DEMO.skip10, "demo.skip_done")}>{t("demo.skip")}</button>
       </div>
-      <h2>Test set-ups (one tap, starts fresh) · for usability sessions</h2>
+      <h2>{t("demo.setups")}</h2>
       <div className="grid">
-        <button className="btn secondary" onClick={() => { DB.reset(); run(DEMO.kitchenOffer, "Ready: new offer waiting at Hope Kitchen (T4 part 1)"); }}>T4a · Kitchen: new offer</button>
-        <button className="btn secondary" onClick={() => { DB.reset(); run(DEMO.readyForReceipt, "Ready: food arrived, receipt check waiting (T4 part 2)"); }}>T4b · Kitchen: receipt check</button>
-        <button className="btn secondary" onClick={() => { DB.reset(); run(DEMO.readyForRecipients, "Ready: food shared by SMS (T5)"); }}>T5 · Recipient: food shared</button>
+        <button className="btn secondary" onClick={() => fresh(DEMO.kitchenOffer, "demo.t4a_done")}>T4a · {t("demo.t4a")}</button>
+        <button className="btn secondary" onClick={() => fresh(DEMO.readyForReceipt, "demo.t4b_done")}>T4b · {t("demo.t4b")}</button>
+        <button className="btn secondary" onClick={() => fresh(DEMO.readyForRecipients, "demo.t5_done")}>T5 · {t("demo.t5")}</button>
       </div>
       <label className="switch">
         <input type="checkbox" checked={!!s.offline} onChange={(e) => DB.setOffline(e.target.checked)} />
-        Offline (E6): queue changes on this device
+        {t("demo.offline")}
       </label>
     </section>
   );

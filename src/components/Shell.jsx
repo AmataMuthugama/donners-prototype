@@ -80,7 +80,7 @@ export function AiInfoSheet({ onClose }) {
   return (
     <Sheet title={t("ai.title")} sub={t("ai.sub")} onClose={onClose}>
       <details className="story-in-sheet" open>
-        <summary>Story guide (for judges and testers)</summary>
+        <summary>{t("story.title_long")}</summary>
         <StoryList onGo={onClose} />
       </details>
       <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 8 }}>

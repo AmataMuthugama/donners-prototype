@@ -7,9 +7,11 @@ import { CircleCheck, Circle, ArrowRight, Route as RouteIcon, Play, RotateCcw } 
 import { DB, useDB } from "../core/store.js";
 import { storySteps } from "../core/flow.js";
 import { startVolunteerDemo } from "../pages/volunteer/logic.js";
+import { useT } from "../core/prefs.js";
 
 export function StoryList({ onGo }) {
   const s = useDB();
+  const t = useT();
   const nav = useNavigate();
   const steps = storySteps(s);
   const next = steps.find((x) => !x.done);
@@ -19,7 +21,7 @@ export function StoryList({ onGo }) {
   return (
     <div className="story">
       <p className="small muted" style={{ margin: 0 }}>
-        Follow one donation from a restaurant to a family. Steps tick themselves off as you use the portals. {doneCount} of {steps.length} done.
+        {t("story.intro", { n: doneCount, total: steps.length })}
       </p>
       <ol className="story-steps">
         {steps.map((st) => {
@@ -28,16 +30,16 @@ export function StoryList({ onGo }) {
             <li key={st.id} className={st.done ? "done" : now ? "now" : ""} aria-current={now ? "step" : undefined}>
               <span className="mark" aria-hidden>{st.done ? <CircleCheck size={18} /> : <Circle size={18} />}</span>
               <span className="grow">
-                <span className="who">{st.id}. {st.who}</span>
-                <span className="what">{st.what}</span>
+                <span className="who">{st.id}. {t("story.who_" + st.who)}</span>
+                <span className="what">{t(st.key, st.vars)}</span>
                 {now && st.demo === "start" && (
                   <button className="btn" style={{ marginTop: 6, minHeight: 40 }} onClick={start}>
-                    <Play size={16} aria-hidden />Start the story (demo: steps 1–2)
+                    <Play size={16} aria-hidden />{t("story.start")}
                   </button>
                 )}
                 {now && st.to && (
                   <button className="btn secondary" style={{ marginTop: 6, minHeight: 40 }} onClick={() => go(st.to)}>
-                    Open {st.who.toLowerCase()} portal <ArrowRight size={16} aria-hidden />
+                    {t("story.open_" + st.who)} <ArrowRight size={16} aria-hidden />
                   </button>
                 )}
               </span>
@@ -46,17 +48,18 @@ export function StoryList({ onGo }) {
         })}
       </ol>
       <p className="small muted" style={{ margin: 0 }}>
-        Steps 1–2 (donor and coordinator portals) are simulated with a demo button until Members 01 and 04 add their pages.
+        {t("story.note")}
       </p>
-      <button className="link-btn" onClick={() => { DB.reset(); go("/"); }}><RotateCcw size={14} aria-hidden /> Reset demo</button>
+      <button className="link-btn" onClick={() => { DB.reset(); go("/"); }}><RotateCcw size={14} aria-hidden /> {t("s0.reset")}</button>
     </div>
   );
 }
 
 export function StoryPanel() {
+  const t = useT();
   return (
-    <aside className="story-panel" aria-label="Story guide">
-      <h2 className="row"><RouteIcon size={20} aria-hidden />Story guide</h2>
+    <aside className="story-panel" aria-label={t("story.title")}>
+      <h2 className="row"><RouteIcon size={20} aria-hidden />{t("story.title")}</h2>
       <StoryList />
     </aside>
   );
