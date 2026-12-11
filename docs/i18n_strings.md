@@ -1,0 +1,172 @@
+# DONNERS language strings (copy of the project doc `donners/i18n_strings.md`)
+
+Edit the project doc first, then copy the tables here and run:
+`python3 scripts/strings_to_json.py docs/i18n_strings.md src/core/strings.json`
+
+Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
+
+| Key | English | සිංහල (draft) | தமிழ் (draft) |
+|---|---|---|---|
+| common.roles | Roles | භූමිකා | பாத்திரங்கள் |
+| common.simulated | Simulated AI · Sample data | අනුකරණය කළ AI · නියැදි දත්ත | உருவகப்படுத்திய AI · மாதிரித் தரவு |
+| common.language | Language | භාෂාව | மொழி |
+| common.theme_dark | Dark mode | අඳුරු ආකාරය | இருண்ட பயன்முறை |
+| common.theme_light | Light mode | ආලෝක ආකාරය | ஒளி பயன்முறை |
+| common.back | Back | ආපසු | பின் செல் |
+| common.close | Close | වසන්න | மூடு |
+| common.got_it | Got it | තේරුණා | புரிந்தது |
+| common.read_aloud | Read aloud | හඬින් කියවන්න | உரக்கப் படி |
+| common.offline | You're offline. Your changes are saved and will sync. | ඔබ නොබැඳි. ඔබේ වෙනස්කම් සුරැකී ඇත, පසුව යාවත්කාලීන වේ. | நீங்கள் இணைப்பில் இல்லை. உங்கள் மாற்றங்கள் சேமிக்கப்பட்டு பின்னர் ஒத்திசைக்கப்படும். |
+| common.syncing | Back online. Syncing… | නැවත සම්බන්ධයි. යාවත්කාලීන වෙමින්… | மீண்டும் இணைப்பில். ஒத்திசைக்கிறது… |
+| common.safe_by | Safe by {time} | {time} දක්වා ආරක්ෂිතයි | {time} வரை பாதுகாப்பானது |
+| common.min_left | {n} min left | විනාඩි {n}ක් ඉතිරියි | {n} நிமிடம் மீதம் |
+| common.allergens | Allergens (as declared) | ආසාත්මිකතා (ප්‍රකාශ කළ පරිදි) | ஒவ்வாமைப் பொருட்கள் (அறிவித்தபடி) |
+| common.none | None | නැත | இல்லை |
+| common.gluten | Gluten | ග්ලූටන් | குளூட்டன் |
+| common.rule_note | Starting rule, to be reviewed by a food-safety expert | ආරම්භක නීතියකි, ආහාර සුරක්ෂිතතා විශේෂඥයෙකු විසින් සමාලෝචනය කළ යුතුයි | தொடக்க விதி, உணவுப் பாதுகாப்பு நிபுணர் மதிப்பாய்வு செய்ய வேண்டும் |
+| ai.title | How DONNERS decides | DONNERS තීරණය කරන ආකාරය | DONNERS எப்படி முடிவு செய்கிறது |
+| ai.sub | Simulated AI: rules + sample data | අනුකරණය කළ AI: නීති + නියැදි දත්ත | உருவகப்படுத்திய AI: விதிகள் + மாதிரித் தரவு |
+| ai.p1 | Food safety uses fixed rules, never AI. | ආහාර සුරක්ෂිතතාවට ස්ථිර නීති පමණයි, AI නොවේ. | உணவுப் பாதுகாப்புக்கு நிலையான விதிகள் மட்டும், AI இல்லை. |
+| ai.p2 | Match suggestions always show their reasons. | යෝජනා සෑම විටම හේතු පෙන්වයි. | பொருத்தப் பரிந்துரைகள் எப்போதும் காரணங்களைக் காட்டும். |
+| ai.p3 | A coordinator approves every match. Kitchens can say no. | සෑම ගැළපීමක්ම සම්බන්ධීකාරකයෙකු අනුමත කරයි. කුස්සියට ප්‍රතික්ෂේප කළ හැක. | ஒவ்வொரு பொருத்தத்தையும் ஒருங்கிணைப்பாளர் அனுமதிக்கிறார். சமையலகம் மறுக்கலாம். |
+| ai.p4 | All names and places in this prototype are fictional. | මෙහි ඇති සියලු නම් සහ ස්ථාන කල්පිතයි. | இதிலுள்ள பெயர்கள், இடங்கள் அனைத்தும் கற்பனையானவை. |
+| k.role | Kitchen | කුස්සිය | சமையலகம் |
+| k.step_offer | Offer | යෝජනාව | வழங்கல் |
+| k.step_accept | Accept | පිළිගැනීම | ஏற்பு |
+| k.step_handover | Handover | භාරදීම | ஒப்படைப்பு |
+| k.step_receipt | Receipt | ලැබීම | பெறுதல் |
+| k1.need | {n} meals needed | ආහාර වේල් {n}ක් අවශ්‍යයි | {n} உணவுகள் தேவை |
+| k1.received | {n} of {total} received so far | මෙතෙක් {total}න් {n}ක් ලැබුණා | இதுவரை {total}-இல் {n} கிடைத்தது |
+| k1.storage | Storage | ගබඩා කිරීම | சேமிப்பு |
+| k1.open | Open today | අද විවෘතයි | இன்று திறந்திருக்கும் |
+| k1.offers | Incoming offers ({n}) | ලැබෙන යෝජනා ({n}) | வரும் வழங்கல்கள் ({n}) |
+| k1.new_offer | New offer | නව යෝජනාවක් | புதிய வழங்கல் |
+| k1.view | View offer | යෝජනාව බලන්න | வழங்கலைப் பார் |
+| k1.empty | No offers right now. We will show new food here. | දැනට යෝජනා නැත. නව ආහාර මෙහි පෙන්වයි. | இப்போது வழங்கல்கள் இல்லை. புதிய உணவு இங்கே காட்டப்படும். |
+| k.hot | Hot | උණුසුම් | சூடு |
+| k.chilled | Chilled | ශීතල | குளிர் |
+| k.nav_home | Home | මුල් පිටුව | முகப்பு |
+| k.nav_offers | Offers | යෝජනා | வழங்கல்கள் |
+| k.nav_community | Community | ප්‍රජාව | சமூகம் |
+| k2.passed | Passed food check | ආහාර පරීක්ෂාව සමත් | உணவுச் சோதனையில் தேர்ச்சி |
+| k2.why | Why you? · Simulated AI | ඇයි ඔබ? · අනුකරණය කළ AI | ஏன் நீங்கள்? · உருவகப்படுத்திய AI |
+| k2.see_score | See the score | ලකුණු බලන්න | மதிப்பெண்ணைப் பார் |
+| k2.accept | Accept offer | යෝජනාව පිළිගන්න | வழங்கலை ஏற்றுக்கொள் |
+| k2.cant | Can't take this | මෙය ගන්න බැහැ | இதை எடுக்க முடியாது |
+| k2.score_title | Why {kitchen}? | ඇයි {kitchen}? | ஏன் {kitchen}? |
+| k2.f_time | Time left before safe-by | ආරක්ෂිත කාලයට පෙර ඉතිරි කාලය | பாதுகாப்பு நேரத்துக்கு முன் மீதி நேரம் |
+| k2.f_need | Your unmet need tonight | අද රෑ ඔබේ ඉතිරි අවශ්‍යතාව | இன்றிரவு உங்கள் நிறைவேறாத தேவை |
+| k2.f_travel | Travel time | ගමන් කාලය | பயண நேரம் |
+| k2.f_fair | Fairness (not served recently) | සාධාරණත්වය (මෑතකදී නොලැබුණු) | நியாயம் (சமீபத்தில் கிடைக்காதது) |
+| k2.f_fit | Volunteer fit | ස්වේච්ඡා සේවකයාගේ ගැළපීම | தன்னார்வலர் பொருத்தம் |
+| k2.score_note | Example values from sample data. Never uses ratings, speed or past distance. | නියැදි දත්ත වලින් උදාහරණ අගයන්. ශ්‍රේණිගත කිරීම්, වේගය හෝ පෙර දුර කිසිදා භාවිත නොකරයි. | மாதிரித் தரவிலிருந்து எடுத்துக்காட்டு மதிப்புகள். மதிப்பீடு, வேகம், முந்தைய தூரம் ஒருபோதும் பயன்படுத்தப்படாது. |
+| k3.title | Can't take it? | ගන්න බැරිද? | எடுக்க முடியவில்லையா? |
+| k3.no_penalty | That's fine. There is no penalty. | කමක් නැහැ. දඩුවමක් නැහැ. | பரவாயில்லை. எந்த தண்டனையும் இல்லை. |
+| k3.ask | Tell us why so we can find a better match. | වඩා හොඳ ගැළපීමක් සොයන්න හේතුව කියන්න. | சிறந்த பொருத்தம் தேட காரணத்தைச் சொல்லுங்கள். |
+| k3.r_storage | Not enough storage right now | දැන් ප්‍රමාණවත් ගබඩා ඉඩ නැහැ | இப்போது போதுமான சேமிப்பு இடம் இல்லை |
+| k3.r_closed | We are closed at that time | ඒ වේලාවට අපි වසා ඇත | அந்த நேரத்தில் நாங்கள் மூடியிருப்போம் |
+| k3.r_toomuch | Too much food for us today | අද අපට ආහාර වැඩියි | இன்று எங்களுக்கு உணவு அதிகம் |
+| k3.r_cantuse | We can't use these items | මේ ආහාර අපට භාවිත කළ නොහැක | இந்தப் பொருட்களை எங்களால் பயன்படுத்த முடியாது |
+| k3.r_other | Other reason | වෙනත් හේතුවක් | வேறு காரணம் |
+| k3.next | We will offer this food to the next suitable kitchen. | මෙම ආහාර ඊළඟ සුදුසු කුස්සියට ලබා දෙනවා. | இந்த உணவை அடுத்த பொருத்தமான சமையலகத்துக்கு வழங்குவோம். |
+| k3.send | Send reason and decline | හේතුව යවා ප්‍රතික්ෂේප කරන්න | காரணத்தை அனுப்பி மறு |
+| k3.declined_toast | Thanks. The food is being offered to another kitchen. | ස්තූතියි. ආහාර වෙනත් කුස්සියකට ලබා දෙමින් පවතී. | நன்றி. உணவு வேறு சமையலகத்துக்கு வழங்கப்படுகிறது. |
+| k4.on_way | {name} is on the way | {name} එමින් සිටී | {name} வந்துகொண்டிருக்கிறார் |
+| k4.waiting | Finding a volunteer | ස්වේච්ඡා සේවකයෙකු සොයමින් | தன்னார்வலரைத் தேடுகிறது |
+| k4.arrives | Arrives about {time} | {time} පමණ පැමිණේ | சுமார் {time}-க்கு வருவார் |
+| k4.picked | Picked up at the restaurant | අවන්හලෙන් ලබාගත්තා | உணவகத்தில் எடுக்கப்பட்டது |
+| k4.on_way_step | On the way to you | ඔබ වෙත එමින් | உங்களை நோக்கி வருகிறது |
+| k4.arrives_step | Arrives at your kitchen | ඔබේ කුස්සියට පැමිණේ | உங்கள் சமையலகத்துக்கு வருகிறது |
+| k4.code | Handover code · show it after you see the food | භාරදීමේ කේතය · ආහාර දැක්කාට පසු පෙන්වන්න | ஒப்படைப்புக் குறியீடு · உணவைப் பார்த்த பிறகு காட்டவும் |
+| k4.share_q | How will you share this food? | මෙම ආහාර බෙදන්නේ කෙසේද? | இந்த உணவை எப்படிப் பகிர்வீர்கள்? |
+| k4.serve | Serve tonight at the kitchen | අද රෑ කුස්සියේදී බෙදන්න | இன்றிரவு சமையலகத்தில் பரிமாறு |
+| k4.sms | Private SMS to our own list | අපේම ලැයිස්තුවට පෞද්ගලික SMS | எங்கள் சொந்தப் பட்டியலுக்கு தனிப்பட்ட SMS |
+| k4.sms_note | Sent after the receipt check. No names. | ලැබීම පරීක්ෂා කළාට පසු යවයි. නම් නැත. | பெறுதல் சோதனைக்குப் பின் அனுப்பப்படும். பெயர்கள் இல்லை. |
+| k4.arrived | Food arrived · go to receipt check | ආහාර ලැබුණා · ලැබීම පරීක්ෂා කරන්න | உணவு வந்தது · பெறுதல் சோதனைக்குச் செல் |
+| k4.accepted_toast | Offer accepted. The volunteer has been told. | යෝජනාව පිළිගත්තා. ස්වේච්ඡා සේවකයාට දැනුම් දුන්නා. | வழங்கல் ஏற்கப்பட்டது. தன்னார்வலருக்குத் தெரிவிக்கப்பட்டது. |
+| k4.urgent | Only {n} minutes left | විනාඩි {n}ක් පමණයි ඉතිරි | {n} நிமிடங்கள் மட்டுமே மீதம் |
+| k4.urgent_note | Keep the food hot or chill it as soon as it arrives. If it is late, the coordinator is told automatically. | ආහාර ලැබුණු වහාම උණුසුම්ව හෝ ශීතලව තබන්න. ප්‍රමාද වුවහොත් සම්බන්ධීකාරකට ස්වයංක්‍රීයව දැනුම් දෙයි. | உணவு வந்தவுடன் சூடாக அல்லது குளிர்ச்சியாக வையுங்கள். தாமதமானால் ஒருங்கிணைப்பாளருக்குத் தானாகத் தெரிவிக்கப்படும். |
+| k5.title | Receipt check | ලැබීම පරීක්ෂාව | பெறுதல் சோதனை |
+| k5.sub | Check each item before you accept it | පිළිගැනීමට පෙර සෑම අයිතමයක්ම පරීක්ෂා කරන්න | ஏற்பதற்கு முன் ஒவ்வொரு பொருளையும் சரிபார்க்கவும் |
+| k5.summary | Accepted {a} · Rejected {r} | පිළිගත් {a} · ප්‍රතික්ෂේප {r} | ஏற்கப்பட்டது {a} · நிராகரிக்கப்பட்டது {r} |
+| k5.sent | {n} sent | {n}ක් එවා ඇත | {n} அனுப்பப்பட்டது |
+| k5.accepted | Accepted | පිළිගත්තා | ஏற்கப்பட்டது |
+| k5.rejected | Rejected | ප්‍රතික්ෂේප කළා | நிராகரிக்கப்பட்டது |
+| k5.reason | Reason for rejecting | ප්‍රතික්ෂේප කිරීමට හේතුව | நிராகரிப்பதற்கான காரணம் |
+| k5.reason_pick | Choose a reason | හේතුවක් තෝරන්න | காரணத்தைத் தேர்ந்தெடுக்கவும் |
+| k5.r_packaging | Packaging damaged (bag torn) | ඇසුරුම හානි වී ඇත (බෑගය ඉරී ඇත) | பொதி சேதமடைந்துள்ளது (பை கிழிந்துள்ளது) |
+| k5.r_temp | Not hot or cold enough | ප්‍රමාණවත් ලෙස උණුසුම් හෝ ශීතල නැත | போதுமான சூடு அல்லது குளிர் இல்லை |
+| k5.r_late | Arrived after safe-by time | ආරක්ෂිත කාලයෙන් පසු ලැබුණා | பாதுகாப்பு நேரத்துக்குப் பின் வந்தது |
+| k5.r_quality | Looks or smells wrong | පෙනුම හෝ ගඳ වැරදියි | தோற்றம் அல்லது மணம் சரியில்லை |
+| k5.r_count | Count is wrong | ගණන වැරදියි | எண்ணிக்கை தவறு |
+| k5.need_reason | Please choose a reason for the rejected items. | ප්‍රතික්ෂේප කළ අයිතම සඳහා හේතුවක් තෝරන්න. | நிராகரித்த பொருட்களுக்கு காரணத்தைத் தேர்ந்தெடுக்கவும். |
+| k5.note | Rejected items are not counted and never go to individuals. | ප්‍රතික්ෂේප කළ ආහාර ගණන් නොගනී, කිසිවෙකුට ලබා නොදේ. | நிராகரிக்கப்பட்டவை கணக்கில் எடுக்கப்படாது, எவருக்கும் வழங்கப்படாது. |
+| k5.confirm | Confirm receipt | ලැබීම තහවුරු කරන්න | பெறுதலை உறுதிப்படுத்து |
+| k5.confirm_q | Confirm receipt? | ලැබීම තහවුරු කරනවාද? | பெறுதலை உறுதிப்படுத்தவா? |
+| k5.confirm_note | Only accepted food counts and can be shared. | පිළිගත් ආහාර පමණක් ගණන් ගනී, බෙදිය හැක. | ஏற்கப்பட்ட உணவு மட்டுமே கணக்கிடப்படும், பகிரலாம். |
+| k5.points_note | {name} gets +10 points when you confirm | ඔබ තහවුරු කළ විට {name}ට ලකුණු +10ක් | நீங்கள் உறுதிப்படுத்தும்போது {name}-க்கு +10 புள்ளிகள் |
+| k5.yes | Yes, confirm receipt | ඔව්, තහවුරු කරන්න | ஆம், உறுதிப்படுத்து |
+| k5.edit | Go back and edit | ආපසු ගොස් වෙනස් කරන්න | திரும்பிச் சென்று திருத்து |
+| k5.saved_toast | Receipt saved. {name} +10 points · Dehiwala mission {n} / {target} meals. | ලැබීම සුරැකුණා. {name} +10 ලකුණු · දෙහිවල මෙහෙයුම {target}න් {n} | பெறுதல் சேமிக்கப்பட்டது. {name} +10 புள்ளிகள் · தெஹிவளை இலக்கு {n} / {target} |
+| k42.title | Share privately | පෞද්ගලිකව බෙදන්න | தனிப்பட்ட முறையில் பகிர் |
+| k42.sub | SMS to your kitchen's own list. Accepted food only. | ඔබේ කුස්සියේම ලැයිස්තුවට SMS. පිළිගත් ආහාර පමණයි. | உங்கள் சமையலகத்தின் சொந்தப் பட்டியலுக்கு SMS. ஏற்கப்பட்ட உணவு மட்டும். |
+| k42.privacy | No names, no photos. People reply 1 and get a private code. | නම් නැත, ඡායාරූප නැත. 1 යවා පෞද්ගලික කේතයක් ලබාගනී. | பெயர்கள் இல்லை, புகைப்படங்கள் இல்லை. 1 அனுப்பி தனிப்பட்ட குறியீடு பெறுவார்கள். |
+| k42.send | Send to my list | මගේ ලැයිස්තුවට යවන්න | என் பட்டியலுக்கு அனுப்பு |
+| k42.sent_toast | SMS sent to your list. You can see replies here. | ඔබේ ලැයිස්තුවට SMS යැව්වා. පිළිතුරු මෙහි දැකිය හැක. | உங்கள் பட்டியலுக்கு SMS அனுப்பப்பட்டது. பதில்களை இங்கே காணலாம். |
+| k42.reserved | {n} of {total} packets reserved | පැකට් {total}න් {n}ක් වෙන් කර ඇත | {total}-இல் {n} பொதிகள் முன்பதிவு |
+| k42.serve_done | Saved. Serve the accepted food tonight at the kitchen. | සුරැකුණා. පිළිගත් ආහාර අද රෑ කුස්සියේදී බෙදන්න. | சேமிக்கப்பட்டது. ஏற்கப்பட்ட உணவை இன்றிரவு சமையலகத்தில் பரிமாறுங்கள். |
+| k42.sms_one | 1 SMS · {n} of 160 characters | SMS 1 · අක්ෂර 160න් {n} | 1 SMS · 160-இல் {n} எழுத்துகள் |
+| k42.sms_many | {parts} SMS · Unicode, 67 characters per part | SMS {parts} · Unicode, කොටසකට අක්ෂර 67 | {parts} SMS · Unicode, ஒரு பகுதிக்கு 67 எழுத்துகள் |
+| sms.offer | DONNERS: Food packets at {kitchen} tonight {from}-{to}. Reply 1 to reserve. | DONNERS: අද රෑ {from}-{to} {kitchen} එකේ කෑම පැකට් ලැබෙනවා. වෙන් කරගන්න 1 යවන්න. | DONNERS: இன்று இரவு {from}-{to} {kitchen}-ல் உணவுப் பொதிகள் உள்ளன. முன்பதிவு செய்ய 1 அனுப்பவும். |
+| sms.reserved | {n} packets reserved. Code {code}. {kitchen}, {from}-{to}. No name needed. | පැකට් {n}ක් වෙන් කළා. කේතය {code}. {kitchen}, {from}-{to}. නම අවශ්‍ය නැත. | {n} பொதிகள் முன்பதிவு. குறியீடு {code}. {kitchen}, {from}-{to}. பெயர் தேவையில்லை. |
+| sms.none_left | Sorry, all packets are reserved. We will SMS you next time. | සමාවන්න, සියලු පැකට් වෙන් වී ඇත. ඊළඟ වතාවේ SMS කරනවා. | மன்னிக்கவும், எல்லா பொதிகளும் முன்பதிவாகிவிட்டன. அடுத்த முறை SMS அனுப்புவோம். |
+| r1.title | Basic phone | සාමාන්‍ය දුරකථනය | சாதாரண தொலைபேசி |
+| r1.sub | Reserve by SMS. No app, no internet. | SMS මගින් වෙන් කරන්න. ඇප් හෝ අන්තර්ජාලය අවශ්‍ය නැත. | SMS மூலம் முன்பதிவு. செயலியோ இணையமோ தேவையில்லை. |
+| r1.step1 | The kitchen's SMS arrives | කුස්සියේ SMS එක ලැබේ | சமையலகத்தின் SMS வருகிறது |
+| r1.step2 | Press 1, then Reply | 1 ඔබා Reply ඔබන්න | 1-ஐ அழுத்தி Reply அழுத்தவும் |
+| r1.step3 | A private code comes back | පෞද්ගලික කේතයක් ලැබේ | தனிப்பட்ட குறியீடு வருகிறது |
+| r1.no_sms | No SMS yet. The kitchen has not shared food. | තවම SMS නැත. කුස්සිය ආහාර බෙදා නැත. | இன்னும் SMS இல்லை. சமையலகம் உணவைப் பகிரவில்லை. |
+| r.role | Recipient | ලබන්නා | பெறுநர் |
+| r2.title | Food near you | ඔබ අසල ආහාර | உங்கள் அருகில் உணவு |
+| r2.sub | Shared privately by {kitchen} | {kitchen} විසින් පෞද්ගලිකව බෙදයි | {kitchen} தனிப்பட்ட முறையில் பகிர்கிறது |
+| r2.available | Available tonight | අද රෑ ලබාගත හැක | இன்றிரவு கிடைக்கும் |
+| r2.left | {n} left | {n}ක් ඉතිරියි | {n} மீதம் |
+| r2.pickup | Pick up | ලබාගන්න | எடுத்துக்கொள்ளும் நேரம் |
+| r2.privacy | We never ask for your name or show it to anyone. | අපි කිසිදා ඔබේ නම අහන්නේ නැහැ, කාටවත් පෙන්වන්නේ නැහැ. | உங்கள் பெயரை நாங்கள் ஒருபோதும் கேட்பதில்லை, யாருக்கும் காட்டுவதில்லை. |
+| r2.reserve | Reserve food | ආහාර වෙන් කරන්න | உணவை முன்பதிவு செய் |
+| r2.empty | No food shared near you right now. Kitchens will SMS you when there is. | දැනට ඔබ අසල ආහාර නැත. ඇති විට කුස්සි SMS කරයි. | இப்போது உங்கள் அருகில் உணவு இல்லை. இருக்கும்போது சமையலகங்கள் SMS அனுப்பும். |
+| r3.title | Reserve privately | පෞද්ගලිකව වෙන් කරන්න | தனிப்பட்ட முறையில் முன்பதிவு |
+| r3.how_many | How many packets do you need? | ඔබට පැකට් කීයක් අවශ්‍යද? | உங்களுக்கு எத்தனை பொதிகள் வேண்டும்? |
+| r3.packets | Packets | පැකට් | பொதிகள் |
+| r3.reserve_n | Reserve {n} packets | පැකට් {n}ක් වෙන් කරන්න | {n} பொதிகளை முன்பதிவு செய் |
+| r3.help_q | No smartphone, or need help? | ස්මාර්ට් ෆෝන් නැද්ද, නැත්නම් උදව් ඕනෑද? | ஸ்மார்ட்போன் இல்லையா, அல்லது உதவி வேண்டுமா? |
+| r3.help | Call or visit {kitchen}. They can reserve for you. | {kitchen} අමතන්න හෝ යන්න. ඔවුන් ඔබ වෙනුවෙන් වෙන් කරයි. | {kitchen}-ஐ அழையுங்கள் அல்லது செல்லுங்கள். அவர்கள் உங்களுக்காக முன்பதிவு செய்வார்கள். |
+| r3.ask_kitchen | Ask the kitchen to reserve for me | මා වෙනුවෙන් වෙන් කරන්න කුස්සියෙන් ඉල්ලන්න | எனக்காக முன்பதிவு செய்ய சமையலகத்தைக் கேள் |
+| r3.asked_toast | The kitchen will keep {n} packets for you. Show code {code}. | කුස්සිය ඔබ වෙනුවෙන් පැකට් {n}ක් තබයි. කේතය {code} පෙන්වන්න. | சமையலகம் உங்களுக்காக {n} பொதிகளை வைத்திருக்கும். குறியீடு {code} காட்டவும். |
+| r3.privacy | No name needed. You only get a pickup code. | නම අවශ්‍ය නැත. ඔබට ලැබෙන්නේ ලබාගැනීමේ කේතයක් පමණයි. | பெயர் தேவையில்லை. உங்களுக்கு ஒரு குறியீடு மட்டும் கிடைக்கும். |
+| r4.title | You're all set | සියල්ල සූදානම් | எல்லாம் தயார் |
+| r4.code | Your pickup code | ඔබේ ලබාගැනීමේ කේතය | உங்கள் பெறுதல் குறியீடு |
+| r4.show | Show this code at the kitchen. No need to give your name. | මෙම කේතය කුස්සියේදී පෙන්වන්න. ඔබේ නම කීමට අවශ්‍ය නැත. | இந்தக் குறியீட்டை சமையலகத்தில் காட்டுங்கள். உங்கள் பெயர் தேவையில்லை. |
+| r4.place | Place | ස්ථානය | இடம் |
+| r4.time | Time | වේලාව | நேரம் |
+| r4.food | Food | ආහාර | உணவு |
+| r4.tonight | Tonight {from} – {to} | අද රෑ {from} – {to} | இன்றிரவு {from} – {to} |
+| r4.packets_of | {n} × {food} | {food} × {n} | {food} × {n} |
+| r4.collected | I've collected my food | මට ආහාර ලැබුණා | என் உணவைப் பெற்றேன் |
+| r4.none | You have no reservation yet. | ඔබට තවම වෙන් කිරීමක් නැත. | உங்களுக்கு இன்னும் முன்பதிவு இல்லை. |
+| r4.lang_title | Choose your language | ඔබේ භාෂාව තෝරන්න | உங்கள் மொழியைத் தேர்ந்தெடுக்கவும் |
+| r4.lang_note | The whole app and your SMS switch together. | සම්පූර්ණ ඇප් එක සහ ඔබේ SMS එකට මාරු වේ. | முழு செயலியும் உங்கள் SMS-உம் ஒன்றாக மாறும். |
+| r5.title | Did you get your food? | ඔබට ආහාර ලැබුණාද? | உங்களுக்கு உணவு கிடைத்ததா? |
+| r5.yes | Yes, I got it | ඔව්, ලැබුණා | ஆம், கிடைத்தது |
+| r5.report | Report a problem privately | ගැටලුවක් පෞද්ගලිකව දැනුම් දෙන්න | பிரச்சினையைத் தனிப்பட்ட முறையில் தெரிவி |
+| r5.what | What went wrong? | මොකක්ද වැරදුණේ? | என்ன தவறு நடந்தது? |
+| r5.p_missing | Food was not there | ආහාර එහි තිබුණේ නැහැ | உணவு அங்கு இல்லை |
+| r5.p_unsafe | Food looked or smelled unsafe | ආහාරයේ පෙනුම හෝ ගඳ අනාරක්ෂිත බව පෙනුණා | உணவு பாதுகாப்பற்றதாகத் தோன்றியது அல்லது மணத்தது |
+| r5.p_other | Something else | වෙනත් දෙයක් | வேறு ஏதாவது |
+| r5.send | Send privately | පෞද්ගලිකව යවන්න | தனிப்பட்ட முறையில் அனுப்பு |
+| r5.privacy | Only the DONNERS coordinator sees reports. Your name is never shared. | වාර්තා දකින්නේ DONNERS සම්බන්ධීකාරක පමණයි. ඔබේ නම කිසිදා බෙදා නොගනී. | அறிக்கைகளை DONNERS ஒருங்கிணைப்பாளர் மட்டுமே பார்ப்பார். உங்கள் பெயர் ஒருபோதும் பகிரப்படாது. |
+| r5.sent_toast | Sent privately. Only the coordinator sees it. | පෞද්ගලිකව යැව්වා. දකින්නේ සම්බන්ධීකාරක පමණයි. | தனிப்பட்ட முறையில் அனுப்பப்பட்டது. ஒருங்கிணைப்பாளர் மட்டுமே பார்ப்பார். |
+| r5.thanks | Thank you. Enjoy your meal. | ස්තූතියි. ආහාරය රස විඳින්න. | நன்றி. உணவை அனுபவியுங்கள். |
+| food.rice | Rice and curry | බත් සහ කරි | சோறு கறி |
+| food.rice_packet | Rice and curry packet | බත් පැකට් | சோறு கறி பொதி |
+| food.bread | Bread rolls | පාන් රෝල් | ரொட்டி ரோல்கள் |

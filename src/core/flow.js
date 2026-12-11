@@ -1,0 +1,207 @@
+// Kitchen + recipient actions on the shared store. Follows spec sections 4, 6.4 and 6.5.
+// Extra fields (documented in donners/kitchen_recipient_integration.md):
+//   donation.match.kitchenReply / kitchenDeclineReason, donation.shareMethod, donation.pointsAwarded,
+//   state.shares[], state.recipients[], state.reports[], state.smsLog[]
+import { DB, nowMin, toMin, fmtTime } from "./store.js";
+
+export const HOPE = "KI-1";
+const MY_CODE_KEY = "donners_my_code_v1"; // this device's pickup code (never a name)
+
+// ---------- reading helpers ----------
+export function kitchenById(s, id) { return s.kitchens.find((k) => k.id === id); }
+export function volunteerById(s, id) { return s.volunteers.find((v) => v.id === id); }
+export function acceptedVolunteer(d) { const a = (d.ladder || []).find((l) => l.reply === "accepted"); return a ? a.volunteerId : null; }
+
+// Offers waiting for this kitchen's answer
+export function offersFor(s, kitchenId) {
+  return s.donations.filter((d) => d.match && d.match.kitchenId === kitchenId && !d.match.kitchenReply &&
+    ["matched", "offered", "accepted", "picked_up"].includes(d.status));
+}
+// The donation this kitchen accepted and is still handling
+export function activeFor(s, kitchenId) {
+  return s.donations.find((d) => d.match && d.match.kitchenId === kitchenId && d.match.kitchenReply === "accepted" && d.status !== "cancelled_safe");
+}
+export function minsLeft(s, d) { return toMin(d.safeBy) - nowMin(s); }
+
+export function receiptTotals(d) {
+  const acc = (d.receipt || []).reduce((a, r) => a + (r.accepted || 0), 0);
+  const rej = (d.receipt || []).reduce((a, r) => a + (r.rejected || 0), 0);
+  return { accepted: acc, rejected: rej };
+}
+
+// Mission progress counts ONLY quantities accepted at the kitchen receipt check (spec 6.4, 6.5)
+export function missionProgress(s, area = "Dehiwala") {
+  const m = s.missions.find((x) => x.area === area);
+  if (!m) return null;
+  const confirmed = s.donations.filter((d) => d.status === "delivered" && kitchenById(s, d.match?.kitchenId)?.area === area)
+    .reduce((a, d) => a + receiptTotals(d).accepted, 0);
+  return { ...m, progress: m.base + confirmed };
+}
+
+// ---------- kitchen actions ----------
+export function kitchenAccept(id) {
+  DB.update((s) => {
+    const d = s.donations.find((x) => x.id === id);
+    d.match.kitchenReply = "accepted";
+    const k = kitchenById(s, d.match.kitchenId);
+    d.handoverCode = d.handoverCode || k.handoverCode || "4729";
+    d.log.push({ at: Date.now(), who: k.name, what: "Kitchen accepted the offer" });
+  }, "Kitchen accepted offer");
+}
+
+export function kitchenDecline(id, reason) {
+  DB.update((s) => {
+    const d = s.donations.find((x) => x.id === id);
+    d.match.kitchenReply = "declined";
+    d.match.kitchenDeclineReason = reason;
+    d.alert = "kitchen_declined"; // coordinator (C5) re-matches; no penalty for the kitchen
+    d.log.push({ at: Date.now(), who: kitchenById(s, d.match.kitchenId).name, what: "Kitchen declined: " + reason });
+  }, "Kitchen declined offer");
+}
+
+export function setShareMethod(id, method) {
+  DB.update((s) => { s.donations.find((x) => x.id === id).shareMethod = method; }, "Share method");
+}
+
+// rows: [{ itemId, accepted, rejected, reason }]
+export function confirmReceipt(id, rows) {
+  let result = {};
+  DB.update((s) => {
+    const d = s.donations.find((x) => x.id === id);
+    const k = kitchenById(s, d.match.kitchenId);
+    d.receipt = rows;
+    d.handover = d.handover || {};
+    d.handover.kitchenAt = Date.now();
+    d.status = "delivered";
+    const { accepted, rejected } = receiptTotals(d);
+    k.receivedToday = (k.receivedToday || 0) + accepted;
+    d.log.push({ at: Date.now(), who: k.name, what: `Receipt check: ${accepted} accepted, ${rejected} rejected` });
+    result = { accepted, rejected, points: awardIfBoth(s, d) };
+  }, "Receipt check");
+  return result;
+}
+
+// +10 when BOTH volunteer and kitchen confirmed the handover, daily cap 50 (spec 6.4). Same rule as Member 03's vol.js.
+export function awardIfBoth(s, d) {
+  if (d.pointsAwarded || !d.handover?.volunteerAt || !d.handover?.kitchenAt) return false;
+  const v = volunteerById(s, acceptedVolunteer(d));
+  if (!v) return false;
+  const add = Math.max(0, Math.min(10, 50 - (v.pointsToday || 0)));
+  v.points += add; v.pointsToday = (v.pointsToday || 0) + add; v.verifiedHandovers = (v.verifiedHandovers || 0) + 1;
+  if (v.verifiedHandovers >= 10 && !v.badges.includes("ten_handovers")) v.badges.push("ten_handovers");
+  d.pointsAwarded = true;
+  return true;
+}
+
+// Share accepted food only. Rejected items never reach recipients (E5).
+export function shareFood(id, method) {
+  DB.update((s) => {
+    const d = s.donations.find((x) => x.id === id);
+    const k = kitchenById(s, d.match.kitchenId);
+    const items = d.items.map((it) => {
+      const r = (d.receipt || []).find((x) => x.itemId === it.id);
+      return { itemId: it.id, food: it.category === "cooked" ? "rice" : "bread", name: it.name, allergens: it.allergens || [],
+               total: r ? r.accepted : 0, reserved: 0 };
+    }).filter((x) => x.total > 0);
+    const [from, to] = k.pickupWindow || ["19:30", "20:00"];
+    s.shares = s.shares.filter((x) => x.donationId !== id);
+    s.shares.push({ id: "SH-" + id.slice(3), donationId: id, kitchenId: k.id, method, from, to, items, sentAt: Date.now(), perHousehold: 3 });
+    d.shareMethod = method;
+    if (method === "sms") s.smsLog = [{ at: Date.now(), kind: "offer", shareId: "SH-" + id.slice(3) }];
+    d.log.push({ at: Date.now(), who: k.name, what: method === "sms" ? "Shared privately by SMS" : "Serving tonight at the kitchen" });
+  }, "Share food");
+}
+
+// ---------- recipient actions (no names stored, ever) ----------
+export function activeShare(s) { return s.shares.find((x) => x.method === "sms"); }
+export function itemLeft(it) { return it.total - it.reserved; }
+
+export function reserve(shareId, itemId, n, via, language) {
+  let code = null;
+  DB.update((s) => {
+    const sh = s.shares.find((x) => x.id === shareId);
+    const it = sh && sh.items.find((x) => x.itemId === itemId);
+    if (!it || itemLeft(it) < n) return;
+    it.reserved += n;
+    code = s.nextCode++;
+    s.recipients.push({ code, kitchenId: sh.kitchenId, shareId, itemId, reserved: n, language, via, collected: false, at: Date.now() });
+  }, "Reservation");
+  if (code) { try { localStorage.setItem(MY_CODE_KEY, String(code)); } catch { /* ignore */ } }
+  return code;
+}
+export function myCode() { try { return Number(localStorage.getItem(MY_CODE_KEY)) || null; } catch { return null; } }
+export function myReservation(s) { const c = myCode(); return c ? s.recipients.find((r) => r.code === c) : null; }
+
+export function markCollected(code) {
+  DB.update((s) => { const r = s.recipients.find((x) => x.code === code); if (r) r.collected = true; }, "Collected");
+}
+export function reportProblem(code, reason) {
+  DB.update((s) => { s.reports.push({ at: Date.now(), code, reason, seenBy: "coordinator only" }); }, "Private report");
+}
+
+// ---------- demo shortcuts (testing and video only; clearly labelled in the UI) ----------
+function demoDonation(s) {
+  const now = Date.now();
+  return {
+    id: "DN-0142", donorId: "DO-1", createdAt: now - 20 * 60000,
+    items: [
+      { id: "IT-1", name: "Rice and curry", category: "cooked", qty: 25, unit: "portions", packaging: "Sealed food boxes",
+        preparedAt: "18:15", holding: "hot", tempC: 62, tempMeasured: true, holdingSince: "18:15", allergens: [] },
+      { id: "IT-2", name: "Bread rolls", category: "bakery", qty: 20, unit: "rolls", packaging: "Paper bags",
+        preparedAt: "16:00", holding: "room", tempC: null, tempMeasured: false, holdingSince: "16:00", allergens: ["gluten"] },
+    ],
+    pickup: { ...s.donors[0].savedPickup },
+    loadKg: 9,
+    status: "accepted",
+    safeBy: "20:15", // cooked meal: 2 h from leaving hot holding at 6:15 PM (spec 6.1)
+    ruleResults: [
+      { itemId: "IT-1", result: "human_check", rule: "Cooked meal: hot >= 60 °C, measured, registered kitchen only", reviewer: "Coordinator", decision: "eligible" },
+      { itemId: "IT-2", result: "pass", rule: "Same-day bakery" },
+    ],
+    match: {
+      kitchenId: HOPE, volunteerId: "VO-1",
+      scores: { time: 27, need: 25, travel: 16, fair: 12, fit: 8, total: 88 },
+      reason: "Hope Kitchen needs 40 meals tonight, can keep them hot and is 12 minutes away.",
+      alternatives: [{ kitchenId: "KI-4", total: 71 }, { kitchenId: "KI-2", total: 54 }],
+      kitchenReply: null,
+    },
+    ladder: [
+      { volunteerId: "VO-1", offeredAt: now - 15 * 60000, reply: "declined" },
+      { volunteerId: "VO-2", offeredAt: now - 12 * 60000, reply: "accepted" },
+    ],
+    handover: { volunteerAt: null, kitchenAt: null },
+    pickupCheck: {}, receipt: [],
+    log: [{ at: now, who: "Demo", what: "Demo shortcut: offer sent to Hope Kitchen" }],
+  };
+}
+
+export const DEMO = {
+  kitchenOffer() {
+    DB.update((s) => {
+      s.donations = s.donations.filter((d) => d.id !== "DN-0142");
+      s.donations.push(demoDonation(s));
+      s.shares = []; s.recipients = []; s.smsLog = []; s.nextCode = 58;
+      s.clock = { base: 19 * 60, startedAt: Date.now(), skip: 0 };
+    }, "Demo: kitchen offer");
+  },
+  pickedUp() {
+    DB.update((s) => {
+      let d = s.donations.find((x) => x.id === "DN-0142");
+      if (!d) { d = demoDonation(s); s.donations.push(d); }
+      d.status = "picked_up";
+      d.pickedUpAt = fmtTime(nowMin(s));
+      d.pickupCheck = { sealed: true, labelled: true, hotStillHot: true, countCorrect: true };
+    }, "Demo: picked up");
+  },
+  volunteerCode() {
+    DB.update((s) => {
+      const d = s.donations.find((x) => x.id === "DN-0142");
+      if (!d) return;
+      d.handover = d.handover || {};
+      d.handover.volunteerAt = Date.now(); // Ashan typed the kitchen code on V6
+      if (d.status === "accepted") d.status = "picked_up";
+      awardIfBoth(s, d);
+    }, "Demo: volunteer entered code");
+  },
+  skip10() { DB.update((s) => { s.clock.skip = (s.clock.skip || 0) + 10; }, "Demo: skip 10 min"); },
+};

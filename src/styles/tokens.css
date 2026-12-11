@@ -1,0 +1,68 @@
+/* DONNERS design tokens (Member 03 tokens v1.2 + spec section 7), light and dark.
+   Fonts: Inter, Noto Sans Sinhala, Noto Sans Tamil (SIL OFL). Icons: Lucide (ISC). */
+
+:root {
+  --color-brand: #007D5F;
+  --color-on-brand: #FFFFFF;
+  --color-brand-text: #007D5F;
+  --color-dark: #153F35;
+  --color-tint: #EAF4EF;
+  --color-text: #1E2622;
+  --color-muted: #5B6762;
+  --color-border: #D5DED9;
+  --color-warning: #B26A00;
+  --color-warning-text: #9A5B00;
+  --color-error: #B3261E;
+  --color-surface: #FFFFFF;
+  --color-page: #F4F7F5;
+  --color-warn-bg: #FFF4E0;
+  --color-err-bg: #FCEBEA;
+  --color-info-bg: #EEF1F0;
+  --hero-soft: #24574A;
+  --hero-line: #9FD3BF;
+  --hero-muted: #C7DDD5;
+  --toast-bg: #1E2622;
+  --toast-text: #FFFFFF;
+  --shadow: 0 2px 12px rgba(8, 38, 30, 0.08);
+  --scrim: rgba(0, 0, 0, 0.55);
+
+  --space-4: 4px; --space-8: 8px; --space-12: 12px; --space-16: 16px; --space-24: 24px; --space-32: 32px;
+  --radius-card: 12px; --radius-ctrl: 10px; --radius-chip: 999px;
+  --size-tap-min: 44px;
+
+  --fs-small: 0.8125rem;  /* 13 */
+  --fs-body: 0.9375rem;   /* 15 */
+  --fs-title: 1.125rem;   /* 18 */
+  --fs-display: 1.75rem;  /* 28 */
+
+  --font: "Inter", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-brand-text: #4CC9A0;
+  --color-dark: #0B201A;
+  --color-tint: #163A30;
+  --color-text: #E6EFEB;
+  --color-muted: #9FB3AB;
+  --color-border: #2B3F38;
+  --color-warning: #E0A040;
+  --color-warning-text: #F2B65C;
+  --color-error: #FF8A80;
+  --color-surface: #14231E;
+  --color-page: #0C1814;
+  --color-warn-bg: #3A2C12;
+  --color-err-bg: #3B1A17;
+  --color-info-bg: #1B2A25;
+  --hero-soft: #1E4A3E;
+  --hero-line: #7FD6B5;
+  --hero-muted: #B5CEC5;
+  --toast-bg: #E6EFEB;
+  --toast-text: #0C1814;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  color-scheme: dark;
+}
+
+:lang(si) { --font: "Noto Sans Sinhala", "Iskoola Pota", "Nirmala UI", "Inter", sans-serif; }
+:lang(ta) { --font: "Noto Sans Tamil", "Latha", "Nirmala UI", "Inter", sans-serif; }
+.low-data { --font: system-ui, sans-serif; }
