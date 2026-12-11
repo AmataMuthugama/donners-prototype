@@ -126,3 +126,10 @@ export function timerState(minsLeft) {
   if (minsLeft <= 60) return "soon";
   return "normal";
 }
+
+// Real connection loss (for example airplane mode) switches the app to offline mode too,
+// and syncs the queue when the connection comes back (E6). The demo switch still works on its own.
+if (typeof window !== "undefined") {
+  window.addEventListener("offline", () => { if (!DB.get().offline) DB.setOffline(true); });
+  window.addEventListener("online", () => { if (DB.get().offline) DB.setOffline(false); });
+}
