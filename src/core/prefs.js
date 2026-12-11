@@ -40,6 +40,7 @@ export function translate(lang, key, vars) {
   if (vars) Object.keys(vars).forEach((k) => { s = s.split("{" + k + "}").join(vars[k]); });
   return s;
 }
+export function currentLang() { return prefs.lang; }
 export function useT() {
   const { lang } = usePrefs();
   const t = (key, vars) => translate(lang, key, vars);

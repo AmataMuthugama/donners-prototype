@@ -272,3 +272,30 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | food.bread_1 | 1 bread roll | පාන් රෝල් 1 | 1 ரொட்டி ரோல் |
 | r3.reserve_1 | Reserve 1 packet | පැකට් 1ක් වෙන් කරන්න | 1 பொதியை முன்பதிவு செய் |
 | k42.walkin_save_1 | Reserve 1 packet | පැකට් 1ක් වෙන් කරන්න | 1 பொதியை முன்பதிவு செய் |
+| time.left_h | {h} h {m} min left | තව පැය {h} විනාඩි {m} | இன்னும் {h} ம {m} நிமி |
+| time.left_m | {m} min left | තව විනාඩි {m} | இன்னும் {m} நிமி |
+| time.up | Time is up | කාලය අවසන් | நேரம் முடிந்தது |
+| k2.title | Offer {id} | යෝජනාව {id} | வழங்கல் {id} |
+| food.rice_qty | {n} rice and curry | බත් සහ කරි {n} | {n} சோறு கறி |
+| food.bread_qty | {n} bread rolls | පාන් රෝල් {n} | {n} ரொட்டி ரோல்கள் |
+| unit.portions | portions | කොටස් | பங்குகள் |
+| unit.rolls | rolls | රෝල් | ரோல்கள் |
+| s0.title | From surplus to a meal that arrives. | ඉතිරි ආහාරයේ සිට ලැබෙන ආහාර වේලක් දක්වා. | மீதமுள்ள உணவிலிருந்து வந்து சேரும் உணவு வரை. |
+| s0.sub | In real use, each person only sees their own portal. Here you can switch between them to follow one donation from a restaurant to a family. | සැබෑ භාවිතයේදී සෑම කෙනෙක්ම දකින්නේ තමන්ගේ ද්වාරය පමණයි. මෙහිදී එක් පරිත්‍යාගයක් අවන්හලක සිට පවුලක් දක්වා යන හැටි බලන්න ඒවා අතර මාරු විය හැක. | உண்மையான பயன்பாட்டில் ஒவ்வொருவரும் தங்கள் பகுதியை மட்டுமே பார்ப்பார்கள். ஒரு நன்கொடை உணவகத்திலிருந்து குடும்பம் வரை செல்வதைப் பின்தொடர இங்கே அவற்றுக்கிடையே மாறலாம். |
+| s0.soon | Coming soon | ඉක්මනින් | விரைவில் |
+| s0.donor | Donor portal | පරිත්‍යාගශීලී ද්වාරය | நன்கொடையாளர் பகுதி |
+| s0.donor_text | Restaurants and shops list spare food · D1–D8 (Member 01) | අවන්හල් සහ කඩ ඉතිරි ආහාර ලැයිස්තුගත කරයි · D1–D8 (සාමාජික 01) | உணவகங்களும் கடைகளும் மீதமுள்ள உணவைப் பட்டியலிடுகின்றன · D1–D8 (உறுப்பினர் 01) |
+| s0.volunteer | Volunteer app | ස්වේච්ඡා සේවක යෙදුම | தன்னார்வலர் செயலி |
+| s0.volunteer_text | Sachini and Ashan carry food on their bikes · V1–V8, G1 | සචිනි සහ අශාන් බයිසිකලයෙන් ආහාර ගෙන යයි · V1–V8, G1 | சச்சினியும் அஷானும் சைக்கிளில் உணவைக் கொண்டு செல்கின்றனர் · V1–V8, G1 |
+| s0.kitchen | Kitchen portal | කුස්සිය ද්වාරය | சமையலக பகுதி |
+| s0.kitchen_text | Hope Community Kitchen accepts, checks and shares food · K1–K5 | Hope Community Kitchen ආහාර පිළිගෙන, පරීක්ෂා කර බෙදයි · K1–K5 | Hope Community Kitchen உணவை ஏற்று, சரிபார்த்து, பகிர்கிறது · K1–K5 |
+| s0.sms | Recipient · basic phone (SMS) | ලබන්නා · සාමාන්‍ය දුරකථනය (SMS) | பெறுநர் · சாதாரண தொலைபேசி (SMS) |
+| s0.sms_text | Harini reserves food by text message, no app · R1 | හරිනි SMS මගින් ආහාර වෙන් කරයි, යෙදුමක් නැත · R1 | ஹரினி குறுஞ்செய்தி மூலம் உணவை முன்பதிவு செய்கிறார், செயலி இல்லை · R1 |
+| s0.portal | Recipient portal · smartphone | ලබන්නාගේ ද්වාරය · ස්මාර්ට් ෆෝන් | பெறுநர் பகுதி · ஸ்மார்ட்போன் |
+| s0.portal_text | No name, no login: food near you, a private pickup code · R0, R2–R5 | නමක් නැත, ලොගින් නැත: ළඟ ඇති ආහාර, පෞද්ගලික කේතයක් · R0, R2–R5 | பெயர் இல்லை, உள்நுழைவு இல்லை: அருகிலுள்ள உணவு, தனிப்பட்ட குறியீடு · R0, R2–R5 |
+| s0.coord | Coordinator dashboard | සම්බන්ධීකාරක පුවරුව | ஒருங்கிணைப்பாளர் பலகை |
+| s0.coord_text | The organiser approves matches and handles problems · C1–C6 (Member 04) | සංවිධායක ගැළපීම් අනුමත කර ගැටලු විසඳයි · C1–C6 (සාමාජික 04) | ஒருங்கிணைப்பாளர் பொருத்தங்களை அங்கீகரித்து சிக்கல்களைக் கையாளுகிறார் · C1–C6 (உறுப்பினர் 04) |
+| s0.reset | Reset demo | ඩෙමෝව නැවත අරඹන්න | டெமோவை மீட்டமை |
+| s0.fictional | All names and places are fictional. | සියලු නම් සහ ස්ථාන කල්පිතයි. | எல்லாப் பெயர்களும் இடங்களும் கற்பனையானவை. |
+| s0.demo | Show demo controls (for testing and the video) | ඩෙමෝ පාලන පෙන්වන්න (පරීක්ෂණ සහ වීඩියෝව සඳහා) | டெமோ கட்டுப்பாடுகளைக் காட்டு (சோதனை மற்றும் வீடியோவுக்கு) |
+| k2.measured | measured | මැන ඇත | அளக்கப்பட்டது |

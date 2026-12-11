@@ -3,6 +3,7 @@
 // Offline (E6): changes stay on this device in a queue and are written to the shared state when back online.
 import { useSyncExternalStore } from "react";
 import { initialState } from "./data.js";
+import { translate, currentLang } from "./prefs.js";
 
 const KEY = "donners_db_v1";
 const LOCAL_KEY = "donners_db_local_v1"; // this device's copy while offline
@@ -114,9 +115,11 @@ export function fmtRange(fromHHMM, toHHMM) { // "7:30 – 8:00 PM"
   return a.slice(-2) === b.slice(-2) ? `${a.slice(0, -3)} – ${b}` : `${a} – ${b}`;
 }
 export function fmtLeft(mins) {
-  if (mins <= 0) return "time is up";
+  // Uses the viewer's language (EN / SI / TA)
+  const L = currentLang();
+  if (mins <= 0) return translate(L, "time.up");
   const h = Math.floor(mins / 60), m = mins % 60;
-  return h ? `${h} h ${m} min left` : `${m} min left`;
+  return h ? translate(L, "time.left_h", { h, m }) : translate(L, "time.left_m", { m });
 }
 export function timerState(minsLeft) {
   if (minsLeft <= 15) return "urgent";

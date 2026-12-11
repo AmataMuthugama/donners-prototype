@@ -11,33 +11,33 @@ export default function Start() {
   const t = useT();
   // Story order. In real use each person only has their own portal (pilot finding 11 Dec: roles were unclear).
   const roles = [
-    { soon: true, icon: <Store aria-hidden />, name: "Donor portal", text: "Restaurants and shops list spare food · D1–D8 (Member 01)" },
-    { to: "/volunteer", icon: <Bike aria-hidden />, name: "Volunteer app", text: "Sachini and Ashan carry food on their bikes · V1–V8, G1" },
-    { to: "/kitchen", icon: <ChefHat aria-hidden />, name: "Kitchen portal", text: "Hope Community Kitchen accepts, checks and shares food · K1–K5" },
-    { to: "/recipient/sms", icon: <MessageSquare aria-hidden />, name: "Recipient · basic phone (SMS)", text: "Harini reserves food by text message, no app · R1" },
-    { to: "/recipient", icon: <Smartphone aria-hidden />, name: "Recipient portal · smartphone", text: "No name, no login: food near you, a private pickup code · R0, R2–R5" },
-    { soon: true, icon: <LayoutDashboard aria-hidden />, name: "Coordinator dashboard", text: "The organiser approves matches and handles problems · C1–C6 (Member 04)" },
+    { soon: true, icon: <Store aria-hidden />, name: t("s0.donor"), text: t("s0.donor_text") },
+    { to: "/volunteer", icon: <Bike aria-hidden />, name: t("s0.volunteer"), text: t("s0.volunteer_text") },
+    { to: "/kitchen", icon: <ChefHat aria-hidden />, name: t("s0.kitchen"), text: t("s0.kitchen_text") },
+    { to: "/recipient/sms", icon: <MessageSquare aria-hidden />, name: t("s0.sms"), text: t("s0.sms_text") },
+    { to: "/recipient", icon: <Smartphone aria-hidden />, name: t("s0.portal"), text: t("s0.portal_text") },
+    { soon: true, icon: <LayoutDashboard aria-hidden />, name: t("s0.coord"), text: t("s0.coord_text") },
   ];
   return (
     <Screen>
       <TopBar role="DONNERS" back="/" />
-      <Hero title="From surplus to a meal that arrives." sub="In real use, each person only sees their own portal. Here you can switch between them to follow one donation from a restaurant to a family." />
+      <Hero title={t("s0.title")} sub={t("s0.sub")} />
       <main className="content" id="main">
         {roles.map((r) => {
           const body = (
             <>
               <span className="ic">{r.icon}</span>
-              <span className="grow"><strong>{r.name}</strong><br /><span className="muted small">{r.soon ? "Coming soon · " : ""}{r.text}</span></span>
+              <span className="grow"><strong>{r.name}</strong><br /><span className="muted small">{r.soon ? t("s0.soon") + " · " : ""}{r.text}</span></span>
             </>
           );
           if (r.soon) return <div key={r.name} className="card role-card disabled" aria-disabled="true">{body}</div>;
           if (r.href) return <a key={r.name} className="card role-card" href={r.href}>{body}</a>;
           return <Link key={r.name} className="card role-card" to={r.to}>{body}</Link>;
         })}
-        <button className="btn secondary" onClick={() => DB.reset()}><RotateCcw size={18} aria-hidden /> Reset demo</button>
-        <p className="muted small" style={{ margin: 0 }}>{t("common.simulated")}. All names and places are fictional.</p>
+        <button className="btn secondary" onClick={() => DB.reset()}><RotateCcw size={18} aria-hidden /> {t("s0.reset")}</button>
+        <p className="muted small" style={{ margin: 0 }}>{t("common.simulated")}. {t("s0.fictional")}</p>
         <details className="demo-toggle">
-          <summary>Show demo controls (for testing and the video)</summary>
+          <summary>{t("s0.demo")}</summary>
           <DemoBar />
         </details>
       </main>

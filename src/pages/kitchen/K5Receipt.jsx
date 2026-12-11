@@ -6,7 +6,7 @@ import { Screen, TopBar, Hero, Steps, Sheet, useToast } from "../../components/S
 import { DB, useDB } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { activeFor, confirmReceipt, volunteerById, acceptedVolunteer, missionProgress } from "../../core/flow.js";
-import { KITCHEN_ID, KitchenNav } from "./common.jsx";
+import { KITCHEN_ID, KitchenNav, itemName, itemUnit } from "./common.jsx";
 
 const REASONS = ["k5.r_packaging", "k5.r_temp", "k5.r_late", "k5.r_quality", "k5.r_count"];
 
@@ -63,8 +63,8 @@ export default function K5Receipt() {
           const r = rows[i];
           const err = tried && r.rejected > 0 && !r.reason;
           return (
-            <section className="card" key={it.id} aria-label={it.name}>
-              <h2>{it.name} · {t("k5.sent", { n: it.qty })}</h2>
+            <section className="card" key={it.id} aria-label={itemName(t, it)}>
+              <h2>{itemName(t, it)} · {t("k5.sent", { n: it.qty })}</h2>
               <Stepper id={`acc-${i}`} label={t("k5.accepted")} icon={<Check size={20} color="var(--color-brand-text)" aria-hidden />}
                 value={r.accepted} onMinus={() => setRejected(i, r.rejected + 1)} onPlus={() => setRejected(i, r.rejected - 1)}
                 minusOff={r.accepted === 0} plusOff={r.rejected === 0} />
@@ -93,8 +93,8 @@ export default function K5Receipt() {
       {confirming && (
         <Sheet title={t("k5.confirm_q")} sub={t("k5.confirm_note")} onClose={() => setConfirming(false)}>
           <dl className="card" style={{ boxShadow: "none", background: "var(--color-page)" }}>
-            <div className="kv"><dt>{t("k5.accepted")}</dt><dd>{totals.a} ({d.items.map((it, i) => `${rows[i].accepted} ${it.category === "cooked" ? it.name.toLowerCase() : it.unit}`).join(", ")})</dd></div>
-            <div className="kv"><dt>{t("k5.rejected")}</dt><dd>{rows.filter((r) => r.rejected).map((r, i) => `${r.rejected} ${d.items[rows.indexOf(r)].unit} · ${t(r.reason)}`).join(", ") || 0}</dd></div>
+            <div className="kv"><dt>{t("k5.accepted")}</dt><dd>{totals.a} ({d.items.map((it, i) => `${rows[i].accepted} ${it.category === "cooked" ? itemName(t, it).toLowerCase() : itemUnit(t, it)}`).join(", ")})</dd></div>
+            <div className="kv"><dt>{t("k5.rejected")}</dt><dd>{rows.filter((r) => r.rejected).map((r, i) => `${r.rejected} ${itemUnit(t, d.items[rows.indexOf(r)])} · ${t(r.reason)}`).join(", ") || 0}</dd></div>
           </dl>
           {v && <span className="pill info"><Users size={16} aria-hidden />{t("k5.points_note", { name: v.name })}</span>}
           <button className="btn" onClick={confirm}><Check size={20} aria-hidden />{t("k5.yes")}</button>

@@ -6,7 +6,7 @@ import { Screen, TopBar, Hero, HeroTimer, Steps, Sheet, useToast } from "../../c
 import { useDB, fmtLeft, timerState } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { kitchenById, minsLeft, kitchenAccept, acceptedVolunteer } from "../../core/flow.js";
-import { itemsSummary, safeByLabel, allergenText, KitchenNav } from "./common.jsx";
+import { itemsSummary, itemName, itemUnit, safeByLabel, allergenText, KitchenNav } from "./common.jsx";
 
 const FACTORS = [["time", "k2.f_time", 30], ["need", "k2.f_need", 25], ["travel", "k2.f_travel", 20], ["fair", "k2.f_fair", 15], ["fit", "k2.f_fit", 10]];
 
@@ -29,7 +29,7 @@ export default function K2Offer() {
   return (
     <Screen>
       <TopBar role={t("k.role")} back="/kitchen" />
-      <Hero title={`Offer ${d.id}`} sub={`${itemsSummary(d)} · ${t("k2.min_away", { n: d.match.travelMin || 12 })}`}>
+      <Hero title={t("k2.title", { id: d.id })} sub={`${itemsSummary(d, t)} · ${t("k2.min_away", { n: d.match.travelMin || 12 })}`}>
         <HeroTimer safeBy={safeByLabel(d)} left={fmtLeft(left)} state={timerState(left)} />
         <Steps current={0} />
       </Hero>
@@ -50,10 +50,10 @@ export default function K2Offer() {
           {d.items.map((it, i) => (
             <div key={it.id} style={{ display: "grid", gap: 4 }}>
               {i > 0 && <hr className="divider" />}
-              <h2>{it.name} · {it.qty} {it.unit}</h2>
+              <h2>{itemName(t, it)} · {it.qty} {itemUnit(t, it)}</h2>
               <span className="muted small row">
                 {it.holding === "hot" && <Thermometer size={16} aria-hidden />}
-                {it.holding === "hot" ? `${t("k.hot")}, ${it.tempC} °C${it.tempMeasured ? " (measured)" : ""}` : (it.note || it.packaging)}
+                {it.holding === "hot" ? `${t("k.hot")}, ${it.tempC} °C${it.tempMeasured ? " (" + t("k2.measured") + ")" : ""}` : (it.note || it.packaging)}
                 {" · "}{t("k2.allergens_as")}: {allergenText(t, it.allergens).toLowerCase()}
               </span>
             </div>

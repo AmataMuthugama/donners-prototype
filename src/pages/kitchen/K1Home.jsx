@@ -80,7 +80,7 @@ export default function K1Home() {
   const received = k.receivedToday || 0;
   const left = mealsLeft(k);
   const pct = need ? Math.min(100, Math.round((received / need) * 100)) : 100;
-  const extras = (k.extrasToday || []).map((x) => `${x.qty} ${x.name.toLowerCase()}`).join(", ");
+  const extras = (k.extrasToday || []).map((x) => /bread/i.test(x.name) ? t("food.bread_qty", { n: x.qty }) : `${x.qty} ${x.name.toLowerCase()}`).join(", ");
   const hideHow = () => { setHowHidden(true); try { localStorage.setItem(HOW_KEY, "1"); } catch { /* ignore */ } };
 
   return (
@@ -142,7 +142,7 @@ export default function K1Home() {
         {offers.map((d) => (
           <article className="card highlight" key={d.id}>
             <span className="pill info"><Package size={16} aria-hidden />{t("k1.new_offer")}</span>
-            <h3>{itemsSummary(d)}</h3>
+            <h3>{itemsSummary(d, t)}</h3>
             <p className="muted small" style={{ margin: 0 }}>{t("k1.from", { area: donorArea(s, d), n: d.match.travelMin || 12 })}</p>
             <Timer d={d} left={minsLeft(s, d)} />
             <Link className="btn" to={`/kitchen/offer/${d.id}`}>{t("k1.view")}</Link>

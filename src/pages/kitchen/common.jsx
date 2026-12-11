@@ -7,8 +7,12 @@ import { activeFor } from "../../core/flow.js";
 
 export const KITCHEN_ID = "KI-1"; // Hope Community Kitchen (sample data)
 
-export function itemsSummary(d) {
-  return d.items.map((it) => `${it.qty} ${it.name.toLowerCase()}`).join(" · ");
+// Food names from the sample data are English; the two demo foods have translations.
+function foodOf(it) { return /rice/i.test(it.name) ? "rice" : /bread/i.test(it.name) ? "bread" : null; }
+export function itemName(t, it) { const f = foodOf(it); return f ? t("food." + f) : it.name; }
+export function itemUnit(t, it) { return ["portions", "rolls"].includes(it.unit) ? t("unit." + it.unit) : it.unit; }
+export function itemsSummary(d, t) {
+  return d.items.map((it) => { const f = foodOf(it); return t && f ? t(`food.${f}_qty`, { n: it.qty }) : `${it.qty} ${it.name.toLowerCase()}`; }).join(" · ");
 }
 export function donorArea(s, d) { return s.donors.find((x) => x.id === d.donorId)?.area || d.pickup?.area || ""; }
 export function safeByLabel(d) { return fmtTime(toMin(d.safeBy)); }

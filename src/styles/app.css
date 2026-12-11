@@ -292,3 +292,7 @@ textarea.input { min-height: 96px; resize: vertical; }
 .story-in-sheet { border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 10px 12px; }
 .story-in-sheet > summary { cursor: pointer; min-height: 32px; font-weight: 700; }
 @media (min-width: 1000px) { .story-in-sheet { display: none; } }
+
+/* Bottom bar at 200% text: labels wrap inside their own column instead of spilling out (found in the 11 Dec review) */
+.bottom-nav > * { min-width: 0; }
+.bottom-nav a, .bottom-nav .nav-btn { text-align: center; overflow-wrap: anywhere; padding: 4px 2px; line-height: 1.15; }
