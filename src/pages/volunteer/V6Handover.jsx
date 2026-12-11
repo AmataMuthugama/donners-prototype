@@ -1,10 +1,10 @@
 // V6 · Handover: enter the kitchen's code. Points only after the kitchen also confirms (receipt check, K5).
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { CircleAlert, CircleCheck, Award, Clock } from "lucide-react";
+import { CircleAlert, CircleCheck, Award, Clock, ArrowRight } from "lucide-react";
 import { Screen, TopBar, Hero } from "../../components/Shell.jsx";
 import { useDB } from "../../core/store.js";
-import { kitchenById, receiptTotals } from "../../core/flow.js";
+import { kitchenById, receiptTotals, HOPE } from "../../core/flow.js";
 import { confirmHandover, POINTS_RULE } from "./logic.js";
 import { useMe, VolunteerNav } from "./common.jsx";
 
@@ -31,6 +31,7 @@ export default function V6Handover() {
   const k = kitchenById(s, d.match.kitchenId);
   const volDone = !!d.handover?.volunteerAt;
   const kitDone = d.status === "delivered";
+  const kitAccepted = d.match.kitchenReply === "accepted";
   const submit = (e) => {
     e.preventDefault();
     const res = confirmHandover(id, me.id, code);
@@ -43,7 +44,7 @@ export default function V6Handover() {
     <Screen>
       <TopBar role="Volunteer" back="/volunteer" />
       <Hero title={`Hand over at ${k?.short || k?.name}`}
-        sub={kitDone ? "Handover confirmed by the kitchen" : volDone ? "Waiting for the kitchen's receipt check" : "Ask the kitchen for the 4-digit handover code"} />
+        sub={kitDone ? "Handover confirmed by the kitchen" : volDone ? (kitAccepted ? "Waiting for the kitchen's receipt check" : "Waiting for the kitchen to accept the offer") : "Ask the kitchen for the 4-digit handover code"} />
       <main className="content" id="main">
         {!volDone && (
           <form className="field" onSubmit={submit} noValidate>
@@ -59,8 +60,23 @@ export default function V6Handover() {
         )}
 
         {volDone && !kitDone && <>
-          <span className="pill info"><Clock size={14} aria-hidden /> You confirmed. The kitchen is checking the food.</span>
-          <p className="muted small" style={{ margin: 0 }}>The kitchen counts what arrived on its receipt screen. This page updates by itself when they finish.</p>
+          <span className="pill info"><Clock size={14} aria-hidden /> You confirmed. Now the kitchen's turn.</span>
+          <ol className="timeline" aria-label="What the kitchen still does">
+            <li className={kitAccepted ? "" : "now"}>
+              <span className="dot">{kitAccepted ? <CircleCheck size={18} aria-hidden /> : <Clock size={18} aria-hidden />}</span>
+              {k?.short || k?.name} accepts the offer<span className="when" style={{ whiteSpace: "nowrap" }}>{kitAccepted ? "Done" : "Waiting"}</span>
+            </li>
+            <li className={kitAccepted ? "now" : "next"}>
+              <span className="dot"><Clock size={18} aria-hidden /></span>
+              Kitchen counts the food (receipt check)<span className="when" style={{ whiteSpace: "nowrap" }}>{kitAccepted ? "Waiting" : "Next"}</span>
+            </li>
+          </ol>
+          <p className="muted small" style={{ margin: 0 }}>This page updates by itself when the kitchen finishes, even in another tab.</p>
+          {k?.id === HOPE
+            ? <Link className="btn secondary" to={kitAccepted ? "/kitchen/receipt" : `/kitchen/offer/${d.id}`}>
+                {kitAccepted ? "Open the kitchen's receipt check (demo)" : "Open the kitchen's offer (demo)"} <ArrowRight size={18} aria-hidden />
+              </Link>
+            : <p className="muted small" style={{ margin: 0 }}>In this prototype only Hope Kitchen has a kitchen portal, so {k?.name}'s confirmation is not shown. Points come when they confirm.</p>}
         </>}
 
         {kitDone && <Receipt s={s} d={d} me={me} />}
