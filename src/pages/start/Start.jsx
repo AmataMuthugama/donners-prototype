@@ -13,7 +13,7 @@ export default function Start() {
     { to: "/kitchen", icon: <ChefHat aria-hidden />, name: "Kitchen", text: "Hope Community Kitchen · K1–K5" },
     { to: "/recipient/sms", icon: <MessageSquare aria-hidden />, name: "Recipient · SMS", text: "Basic phone, no app · R1" },
     { to: "/recipient", icon: <Smartphone aria-hidden />, name: "Recipient · web", text: "Food near you · R2–R5" },
-    { soon: true, icon: <Bike aria-hidden />, name: "Volunteer", text: "Member 03 · V1–V8, G1 (add files to public/volunteer/)" },
+    { to: "/volunteer", icon: <Bike aria-hidden />, name: "Volunteer", text: "Sachini, Ashan · V1–V8, G1" },
     { soon: true, icon: <Store aria-hidden />, name: "Donor", text: "Member 01 · D1–D8" },
     { soon: true, icon: <LayoutDashboard aria-hidden />, name: "Coordinator", text: "Member 04 · C1–C6" },
   ];
