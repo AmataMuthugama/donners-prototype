@@ -20,7 +20,7 @@ npm run build      # makes the dist/ folder for GitHub Pages
 | `src/components/` | Top bar, hero, sheets, toasts, offline banner, demo controls | shared |
 | `src/pages/kitchen/` | K1–K5 + K4.2 | Member 02 |
 | `src/pages/recipient/` | R1–R5 | Member 02 |
-| `public/volunteer/` | Member 03's plain-HTML volunteer pages can live here unchanged (they share the same `localStorage` store) | Member 03 |
+| `public/volunteer/` |  (they share the same `localStorage` store) | Member 03 |
 | `docs/` | Copy of the language strings table | Member 02 |
 
 ## Languages
