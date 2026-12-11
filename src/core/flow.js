@@ -232,3 +232,47 @@ export const DEMO = {
   },
   skip10() { DB.update((s) => { s.clock.skip = (s.clock.skip || 0) + 10; }, "Demo: skip 10 min"); },
 };
+
+// ---------- added 11 Dec evening ----------
+
+// R4: "Can't come? Release my packets" - the food goes back to the list for someone else
+export function releaseReservation(code) {
+  DB.update((s) => {
+    const r = s.recipients.find((x) => x.code === code);
+    if (!r || r.collected || r.released) return;
+    const sh = s.shares.find((x) => x.id === r.shareId);
+    const it = sh && sh.items.find((x) => x.itemId === r.itemId);
+    if (it) it.reserved = Math.max(0, it.reserved - r.reserved);
+    r.released = true;
+  }, "Released reservation");
+  try { if (Number(localStorage.getItem("donners_my_code_v1")) === code) localStorage.removeItem("donners_my_code_v1"); } catch { /* ignore */ }
+}
+
+// Kitchen side of the pickup: codes only, never names
+export function pickupsFor(s, shareId) {
+  return s.recipients.filter((r) => r.shareId === shareId && !r.released);
+}
+
+// Story guide: where the demo story (spec section 1) has got to, read from the shared data
+export function storySteps(s) {
+  const d = s.donations.find((x) => x.id === "DN-0142");
+  const share = d && s.shares.find((x) => x.donationId === d.id);
+  const accepted = d && (d.ladder || []).find((l) => l.reply === "accepted");
+  const declined = d && (d.ladder || []).some((l) => l.reply === "declined" || l.reply === "no_reply");
+  const v = accepted && volunteerById(s, accepted.volunteerId);
+  const codes = share ? s.recipients.filter((r) => r.shareId === share.id && !r.released) : [];
+  const after = (...st) => d && st.includes(d.status);
+  return [
+    { id: 1, who: "Donor", what: "Imesh lists 25 rice and curry + 20 bread rolls. The food check passes.", done: !!d, to: null, demo: "start" },
+    { id: 2, who: "Coordinator", what: "Rescue Match picks Hope Kitchen + Sachini, with plain reasons.", done: !!(d && d.match), to: null, demo: "start" },
+    { id: 3, who: "Volunteer", what: declined ? "Sachini declined (no penalty). The backup ladder offered it to Ashan." : "Sachini declines (no penalty). The backup ladder offers it to Ashan, who accepts.",
+      done: !!accepted, to: d ? `/volunteer/offer/${d.id}` : "/volunteer" },
+    { id: 4, who: "Kitchen", what: "Hope Kitchen accepts the offer and gets handover code 4729.", done: !!(d && d.match && d.match.kitchenReply === "accepted"), to: d ? `/kitchen/offer/${d.id}` : "/kitchen" },
+    { id: 5, who: "Volunteer", what: "Ashan ticks the pickup checklist, rides to the kitchen and types 4729.",
+      done: !!(d && d.handover && d.handover.volunteerAt), to: d ? `/volunteer/pickup/${d.id}` : "/volunteer" },
+    { id: 6, who: "Kitchen", what: "Receipt check: 25/25 rice, 18/20 rolls (2 rejected, bag torn).", done: after("delivered"), to: "/kitchen/receipt" },
+    { id: 7, who: "Kitchen", what: "The kitchen texts families on its list. Accepted food only.", done: !!share, to: "/kitchen/share" },
+    { id: 8, who: "Recipient", what: "Harini replies by SMS on a basic phone and gets pickup code 58.", done: codes.length > 0, to: "/recipient/sms" },
+    { id: 9, who: "Impact", what: `${v ? v.name : "Ashan"} gets +10 points; the Dehiwala mission moves; 43 items confirmed.`, done: !!(d && d.pointsAwarded) && codes.length > 0, to: "/community?from=kitchen" },
+  ];
+}

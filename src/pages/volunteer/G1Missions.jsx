@@ -4,16 +4,21 @@ import { CircleCheck, Clock } from "lucide-react";
 import { Screen, TopBar, Hero } from "../../components/Shell.jsx";
 import { useDB } from "../../core/store.js";
 import { missionView } from "./logic.js";
+import { useSearchParams } from "react-router-dom";
 import { VolunteerNav } from "./common.jsx";
+import { KitchenNav } from "../kitchen/common.jsx";
 
 export default function G1Missions() {
   const s = useDB();
+  // Shared screen: show the bottom bar and back of the portal you came from (?from=kitchen). Change by Member 02, 11 Dec.
+  const [params] = useSearchParams();
+  const fromKitchen = params.get("from") === "kitchen";
   const m = missionView(s);
   if (!m) return null;
   const next = m.milestones.find((x) => m.progress < x);
   return (
     <Screen>
-      <TopBar role="Community" back="/" />
+      <TopBar role="Community" back={fromKitchen ? "/kitchen" : "/volunteer"} />
       <Hero title="Community missions" sub={m.title}>
         <div className="hero-progress" role="progressbar" aria-label={m.title} aria-valuemin={0} aria-valuemax={m.target} aria-valuenow={m.progress}>
           <i style={{ width: `${m.pct}%` }} />
@@ -48,7 +53,7 @@ export default function G1Missions() {
         </dl>
         <p className="muted small" style={{ margin: 0 }}>Shared screen: also linked from the donor and kitchen pages. Sample data.</p>
       </main>
-      <VolunteerNav />
+      {fromKitchen ? <KitchenNav /> : <VolunteerNav />}
     </Screen>
   );
 }

@@ -1,6 +1,7 @@
 // R2 · Food near you (web view). Only food the kitchen ACCEPTED is shown. No names, no photos, no rankings.
 import { Link } from "react-router-dom";
-import { CircleCheck, Lock, Ticket, Inbox, Info } from "lucide-react";
+import { CircleCheck, Lock, Ticket, Inbox, Info, MapPin } from "lucide-react";
+import { NeedsButton, NeedsWarning } from "./needs.jsx";
 import { Screen, TopBar, Hero, ReadAloud } from "../../components/Shell.jsx";
 import { useDB, fmtRange } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
@@ -28,7 +29,7 @@ export default function R2Food() {
     <Screen>
       <TopBar role={t("r.role")} />
       <Hero title={t("r2.title")} sub={share ? t("r2.sub", { kitchen: k.name }) : ""}>
-        <ReadAloud text={spoken} />
+        <div className="row wrap"><ReadAloud text={spoken} /><NeedsButton /></div>
       </Hero>
       <main className="content" id="main">
         {mine && !mine.collected && (
@@ -44,6 +45,7 @@ export default function R2Food() {
             <p className="muted" style={{ margin: 0 }}>{t("r2.empty")}</p>
           </div>
         )}
+        {share && <p className="row small" style={{ margin: 0, fontWeight: 600 }}><MapPin size={16} color="var(--color-brand-text)" aria-hidden />{t("r2.where", { kitchen: k.name, area: k.area })}</p>}
         {items.map((it) => (
           <Link className="card" key={it.itemId} to={`/recipient/reserve?item=${it.itemId}`} style={{ textDecoration: "none", color: "inherit" }}
             aria-label={`${foodName(t, it)}, ${t("r2.left", { n: itemLeft(it) })}`}>
@@ -56,6 +58,7 @@ export default function R2Food() {
               <div className="kv"><dt>{t("r2.pickup")}</dt><dd>{time}</dd></div>
               <div className="kv"><dt>{t("common.allergens")}</dt><dd>{allergens(t, it)}</dd></div>
             </dl>
+            <NeedsWarning it={it} />
           </Link>
         ))}
         <div className="note privacy"><Lock size={20} aria-hidden />{t("r2.privacy")}</div>

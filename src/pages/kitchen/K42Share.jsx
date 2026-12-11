@@ -1,11 +1,11 @@
 // K4.2 · Share (after the receipt check). Accepted food only.
 // "Text families on our list": SMS preview in 3 languages with a real SMS count. "Serve it here tonight": no SMS.
 import { Link, Navigate } from "react-router-dom";
-import { MessageSquare, Lock, Smartphone, Store, Check, House, CircleCheck } from "lucide-react";
+import { MessageSquare, Lock, Smartphone, Store, Check, House, CircleCheck, Ticket } from "lucide-react";
 import { Screen, TopBar, Hero, Steps, useToast } from "../../components/Shell.jsx";
 import { useDB, fmtTime, fmtShort, toMin } from "../../core/store.js";
 import { useT, translate } from "../../core/prefs.js";
-import { activeFor, kitchenById, shareFood, setShareMethod, receiptMeals } from "../../core/flow.js";
+import { activeFor, kitchenById, shareFood, setShareMethod, receiptMeals, pickupsFor, markCollected } from "../../core/flow.js";
 import { KITCHEN_ID, KitchenNav } from "./common.jsx";
 
 // GSM-7 (plain English) fits 160 per SMS (153 per part when split); Sinhala/Tamil need Unicode: 70 (67 per part)
@@ -81,6 +81,28 @@ export default function K42Share() {
             ))}
             <p className="muted small" style={{ margin: 0 }}>{t("r4.tonight", { from: fmtTime(toMin(from)), to: fmtTime(toMin(to)) })}</p>
             <Link className="btn secondary" to="/recipient/sms"><Smartphone size={20} aria-hidden />{t("r1.title")} (R1)</Link>
+          </section>
+        )}
+        {share && share.method === "sms" && (
+          <section className="card" aria-labelledby="pickups">
+            <h2 id="pickups" className="row"><Ticket size={18} color="var(--color-brand-text)" aria-hidden />{t("k42.pickups")}</h2>
+            <p className="muted small" style={{ margin: 0 }}>{t("k42.pickups_help")}</p>
+            {pickupsFor(s, share.id).length === 0 && <p className="small" style={{ margin: 0 }}>{t("k42.pickups_none")}</p>}
+            <ul className="pickups">
+              {pickupsFor(s, share.id).map((r) => {
+                const it = share.items.find((x) => x.itemId === r.itemId);
+                return (
+                  <li key={r.code}>
+                    <span className="code-chip" aria-label={t("k42.code", { code: r.code })}>{r.code}</span>
+                    <span className="grow small"><strong>{t(it && it.food === "rice" ? "food.rice_n" : "food.bread_n", { n: r.reserved })}</strong><br />
+                      <span className="muted">{t("k42.via_" + (r.via || "sms"))}</span></span>
+                    {r.collected
+                      ? <span className="pill success"><CircleCheck size={16} aria-hidden />{t("k42.collected")}</span>
+                      : <button className="btn" style={{ width: "auto", minHeight: 44 }} onClick={() => { markCollected(r.code); toast(t("k42.collected_toast", { code: r.code })); }}>{t("k42.mark")}</button>}
+                  </li>
+                );
+              })}
+            </ul>
           </section>
         )}
         {share && share.method === "serve" && (

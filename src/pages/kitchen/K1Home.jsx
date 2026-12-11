@@ -5,7 +5,7 @@ import { Check, X, Package, ArrowRight, Inbox, Pencil, Minus, Plus, Info, Circle
 import { Screen, TopBar, Hero, Sheet, useToast } from "../../components/Shell.jsx";
 import { useDB, fmtTime, toMin } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
-import { kitchenById, offersFor, activeFor, minsLeft, kitchenNeed, mealsLeft, doneToday, receiptMeals, updateKitchen } from "../../core/flow.js";
+import { kitchenById, offersFor, activeFor, minsLeft, kitchenNeed, mealsLeft, doneToday, receiptMeals, updateKitchen, pickupsFor } from "../../core/flow.js";
 import { KITCHEN_ID, Timer, KitchenNav, itemsSummary, donorArea, todayPath } from "./common.jsx";
 
 const HOW_KEY = "donners_kitchen_how_hidden";
@@ -160,6 +160,11 @@ export default function K1Home() {
                 <div className="card" key={d.id}>
                   <span className="pill success"><CircleCheck size={16} aria-hidden />{d.id}</span>
                   <span className="small">{t("k1.done_line", { meals: rm.meals, extras: rm.extras.reduce((a, x) => a + x.qty, 0), how })}</span>
+                  {shared && shared.method === "sms" && (() => {
+                    const p = pickupsFor(s, shared.id);
+                    const r = p.reduce((a, x) => a + x.reserved, 0), c = p.filter((x) => x.collected).reduce((a, x) => a + x.reserved, 0);
+                    return <Link className="small" to="/kitchen/share">{t("k1.done_collected", { c, r })}</Link>;
+                  })()}
                 </div>
               );
             })}

@@ -99,7 +99,7 @@ export default function R1Sms() {
         {chat.length > 0 && (
           <button className="btn secondary" onClick={restart}><RotateCcw size={18} aria-hidden />Start again (demo)</button>
         )}
-        {!share && <Link className="btn secondary" to="/kitchen">{t("k.role")} → {t("k42.send")}</Link>}
+        {!share && <Link className="btn secondary" to="/kitchen">{t("r1.go_kitchen")}</Link>}
       </main>
     </Screen>
   );

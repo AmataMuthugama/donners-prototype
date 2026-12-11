@@ -115,7 +115,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k5.points_note | {name}, the volunteer, gets +10 points when you confirm | ඔබ තහවුරු කළ විට ස්වේච්ඡා සේවක {name}ට ලකුණු +10ක් | நீங்கள் உறுதிப்படுத்தும்போது தன்னார்வலர் {name}-க்கு +10 புள்ளிகள் |
 | k5.yes | Yes, confirm receipt | ඔව්, තහවුරු කරන්න | ஆம், உறுதிப்படுத்து |
 | k5.edit | Go back and edit | ආපසු ගොස් වෙනස් කරන්න | திரும்பிச் சென்று திருத்து |
-| k5.saved_toast | Receipt saved. {name} (volunteer) +10 points · Dehiwala mission {n} / {target} meals. | ලැබීම සුරැකුණා. {name} (ස්වේච්ඡා සේවක) +10 ලකුණු · දෙහිවල මෙහෙයුම {target}න් {n} | பெறுதல் சேமிக்கப்பட்டது. {name} (தன்னார்வலர்) +10 புள்ளிகள் · தெஹிவளை இலக்கு {n} / {target} |
+| k5.saved_toast | Receipt saved. {name} (volunteer) +10 points · Dehiwala mission {n} / {target} confirmed. | ලැබීම සුරැකුණා. {name} (ස්වේච්ඡා සේවක) +10 ලකුණු · දෙහිවල මෙහෙයුම {target}න් {n} තහවුරුයි | பெறுதல் சேமிக்கப்பட்டது. {name} (தன்னார்வலர்) +10 புள்ளிகள் · தெஹிவளை இலக்கு {n} / {target} உறுதி |
 | k5.saved_pending | Receipt saved. {name} (volunteer) gets +10 points once both sides confirm the handover. | ලැබීම සුරැකුණා. දෙපාර්ශවයම තහවුරු කළ පසු {name}ට (ස්වේච්ඡා සේවක) ලකුණු +10ක්. | பெறுதல் சேமிக்கப்பட்டது. இரு தரப்பும் உறுதிப்படுத்தியதும் {name}-க்கு (தன்னார்வலர்) +10 புள்ளிகள். |
 | sms.how_many | How many packets? Reply 1, 2 or 3. | පැකට් කීයක් ඕනෑද? 1, 2 හෝ 3 යවන්න. | எத்தனை பொதிகள்? 1, 2 அல்லது 3 அனுப்பவும். |
 | k42.title | Share privately | පෞද්ගලිකව බෙදන්න | தனிப்பட்ட முறையில் பகிர் |
@@ -135,7 +135,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | r1.step1 | The kitchen's SMS arrives | කුස්සියේ SMS එක ලැබේ | சமையலகத்தின் SMS வருகிறது |
 | r1.step2 | Harini replies 1 | හරිනි 1 යවයි | ஹரிணி 1 அனுப்புகிறார் |
 | r1.step3 | She gets a private code | ඇයට පෞද්ගලික කේතයක් ලැබේ | அவருக்கு தனிப்பட்ட குறியீடு கிடைக்கிறது |
-| r1.no_sms | No SMS yet. The kitchen has not shared food. | තවම SMS නැත. කුස්සිය ආහාර බෙදා නැත. | இன்னும் SMS இல்லை. சமையலகம் உணவைப் பகிரவில்லை. |
+| r1.no_sms | No SMS yet. The kitchen has not shared food. (Demo: open the Kitchen portal and share food first.) | තවම SMS නැත. කුස්සිය ආහාර බෙදා නැත. (ආදර්ශනය: පළමුව කුස්සිය කොටසෙන් ආහාර බෙදන්න.) | இன்னும் SMS இல்லை. சமையலகம் உணவைப் பகிரவில்லை. (டெமோ: முதலில் சமையலகப் பகுதியில் உணவைப் பகிருங்கள்.) |
 | r.role | Recipient | ලබන්නා | பெறுநர் |
 | r2.title | Food near you | ඔබ අසල ආහාර | உங்கள் அருகில் உணவு |
 | r2.sub | Shared privately by {kitchen} | {kitchen} විසින් පෞද්ගලිකව බෙදයි | {kitchen} தனிப்பட்ட முறையில் பகிர்கிறது |
@@ -218,3 +218,33 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k3.other_need | Please type a reason. | කරුණාකර හේතුවක් ටයිප් කරන්න. | தயவுசெய்து காரணத்தை எழுதவும். |
 | k42.back_home | Back to kitchen home | කුස්සියේ මුල් පිටුවට | சமையலக முகப்புக்குத் திரும்பு |
 | k42.serve_text | The accepted food will be served at your kitchen tonight. No SMS is sent. | පිළිගත් ආහාර අද රෑ ඔබේ කුස්සියේදී බෙදනු ඇත. SMS යවන්නේ නැත. | ஏற்கப்பட்ட உணவு இன்றிரவு உங்கள் சமையலகத்தில் பரிமாறப்படும். SMS அனுப்பப்படாது. |
+| k42.pickups | Pickups tonight | අද රෑ ලබාගැනීම් | இன்றிரவு பெறுதல்கள் |
+| k42.pickups_help | People show their code. Tap Collected when you hand over the food. Codes only, no names. | අය තම කේතය පෙන්වයි. ආහාර දුන් විට 'ලබාගත්තා' ඔබන්න. කේත පමණයි, නම් නැත. | மக்கள் தங்கள் குறியீட்டைக் காட்டுவார்கள். உணவைக் கொடுத்ததும் 'பெற்றனர்' அழுத்தவும். குறியீடுகள் மட்டும், பெயர்கள் இல்லை. |
+| k42.pickups_none | No reservations yet. They appear here when people reply. | තවම වෙන් කිරීම් නැත. අය පිළිතුරු දුන් විට මෙහි පෙනේ. | இன்னும் முன்பதிவுகள் இல்லை. மக்கள் பதிலளிக்கும்போது இங்கே தோன்றும். |
+| k42.code | Code {code} | කේතය {code} | குறியீடு {code} |
+| k42.via_sms | by SMS | SMS මගින් | SMS மூலம் |
+| k42.via_web | online | අන්තර්ජාලයෙන් | இணையம் மூலம் |
+| k42.via_kitchen | asked the kitchen | කුස්සියෙන් ඉල්ලුවා | சமையலகத்திடம் கேட்டார் |
+| k42.mark | Collected | ලබාගත්තා | பெற்றனர் |
+| k42.collected | Collected ✓ | ලබාගත්තා ✓ | பெற்றனர் ✓ |
+| k42.collected_toast | Code {code} marked as collected. | කේතය {code} ලබාගත් ලෙස සටහන් කළා. | குறியீடு {code} பெற்றதாகக் குறிக்கப்பட்டது. |
+| k1.done_collected | {c} of {r} reserved packets collected | වෙන් කළ පැකට් {r}න් {c}ක් ලබාගත්තා | முன்பதிவு செய்த {r} பொதிகளில் {c} பெறப்பட்டன |
+| r1.go_kitchen | Go to the Kitchen portal | කුස්සිය කොටසට යන්න | சமையலகப் பகுதிக்குச் செல் |
+| r.needs | My food needs | මගේ ආහාර අවශ්‍යතා | என் உணவுத் தேவைகள் |
+| r.needs_sub | Tick what you cannot eat. We will warn you about food that contains it. | ඔබට කෑ නොහැකි දේ තෝරන්න. ඒවා ඇති ආහාර ගැන අපි අවවාද කරන්නෙමු. | உங்களால் உண்ண முடியாதவற்றைத் தேர்ந்தெடுக்கவும். அவை உள்ள உணவு பற்றி எச்சரிப்போம். |
+| r.needs_private | Saved only on this phone. Never sent to DONNERS or the kitchen. | මෙම දුරකථනයේ පමණක් සුරැකේ. DONNERS හෝ කුස්සියට කිසිදා නොයවයි. | இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும். DONNERS அல்லது சமையலகத்துக்கு ஒருபோதும் அனுப்பப்படாது. |
+| r.needs_save | Save my food needs | මගේ ආහාර අවශ්‍යතා සුරකින්න | என் உணவுத் தேவைகளைச் சேமி |
+| r.needs_saved | Saved on this phone only. | මෙම දුරකථනයේ පමණක් සුරැකුණා. | இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்பட்டது. |
+| r.needs_count | {n} set | {n}ක් සකසා ඇත | {n} அமைக்கப்பட்டது |
+| r.a_gluten | Gluten (wheat) | ග්ලූටන් (තිරිඟු) | குளூட்டன் (கோதுமை) |
+| r.a_milk | Milk | කිරි | பால் |
+| r.a_egg | Egg | බිත්තර | முட்டை |
+| r.a_nuts | Nuts | ඇට වර්ග | கொட்டைகள் |
+| r.a_seafood | Fish and seafood | මාළු සහ මුහුදු ආහාර | மீன் மற்றும் கடல் உணவு |
+| r.a_soy | Soy | සෝයා | சோயா |
+| r.warn | Contains {list}. You said you avoid this. | {list} අඩංගුයි. ඔබ මෙය වළකින බව කීවා. | {list} உள்ளது. இதைத் தவிர்ப்பதாகச் சொன்னீர்கள். |
+| r2.where | Pick up at {kitchen}, {area} | {kitchen}, {area} හිදී ලබාගන්න | {kitchen}, {area}-இல் பெற்றுக்கொள்ளுங்கள் |
+| r4.release | Can't come? Release my packets | එන්න බැරිද? මගේ පැකට් නිදහස් කරන්න | வர முடியவில்லையா? என் பொதிகளை விடுவி |
+| r4.release_help | Someone else can have them. No problem, no penalty. | වෙනත් කෙනෙකුට ලබාගත හැක. ගැටලුවක් නැත, දඩුවමක් නැත. | வேறொருவர் பெறலாம். பிரச்சினை இல்லை, தண்டனை இல்லை. |
+| r4.released_toast | Released. Thank you, someone else can have this food now. | නිදහස් කළා. ස්තූතියි, දැන් වෙනත් කෙනෙකුට මෙම ආහාර ලැබිය හැක. | விடுவிக்கப்பட்டது. நன்றி, இப்போது வேறொருவர் இந்த உணவைப் பெறலாம். |
+| r4.collected_by_kitchen | The kitchen marked your food as collected. | ඔබේ ආහාර ලබාගත් ලෙස කුස්සිය සටහන් කළා. | உங்கள் உணவு பெறப்பட்டதாகச் சமையலகம் குறித்தது. |

@@ -7,6 +7,7 @@ import { useDB, fmtRange } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { activeShare, kitchenById, itemLeft, reserve } from "../../core/flow.js";
 import { foodName } from "./R2Food.jsx";
+import { NeedsWarning } from "./needs.jsx";
 
 export default function R3Reserve() {
   const s = useDB();
@@ -39,6 +40,7 @@ export default function R3Reserve() {
       </Hero>
       <main className="content" id="main">
         <section className="card">
+          <NeedsWarning it={it} />
           <h2 id="howmany">{t("r3.how_many")}</h2>
           <div className="stepper" role="group" aria-labelledby="howmany">
             <span className="label"><Package size={20} color="var(--color-brand-text)" aria-hidden />{t("r3.packets")}</span>

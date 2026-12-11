@@ -14,6 +14,7 @@ export default function R5Done() {
   const toast = useToast();
   const [problem, setProblem] = useState(PROBLEMS[0]);
   const [sent, setSent] = useState(false);
+  const [reporting, setReporting] = useState(false);
 
   const yes = () => { toast(t("r5.thanks")); nav("/recipient"); };
   const send = (e) => {
@@ -29,9 +30,10 @@ export default function R5Done() {
       <Hero title={t("r5.title")}><ReadAloud text={`${t("r5.title")} ${t("r5.yes")}. ${t("r5.report")}. ${t("r5.privacy")}`} /></Hero>
       <main className="content" id="main">
         <button className="btn" onClick={yes}><Check size={20} aria-hidden />{t("r5.yes")}</button>
-        <button className="btn secondary" onClick={() => document.getElementById("problem-form")?.querySelector("input")?.focus()}>{t("r5.report")}</button>
+        <button className="btn secondary" aria-expanded={reporting} aria-controls="problem-form"
+          onClick={() => { setReporting(true); setTimeout(() => document.getElementById("problem-form")?.querySelector("input")?.focus(), 50); }}>{t("r5.report")}</button>
 
-        <form className="card" id="problem-form" onSubmit={send}>
+        {reporting && <form className="card" id="problem-form" onSubmit={send}>
           <fieldset className="radio-list">
             <legend>{t("r5.what")}</legend>
             {PROBLEMS.map((p) => (
@@ -42,7 +44,7 @@ export default function R5Done() {
             ))}
           </fieldset>
           <button className="btn" type="submit" disabled={sent}>{sent ? <><Check size={20} aria-hidden />{t("r5.sent_toast")}</> : t("r5.send")}</button>
-        </form>
+        </form>}
 
         <div className="note privacy"><Lock size={20} aria-hidden />{t("r5.privacy")}</div>
       </main>

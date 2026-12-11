@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, ChevronDown, Info, Moon, Sun, WifiOff, RefreshCw, CircleCheck, Volume2, Square, Clock, TriangleAlert, Check } from "lucide-react";
 import { DB, useDB } from "../core/store.js";
 import { usePrefs, setPrefs, useT, LANGS } from "../core/prefs.js";
+import { StoryPanel, StoryButton } from "./StoryGuide.jsx";
 
 // ---------- toast ----------
 const ToastCtx = createContext(() => {});
@@ -198,5 +199,10 @@ export function ReadAloud({ text }) {
 }
 
 export function Screen({ children }) {
-  return <div className="app"><div className="phone">{children}</div></div>;
+  return (
+    <div className="app">
+      <div className="phone">{children}<StoryButton /></div>
+      <StoryPanel />
+    </div>
+  );
 }

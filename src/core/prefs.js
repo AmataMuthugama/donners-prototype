@@ -11,7 +11,7 @@ function load() {
   let p = {};
   try { p = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* ignore */ }
   const prefersDark = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-  return { lang: p.lang || "en", theme: p.theme || (prefersDark ? "dark" : "light"), lowData: !!p.lowData };
+  return { lang: p.lang || "en", theme: p.theme || (prefersDark ? "dark" : "light"), lowData: !!p.lowData, needs: Array.isArray(p.needs) ? p.needs : [] };
 }
 function apply() {
   const root = document.documentElement;

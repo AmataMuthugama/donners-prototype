@@ -46,7 +46,7 @@ export function KitchenNav() {
       <NavLink to="/kitchen/today" className={flow ? "active" : undefined} aria-current={flow ? "page" : undefined}>
         <Package size={22} aria-hidden />{t("k.nav_today")}{todayPath(s) ? <span className="dot-badge" aria-hidden /> : null}
       </NavLink>
-      <NavLink to="/community"><Users size={22} aria-hidden />{t("k.nav_community")}</NavLink>
+      <NavLink to="/community?from=kitchen"><Users size={22} aria-hidden />{t("k.nav_community")}</NavLink>
     </nav>
   );
 }

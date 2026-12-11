@@ -1,22 +1,24 @@
 // R4 · Private pickup code + place/time. "No need to give your name."
 import { Link, useNavigate } from "react-router-dom";
-import { MapPin, Info } from "lucide-react";
+import { MapPin, Info, Undo2, CircleCheck } from "lucide-react";
 import { Screen, TopBar, ReadAloud } from "../../components/Shell.jsx";
 import { useDB, fmtRange } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
-import { myReservation, kitchenById, markCollected } from "../../core/flow.js";
+import { myReservation, kitchenById, markCollected, releaseReservation } from "../../core/flow.js";
+import { useToast } from "../../components/Shell.jsx";
 import { foodCount } from "./R2Food.jsx";
 
 export default function R4Code() {
   const s = useDB();
   const t = useT();
   const nav = useNavigate();
+  const toast = useToast();
   const r = myReservation(s);
   const share = r && s.shares.find((x) => x.id === r.shareId);
   const it = share && share.items.find((x) => x.itemId === r.itemId);
   const k = r && kitchenById(s, r.kitchenId);
 
-  if (!r || !share) {
+  if (!r || !share || r.released) {
     return (
       <Screen>
         <TopBar role={t("r.role")} back="/recipient" />
@@ -54,7 +56,16 @@ export default function R4Code() {
             <div className="kv"><dt>{t("r4.food")}</dt><dd>{food}</dd></div>
           </dl>
         </section>
+        {r.collected && <span className="pill success"><CircleCheck size={16} aria-hidden />{t("r4.collected_by_kitchen")}</span>}
         <button className="btn" onClick={() => { markCollected(r.code); nav("/recipient/done"); }}>{t("r4.collected")}</button>
+        {!r.collected && (
+          <div style={{ display: "grid", gap: 4 }}>
+            <button className="btn secondary" onClick={() => { releaseReservation(r.code); toast(t("r4.released_toast")); nav("/recipient"); }}>
+              <Undo2 size={18} aria-hidden />{t("r4.release")}
+            </button>
+            <span className="muted small">{t("r4.release_help")}</span>
+          </div>
+        )}
         {t.lang !== "en" && <div className="note"><Info size={20} aria-hidden />{t("common.draft_lang")}</div>}
       </main>
     </Screen>
