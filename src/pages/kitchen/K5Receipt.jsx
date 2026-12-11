@@ -59,7 +59,6 @@ export default function K5Receipt() {
       <Hero title={t("k5.title")} sub={t("k5.summary", { a: totals.a, r: totals.r })}><Steps current={3} /></Hero>
 
       <main className="content tight" id="main">
-        <p className="muted small" style={{ margin: 0 }}>{t("k5.sub")}</p>
         {d.items.map((it, i) => {
           const r = rows[i];
           const err = tried && r.rejected > 0 && !r.reason;
@@ -93,8 +92,8 @@ export default function K5Receipt() {
       {confirming && (
         <Sheet title={t("k5.confirm_q")} sub={t("k5.confirm_note")} onClose={() => setConfirming(false)}>
           <dl className="card" style={{ boxShadow: "none", background: "var(--color-page)" }}>
-            <div className="kv"><dt>{t("k5.accepted")}</dt><dd>{totals.a} ({d.items.map((it, i) => `${rows[i].accepted} ${it.name.toLowerCase()}`).join(", ")})</dd></div>
-            <div className="kv"><dt>{t("k5.rejected")}</dt><dd>{totals.r}{rows.filter((r) => r.rejected).map((r) => ` · ${t(r.reason)}`).join("")}</dd></div>
+            <div className="kv"><dt>{t("k5.accepted")}</dt><dd>{totals.a} ({d.items.map((it, i) => `${rows[i].accepted} ${it.category === "cooked" ? it.name.toLowerCase() : it.unit}`).join(", ")})</dd></div>
+            <div className="kv"><dt>{t("k5.rejected")}</dt><dd>{rows.filter((r) => r.rejected).map((r, i) => `${r.rejected} ${d.items[rows.indexOf(r)].unit} · ${t(r.reason)}`).join(", ") || 0}</dd></div>
           </dl>
           {v && <span className="pill info"><Users size={16} aria-hidden />{t("k5.points_note", { name: v.name })}</span>}
           <button className="btn" onClick={confirm}><Check size={20} aria-hidden />{t("k5.yes")}</button>

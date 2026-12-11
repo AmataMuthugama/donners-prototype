@@ -27,7 +27,7 @@ export const DONORS = [
 
 // open: [from, to] in "HH:MM"
 export const KITCHENS = [
-  { id: "KI-1", name: "Hope Community Kitchen", area: "Dehiwala", xy: [3, 4], needToday: 40, receivedToday: 0, storage: ["hot", "chilled"],
+  { id: "KI-1", name: "Hope Community Kitchen", short: "Hope Kitchen", area: "Dehiwala", xy: [3, 4], needToday: 40, receivedToday: 0, storage: ["hot", "chilled"],
     open: ["16:00", "21:00"], acceptsCategories: ["cooked", "bakery", "packaged", "dry", "fruit"], servedLast: "2026-12-04", shareThisMonth: 0.18,
     handoverCode: "4729", pickupWindow: ["19:30", "20:00"] },
   { id: "KI-2", name: "St. Mary's Elders' Home", area: "Mount Lavinia", xy: [4, 8], needToday: 15, receivedToday: 0, storage: ["chilled"],

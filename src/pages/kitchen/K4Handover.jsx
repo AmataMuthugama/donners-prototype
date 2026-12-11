@@ -2,7 +2,7 @@
 import { Link, Navigate } from "react-router-dom";
 import { CircleCheck, Bike, MapPin, Store, TriangleAlert } from "lucide-react";
 import { Screen, TopBar, Hero, HeroTimer, Steps } from "../../components/Shell.jsx";
-import { useDB, nowMin, fmtTime, fmtLeft, timerState } from "../../core/store.js";
+import { useDB, nowMin, fmtTime, fmtLeft, timerState, toMin } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { activeFor, volunteerById, acceptedVolunteer, minsLeft, setShareMethod } from "../../core/flow.js";
 import { KITCHEN_ID, safeByLabel } from "./common.jsx";
@@ -18,8 +18,9 @@ export default function K4Handover() {
   const crew = v && s.crews.find((c) => c.id === v.crewId);
   const left = minsLeft(s, d);
   const picked = d.status === "picked_up" || !!d.handover?.volunteerAt;
-  const arriveText = fmtTime((picked && d.pickedUpAt ? pickedMin(d.pickedUpAt) : nowMin(s) + 10) + TRAVEL_MIN);
+  const arriveText = d.match.arriveAt ? fmtTime(toMin(d.match.arriveAt)) : fmtTime((picked && d.pickedUpAt ? pickedMin(d.pickedUpAt) : nowMin(s) + 10) + TRAVEL_MIN);
   const share = d.shareMethod || "sms";
+  const kitchenShort = s.kitchens.find((x) => x.id === KITCHEN_ID)?.short || "";
 
   return (
     <Screen>
@@ -47,7 +48,7 @@ export default function K4Handover() {
                 <span className="dot"><Bike size={18} aria-hidden /></span>{t("k4.on_way_step")}<span className="when">{picked ? "Now" : ""}</span>
               </li>
               <li className="next">
-                <span className="dot"><MapPin size={18} aria-hidden /></span>{t("k4.arrives_step")}<span className="when">~{arriveText}</span>
+                <span className="dot"><MapPin size={18} aria-hidden /></span>{t("k4.arrives_at", { kitchen: kitchenShort })}<span className="when">~{arriveText}</span>
               </li>
             </ol>
           </section>

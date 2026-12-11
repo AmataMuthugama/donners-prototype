@@ -4,8 +4,8 @@ import { MessageSquare, Lock, Smartphone, Store, Check } from "lucide-react";
 import { Screen, TopBar, Hero, Steps, useToast } from "../../components/Shell.jsx";
 import { useDB, fmtTime, fmtShort, toMin } from "../../core/store.js";
 import { useT, translate } from "../../core/prefs.js";
-import { activeFor, kitchenById, shareFood, setShareMethod, receiptTotals } from "../../core/flow.js";
-import { KITCHEN_ID, KitchenNav } from "./common.jsx";
+import { activeFor, kitchenById, shareFood } from "../../core/flow.js";
+import { KITCHEN_ID } from "./common.jsx";
 
 // GSM-7 (plain English) fits 160 per SMS (153 per part when split); Sinhala/Tamil need Unicode: 70 (67 per part)
 export function smsInfo(text) {
@@ -27,7 +27,6 @@ export default function K42Share() {
   const method = d.shareMethod || "sms";
   const [from, to] = (k.pickupWindow || ["19:30", "20:00"]).map((x) => x);
   const vars = { kitchen: k.name, from: fmtShort(toMin(from)), to: fmtShort(toMin(to)) };
-  const { accepted } = receiptTotals(d);
 
   const send = () => {
     shareFood(d.id, method);
@@ -41,15 +40,6 @@ export default function K42Share() {
       <Hero title={t("k42.title")} sub={t("k42.sub")}><Steps current={4} /></Hero>
 
       <main className="content tight" id="main">
-        <div className="row wrap">
-          <span className="pill success"><Check size={16} aria-hidden />{t("k5.summary", { a: accepted, r: receiptTotals(d).rejected })}</span>
-        </div>
-
-        <fieldset className="radio-list">
-          <legend className="visually-hidden">{t("k4.share_q")}</legend>
-          <label className="radio"><input type="radio" name="m" checked={method === "serve"} disabled={!!share} onChange={() => setShareMethod(d.id, "serve")} />{t("k4.serve")}</label>
-          <label className="radio"><input type="radio" name="m" checked={method === "sms"} disabled={!!share} onChange={() => setShareMethod(d.id, "sms")} />{t("k4.sms")}</label>
-        </fieldset>
 
         {method === "sms" && !share && ["en", "si", "ta"].map((lang) => {
           const text = translate(lang, "sms.offer", vars);
@@ -85,7 +75,6 @@ export default function K42Share() {
           </button>
         )}
       </main>
-      <KitchenNav />
     </Screen>
   );
 }

@@ -43,7 +43,7 @@ export default function K3Decline() {
           </fieldset>
           <div className="note"><Info size={20} aria-hidden />{t("k3.next")}</div>
           <button className="btn danger" type="submit">{t("k3.send")}</button>
-          <button className="btn secondary" type="button" onClick={() => nav(`/kitchen/offer/${d.id}`)}>{t("common.back")}</button>
+          <button className="btn secondary" type="button" onClick={() => nav(`/kitchen/offer/${d.id}`)}>{t("k3.go_back")}</button>
         </form>
       </main>
     </Screen>

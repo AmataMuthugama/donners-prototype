@@ -5,7 +5,7 @@ import { CircleCheck, Thermometer, Info, Check } from "lucide-react";
 import { Screen, TopBar, Hero, HeroTimer, Steps, Sheet, useToast } from "../../components/Shell.jsx";
 import { useDB, fmtLeft, timerState } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
-import { kitchenById, minsLeft, kitchenAccept } from "../../core/flow.js";
+import { kitchenById, minsLeft, kitchenAccept, acceptedVolunteer } from "../../core/flow.js";
 import { itemsSummary, safeByLabel, allergenText } from "./common.jsx";
 
 const FACTORS = [["time", "k2.f_time", 30], ["need", "k2.f_need", 25], ["travel", "k2.f_travel", 20], ["fair", "k2.f_fair", 15], ["fit", "k2.f_fit", 10]];
@@ -23,12 +23,13 @@ export default function K2Offer() {
   const left = minsLeft(s, d);
   const sc = d.match.scores || {};
 
-  const accept = () => { kitchenAccept(d.id); toast(t("k4.accepted_toast")); nav("/kitchen/handover"); };
+  const vName = s.volunteers.find((v) => v.id === acceptedVolunteer(d))?.name || "";
+  const accept = () => { kitchenAccept(d.id); toast(t("k4.accepted_toast", { name: vName })); nav("/kitchen/handover"); };
 
   return (
     <Screen>
       <TopBar role={t("k.role")} back="/kitchen" />
-      <Hero title={`Offer ${d.id}`} sub={itemsSummary(d)}>
+      <Hero title={`Offer ${d.id}`} sub={`${itemsSummary(d)} · ${t("k2.min_away", { n: d.match.travelMin || 12 })}`}>
         <HeroTimer safeBy={safeByLabel(d)} left={fmtLeft(left)} state={timerState(left)} />
         <Steps current={0} />
       </Hero>
@@ -46,8 +47,8 @@ export default function K2Offer() {
               <h3>{it.name} · {it.qty} {it.unit}</h3>
               <span className="muted small row">
                 {it.holding === "hot" && <Thermometer size={16} aria-hidden />}
-                {it.holding === "hot" ? `${t("k.hot")}, ${it.tempC} °C${it.tempMeasured ? " (measured)" : ""}` : it.packaging}
-                {" · "}{t("common.allergens")}: {allergenText(t, it.allergens)}
+                {it.holding === "hot" ? `${t("k.hot")}, ${it.tempC} °C${it.tempMeasured ? " (measured)" : ""}` : (it.note || it.packaging)}
+                {" · "}{t("k2.allergens_as")}: {allergenText(t, it.allergens).toLowerCase()}
               </span>
             </div>
           ))}
@@ -56,7 +57,7 @@ export default function K2Offer() {
         <section className="card tinted" aria-label={t("k2.why")}>
           <span className="row small" style={{ fontWeight: 600, color: "var(--color-brand-text)" }}><Info size={16} aria-hidden />{t("k2.why")}</span>
           <p style={{ margin: 0 }}>{d.match.reason}</p>
-          <button className="link-btn" onClick={() => setWhy(true)}>{t("k2.see_score")} ({sc.total ?? "–"} / 100)</button>
+          <button className="link-btn" onClick={() => setWhy(true)}>{t("k2.see_score")}</button>
         </section>
 
         <div className="btn-row">
@@ -66,7 +67,7 @@ export default function K2Offer() {
       </main>
 
       {why && (
-        <Sheet title={t("k2.score_title", { kitchen: k.name })} sub={`Rescue Match ${sc.total ?? "–"} / 100 · ${t("ai.sub")}`} onClose={() => setWhy(false)}>
+        <Sheet title={t("k2.score_title", { kitchen: k.short || k.name })} sub={t("k2.score_sub", { n: sc.total ?? "–" })} onClose={() => setWhy(false)}>
           {FACTORS.map(([key, label, max]) => (
             <div className="score" key={key}>
               <div className="spread small"><span>{t(label)}</span><strong style={{ color: "var(--color-brand-text)" }}>{sc[key] ?? 0} / {max}</strong></div>

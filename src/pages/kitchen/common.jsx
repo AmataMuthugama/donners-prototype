@@ -9,6 +9,7 @@ export const KITCHEN_ID = "KI-1"; // Hope Community Kitchen (sample data)
 export function itemsSummary(d) {
   return d.items.map((it) => `${it.qty} ${it.name.toLowerCase()}`).join(" · ");
 }
+export function donorArea(s, d) { return s.donors.find((x) => x.id === d.donorId)?.area || d.pickup?.area || ""; }
 export function safeByLabel(d) { return fmtTime(toMin(d.safeBy)); }
 
 export function Timer({ d, left }) {

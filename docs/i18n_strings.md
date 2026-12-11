@@ -43,6 +43,13 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k1.new_offer | New offer | නව යෝජනාවක් | புதிய வழங்கல் |
 | k1.view | View offer | යෝජනාව බලන්න | வழங்கலைப் பார் |
 | k1.empty | No offers right now. We will show new food here. | දැනට යෝජනා නැත. නව ආහාර මෙහි පෙන්වයි. | இப்போது வழங்கல்கள் இல்லை. புதிய உணவு இங்கே காட்டப்படும். |
+| k1.tonight | tonight | අද රෑ | இன்றிரவு |
+| k1.from | From a restaurant in {area} · about {n} min away | {area} අවන්හලකින් · විනාඩි {n}ක් පමණ දුරින් | {area} உணவகத்திலிருந்து · சுமார் {n} நிமிட தூரம் |
+| k2.allergens_as | Allergens as declared | ප්‍රකාශිත ආසාත්මිකතා | அறிவித்த ஒவ்வாமைப் பொருட்கள் |
+| k2.min_away | {n} min away | විනාඩි {n}ක් දුරින් | {n} நிமிட தூரம் |
+| k2.score_sub | Rescue Match score {n} / 100 · Simulated AI (rules + sample data) | Rescue Match ලකුණු {n} / 100 · අනුකරණය කළ AI (නීති + නියැදි දත්ත) | Rescue Match மதிப்பெண் {n} / 100 · உருவகப்படுத்திய AI (விதிகள் + மாதிரித் தரவு) |
+| k3.go_back | Go back | ආපසු යන්න | திரும்பிச் செல் |
+| k4.arrives_at | Arrives at {kitchen} | {kitchen} වෙත පැමිණේ | {kitchen}-க்கு வருகிறது |
 | k.hot | Hot | උණුසුම් | சூடு |
 | k.chilled | Chilled | ශීතල | குளிர் |
 | k.nav_home | Home | මුල් පිටුව | முகப்பு |
@@ -83,7 +90,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k4.sms | Private SMS to our own list | අපේම ලැයිස්තුවට පෞද්ගලික SMS | எங்கள் சொந்தப் பட்டியலுக்கு தனிப்பட்ட SMS |
 | k4.sms_note | Sent after the receipt check. No names. | ලැබීම පරීක්ෂා කළාට පසු යවයි. නම් නැත. | பெறுதல் சோதனைக்குப் பின் அனுப்பப்படும். பெயர்கள் இல்லை. |
 | k4.arrived | Food arrived · go to receipt check | ආහාර ලැබුණා · ලැබීම පරීක්ෂා කරන්න | உணவு வந்தது · பெறுதல் சோதனைக்குச் செல் |
-| k4.accepted_toast | Offer accepted. The volunteer has been told. | යෝජනාව පිළිගත්තා. ස්වේච්ඡා සේවකයාට දැනුම් දුන්නා. | வழங்கல் ஏற்கப்பட்டது. தன்னார்வலருக்குத் தெரிவிக்கப்பட்டது. |
+| k4.accepted_toast | Offer accepted. {name} has been told and is on the way. | යෝජනාව පිළිගත්තා. {name}ට දැනුම් දුන්නා, එමින් සිටී. | வழங்கல் ஏற்கப்பட்டது. {name}-க்கு தெரிவிக்கப்பட்டது, வந்துகொண்டிருக்கிறார். |
 | k4.urgent | Only {n} minutes left | විනාඩි {n}ක් පමණයි ඉතිරි | {n} நிமிடங்கள் மட்டுமே மீதம் |
 | k4.urgent_note | Keep the food hot or chill it as soon as it arrives. If it is late, the coordinator is told automatically. | ආහාර ලැබුණු වහාම උණුසුම්ව හෝ ශීතලව තබන්න. ප්‍රමාද වුවහොත් සම්බන්ධීකාරකට ස්වයංක්‍රීයව දැනුම් දෙයි. | உணவு வந்தவுடன் சூடாக அல்லது குளிர்ச்சியாக வையுங்கள். தாமதமானால் ஒருங்கிணைப்பாளருக்குத் தானாகத் தெரிவிக்கப்படும். |
 | k5.title | Receipt check | ලැබීම පරීක්ෂාව | பெறுதல் சோதனை |

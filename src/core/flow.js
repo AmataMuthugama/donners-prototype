@@ -148,7 +148,7 @@ function demoDonation(s) {
       { id: "IT-1", name: "Rice and curry", category: "cooked", qty: 25, unit: "portions", packaging: "Sealed food boxes",
         preparedAt: "18:15", holding: "hot", tempC: 62, tempMeasured: true, holdingSince: "18:15", allergens: [] },
       { id: "IT-2", name: "Bread rolls", category: "bakery", qty: 20, unit: "rolls", packaging: "Paper bags",
-        preparedAt: "16:00", holding: "room", tempC: null, tempMeasured: false, holdingSince: "16:00", allergens: ["gluten"] },
+        preparedAt: "16:00", holding: "room", note: "Same-day bakery", tempC: null, tempMeasured: false, holdingSince: "16:00", allergens: ["gluten"] },
     ],
     pickup: { ...s.donors[0].savedPickup },
     loadKg: 9,
@@ -159,7 +159,7 @@ function demoDonation(s) {
       { itemId: "IT-2", result: "pass", rule: "Same-day bakery" },
     ],
     match: {
-      kitchenId: HOPE, volunteerId: "VO-1",
+      kitchenId: HOPE, volunteerId: "VO-1", travelMin: 12, arriveAt: "19:20",
       scores: { time: 27, need: 25, travel: 16, fair: 12, fit: 8, total: 88 },
       reason: "Hope Kitchen needs 40 meals tonight, can keep them hot and is 12 minutes away.",
       alternatives: [{ kitchenId: "KI-4", total: 71 }, { kitchenId: "KI-2", total: 54 }],

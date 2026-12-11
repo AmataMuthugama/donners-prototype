@@ -5,7 +5,7 @@ import { Screen, TopBar, Hero } from "../../components/Shell.jsx";
 import { useDB, fmtTime, toMin } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { kitchenById, offersFor, activeFor, minsLeft } from "../../core/flow.js";
-import { KITCHEN_ID, Timer, KitchenNav, itemsSummary } from "./common.jsx";
+import { KITCHEN_ID, Timer, KitchenNav, itemsSummary, donorArea } from "./common.jsx";
 
 export default function K1Home() {
   const s = useDB();
@@ -26,7 +26,7 @@ export default function K1Home() {
   return (
     <Screen>
       <TopBar role={t("k.role")} />
-      <Hero title={t("k1.need", { n: Math.max(0, k.needToday - received) })} sub={`${k.name} · ${k.area}`}>
+      <Hero title={t("k1.need", { n: Math.max(0, k.needToday - received) })} sub={`${k.name} · ${k.area} · ${t("k1.tonight")}`}>
         <div className="hero-progress" role="progressbar" aria-valuemin={0} aria-valuemax={k.needToday} aria-valuenow={received}
           aria-label={t("k1.received", { n: received, total: k.needToday })}>
           <i style={{ width: pct + "%" }} />
@@ -64,7 +64,7 @@ export default function K1Home() {
           <article className="card highlight" key={d.id}>
             <span className="pill info"><Package size={16} aria-hidden />{t("k1.new_offer")}</span>
             <h3>{itemsSummary(d)}</h3>
-            <p className="muted small" style={{ margin: 0 }}>{d.match.reason}</p>
+            <p className="muted small" style={{ margin: 0 }}>{t("k1.from", { area: donorArea(s, d), n: d.match.travelMin || 12 })}</p>
             <Timer d={d} left={minsLeft(s, d)} />
             <Link className="btn" to={`/kitchen/offer/${d.id}`}>{t("k1.view")}</Link>
           </article>
