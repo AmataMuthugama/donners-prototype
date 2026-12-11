@@ -44,7 +44,7 @@ export default function K2Offer() {
           {d.items.map((it, i) => (
             <div key={it.id} style={{ display: "grid", gap: 4 }}>
               {i > 0 && <hr className="divider" />}
-              <h3>{it.name} · {it.qty} {it.unit}</h3>
+              <h2>{it.name} · {it.qty} {it.unit}</h2>
               <span className="muted small row">
                 {it.holding === "hot" && <Thermometer size={16} aria-hidden />}
                 {it.holding === "hot" ? `${t("k.hot")}, ${it.tempC} °C${it.tempMeasured ? " (measured)" : ""}` : (it.note || it.packaging)}

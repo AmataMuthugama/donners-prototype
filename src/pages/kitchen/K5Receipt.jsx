@@ -64,7 +64,7 @@ export default function K5Receipt() {
           const err = tried && r.rejected > 0 && !r.reason;
           return (
             <section className="card" key={it.id} aria-label={it.name}>
-              <h3>{it.name} · {t("k5.sent", { n: it.qty })}</h3>
+              <h2>{it.name} · {t("k5.sent", { n: it.qty })}</h2>
               <Stepper id={`acc-${i}`} label={t("k5.accepted")} icon={<Check size={20} color="var(--color-brand-text)" aria-hidden />}
                 value={r.accepted} onMinus={() => setRejected(i, r.rejected + 1)} onPlus={() => setRejected(i, r.rejected - 1)}
                 minusOff={r.accepted === 0} plusOff={r.rejected === 0} />

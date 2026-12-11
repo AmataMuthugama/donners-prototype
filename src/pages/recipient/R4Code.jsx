@@ -34,9 +34,9 @@ export default function R4Code() {
   return (
     <Screen>
       <TopBar role={t("r.role")} back="/recipient" />
-      <section className="hero">
+      <section className="hero" aria-labelledby="page-title">
         <span className="eyebrow">{t("common.simulated")}</span>
-        <h1>{t("r4.title")}</h1>
+        <h1 id="page-title">{t("r4.title")}</h1>
         <div className="hero-code" aria-label={`${t("r4.code")}: ${r.code}`}>
           <span className="label">{t("r4.code")}</span>
           <span className="code">{r.code}</span>
@@ -48,7 +48,7 @@ export default function R4Code() {
       <main className="content" id="main">
         <p style={{ margin: 0, fontWeight: 600 }}>{t("r4.show")}</p>
         <section className="card">
-          <h3 className="row"><MapPin size={20} color="var(--color-brand-text)" aria-hidden />{k.name}, {k.area}</h3>
+          <h2 className="row"><MapPin size={20} color="var(--color-brand-text)" aria-hidden />{k.name}, {k.area}</h2>
           <dl>
             <div className="kv"><dt>{t("r4.time")}</dt><dd>{time}</dd></div>
             <div className="kv"><dt>{t("r4.food")}</dt><dd>{food}</dd></div>

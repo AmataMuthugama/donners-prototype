@@ -39,7 +39,7 @@ export default function R3Reserve() {
       </Hero>
       <main className="content" id="main">
         <section className="card">
-          <h3 id="howmany">{t("r3.how_many")}</h3>
+          <h2 id="howmany">{t("r3.how_many")}</h2>
           <div className="stepper" role="group" aria-labelledby="howmany">
             <span className="label"><Package size={20} color="var(--color-brand-text)" aria-hidden />{t("r3.packets")}</span>
             <button type="button" onClick={() => setN(Math.max(1, count - 1))} disabled={count <= 1} aria-label={`${t("r3.packets")} −1`}><Minus size={20} aria-hidden /></button>
@@ -50,7 +50,7 @@ export default function R3Reserve() {
         <button className="btn" onClick={() => doReserve("web")} disabled={count < 1}><Check size={20} aria-hidden />{t("r3.reserve_n", { n: count })}</button>
 
         <section className="card">
-          <h3>{t("r3.help_q")}</h3>
+          <h2>{t("r3.help_q")}</h2>
           <p className="muted small" style={{ margin: 0 }}>{t("r3.help", { kitchen: k.name })}</p>
           <button className="btn secondary" onClick={() => doReserve("kitchen")} disabled={count < 1}>{t("r3.ask_kitchen")}</button>
         </section>

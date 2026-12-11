@@ -51,7 +51,7 @@ export default function R2Food() {
               <span className="pill success"><CircleCheck size={16} aria-hidden />{t("r2.available")}</span>
               <span className="muted small">{t("r2.left", { n: itemLeft(it) })}</span>
             </div>
-            <h3 style={{ fontSize: "var(--fs-title)" }}>{foodName(t, it)}</h3>
+            <h2 style={{ fontSize: "var(--fs-title)" }}>{foodName(t, it)}</h2>
             <dl>
               <div className="kv"><dt>{t("r2.pickup")}</dt><dd>{time}</dd></div>
               <div className="kv"><dt>{t("common.allergens")}</dt><dd>{allergens(t, it)}</dd></div>

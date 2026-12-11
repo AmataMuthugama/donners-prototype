@@ -58,7 +58,7 @@ export default function R1Sms() {
       <TopBar role={t("r.role")} />
       <Hero title={t("r1.title")} sub={t("r1.sub")} />
       <main className="content tight" id="main">
-        <span className="step-tag" style={{ opacity: stepNow >= 1 ? 1 : 0.5 }}><b>1</b>{t("r1.step1")}</span>
+        <span className={"step-tag" + (stepNow >= 1 ? "" : " off")} aria-current={stepNow === 1 ? "step" : undefined}><b>1</b>{t("r1.step1")}</span>
 
         <div className="basic-phone" role="group" aria-label="Basic phone simulator">
           <div className="lcd" aria-live="polite">
@@ -86,7 +86,7 @@ export default function R1Sms() {
         </div>
 
         <div className="spread">
-          <span className="step-tag" style={{ opacity: stepNow >= 2 ? 1 : 0.5 }}><b>2</b>{t("r1.step2")}</span>
+          <span className={"step-tag" + (stepNow >= 2 ? "" : " off")} aria-current={stepNow === 2 ? "step" : undefined}><b>2</b>{t("r1.step2")}</span>
           {chat[0] && <div className="bubble out">{chat[0].en}</div>}
         </div>
         {chat.slice(1).map((m, i) => (
@@ -94,7 +94,7 @@ export default function R1Sms() {
             ? <div key={i} className="bubble out">{m.en}</div>
             : <div key={i} className="bubble"><span lang="si" style={{ display: "block" }}>{m.si}</span><span lang="en">{m.en}</span></div>
         ))}
-        <span className="step-tag" style={{ opacity: stepNow >= 3 ? 1 : 0.5 }}><b>3</b>{t("r1.step3")}</span>
+        <span className={"step-tag" + (stepNow >= 3 ? "" : " off")} aria-current={stepNow === 3 ? "step" : undefined}><b>3</b>{t("r1.step3")}</span>
 
         {chat.length > 0 && (
           <button className="btn secondary" onClick={restart}><RotateCcw size={18} aria-hidden />Start again (demo)</button>
