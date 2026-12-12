@@ -175,7 +175,12 @@ export function myReservation(s) { const c = myCode(); return c ? s.recipients.f
 export function myRows(s) { const c = myCode(); return c ? s.recipients.filter((r) => r.code === c) : []; }
 
 export function markCollected(code) {
-  DB.update((s) => { s.recipients.filter((x) => x.code === code).forEach((r) => { r.collected = true; }); }, "Collected");
+  DB.update((s) => {
+    const rows = s.recipients.filter((x) => x.code === code);
+    rows.forEach((r) => { r.collected = true; });
+    // Tester K-01: people with a basic phone get a short thank-you SMS (no app to show it)
+    if (rows[0] && rows[0].via === "sms") (s.smsLog = s.smsLog || []).push({ code, key: "sms.collected", language: rows[0].language, at: Date.now() });
+  }, "Collected");
 }
 // R5 "Yes, I got it": the pickup is finished, so the code leaves this phone (tester R-01, 11 Dec)
 export function confirmReceived(code) {

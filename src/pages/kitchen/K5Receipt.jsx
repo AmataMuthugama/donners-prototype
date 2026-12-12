@@ -8,7 +8,8 @@ import { useT } from "../../core/prefs.js";
 import { activeFor, confirmReceipt, volunteerById, acceptedVolunteer, missionProgress } from "../../core/flow.js";
 import { KITCHEN_ID, KitchenNav, itemName, itemUnit } from "./common.jsx";
 
-const REASONS = ["k5.r_packaging", "k5.r_temp", "k5.r_late", "k5.r_quality", "k5.r_count"];
+const REASONS = ["k5.r_packaging", "k5.r_temp", "k5.r_late", "k5.r_quality", "k5.r_count", "k5.r_other"];
+// Tester K-01 (12 Dec): "can there be a customised reason?" -> "Other" with a typed reason
 
 function Stepper({ label, icon, value, onMinus, onPlus, minusOff, plusOff, id }) {
   return (
@@ -41,11 +42,13 @@ export default function K5Receipt() {
     return { ...x, rejected: rej, accepted: qty - rej, reason: rej ? x.reason : "" };
   }));
   const totals = rows.reduce((a, r) => ({ a: a.a + r.accepted, r: a.r + r.rejected }), { a: 0, r: 0 });
-  const missing = rows.some((r) => r.rejected > 0 && !r.reason);
+  const noReason = (r) => r.rejected > 0 && (!r.reason || (r.reason === "k5.r_other" && !(r.other || "").trim()));
+  const reasonText = (r) => (r.reason === "k5.r_other" ? (r.other || "").trim() : r.reason ? t(r.reason) : "");
+  const missing = rows.some(noReason);
 
   const open = () => { setTried(true); if (!missing) setConfirming(true); };
   const confirm = () => {
-    const res = confirmReceipt(d.id, rows.map((r) => ({ ...r, reason: r.reason ? t(r.reason) : "" })));
+    const res = confirmReceipt(d.id, rows.map(({ other, ...r }) => ({ ...r, reason: reasonText({ ...r, other }) })));
     const m = missionProgress(DB.get()); // read the state just saved
     toast(res.points
       ? t("k5.saved_toast", { name: v ? v.name : "", n: m ? m.progress : "", target: m ? m.target : "" })
@@ -61,7 +64,7 @@ export default function K5Receipt() {
       <main className="content tight" id="main">
         {d.items.map((it, i) => {
           const r = rows[i];
-          const err = tried && r.rejected > 0 && !r.reason;
+          const err = tried && noReason(r);
           return (
             <section className="card" key={it.id} aria-label={itemName(t, it)}>
               <h2>{itemName(t, it)} · {t("k5.sent", { n: it.qty })}</h2>
@@ -79,6 +82,13 @@ export default function K5Receipt() {
                     <option value="">{t("k5.reason_pick")}</option>
                     {REASONS.map((k) => <option key={k} value={k}>{t(k)}</option>)}
                   </select>
+                  {r.reason === "k5.r_other" && (
+                    <>
+                      <label htmlFor={`other-${i}`} className="small">{t("k5.other_label")}</label>
+                      <textarea id={`other-${i}`} className="input" rows={2} value={r.other || ""} aria-invalid={err}
+                        onChange={(e) => setRows((rs) => rs.map((x, j) => (j === i ? { ...x, other: e.target.value } : x)))} />
+                    </>
+                  )}
                   {err && <span className="error" id={`err-${i}`}><CircleAlert size={16} aria-hidden />{t("k5.need_reason")}</span>}
                 </div>
               )}
@@ -94,7 +104,7 @@ export default function K5Receipt() {
         <Sheet title={t("k5.confirm_q")} sub={t("k5.confirm_note")} onClose={() => setConfirming(false)}>
           <dl className="card" style={{ boxShadow: "none", background: "var(--color-page)" }}>
             <div className="kv"><dt>{t("k5.accepted")}</dt><dd>{totals.a} ({d.items.map((it, i) => `${rows[i].accepted} ${it.category === "cooked" ? itemName(t, it).toLowerCase() : itemUnit(t, it)}`).join(", ")})</dd></div>
-            <div className="kv"><dt>{t("k5.rejected")}</dt><dd>{rows.filter((r) => r.rejected).map((r, i) => `${r.rejected} ${itemUnit(t, d.items[rows.indexOf(r)])} · ${t(r.reason)}`).join(", ") || 0}</dd></div>
+            <div className="kv"><dt>{t("k5.rejected")}</dt><dd>{rows.filter((r) => r.rejected).map((r, i) => `${r.rejected} ${itemUnit(t, d.items[rows.indexOf(r)])} · ${reasonText(r)}`).join(", ") || 0}</dd></div>
           </dl>
           {v && <span className="pill info"><Users size={16} aria-hidden />{t("k5.points_note", { name: v.name })}</span>}
           <button className="btn" onClick={confirm}><Check size={20} aria-hidden />{t("k5.yes")}</button>

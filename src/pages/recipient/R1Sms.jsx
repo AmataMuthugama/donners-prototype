@@ -17,7 +17,10 @@ export default function R1Sms() {
   const k = share && kitchenById(s, share.kitchenId);
   const [typed, setTyped] = useState("");
   const [chat, setChat] = useState([]); // [{ dir: "in"|"out", si, en }]
-  const [stage, setStage] = useState("offer"); // offer → count → done
+  // The phone keeps its inbox: if this phone already reserved by SMS, show that (tester K-01, 12 Dec)
+  const last = share && [...s.recipients].reverse().find((r) => r.via === "sms" && r.shareId === share.id && !r.released);
+  const [stage, setStage] = useState(last ? "done" : "offer"); // offer → count → done
+  const [mine, setMine] = useState(last ? last.code : null); // the code this phone got by SMS
   const vars = share ? { kitchen: k.name, from: fmtShort(toMin(share.from)), to: fmtShort(toMin(share.to)) } : {};
   const rice = share && share.items.find((x) => x.food === "rice");
 
@@ -41,16 +44,21 @@ export default function R1Sms() {
         if (!rice || itemLeft(rice) < n) { reply = both("sms.none_left"); setStage("done"); }
         else {
           const code = reserve(share.id, rice.itemId, n, "sms", PHONE_LANG);
+          setMine(code);
           reply = both("sms.reserved", { ...vars, n, code });
           setStage("done");
         }
-      } else reply = both("sms.how_many");
+      } else if (n > (share.perHousehold || 3)) reply = both("sms.too_many", { max: share.perHousehold || 3 }); // tester K-01 asked for 6 and got no reason
+      else reply = both("sms.how_many");
     }
     setChat((c) => [...c, out, ...(reply ? [{ dir: "in", ...reply }] : [])]);
     setTyped("");
   };
-  const restart = () => { setChat([]); setStage("offer"); setTyped(""); };
-  const latest = [...chat].reverse().find((m) => m.dir === "in");
+  const restart = () => { setChat([]); setStage("offer"); setTyped(""); setMine(null); };
+  const collected = mine && s.recipients.some((r) => r.code === mine && r.collected);
+  const myRow = mine && s.recipients.find((r) => r.code === mine);
+  const latest = collected ? { dir: "in", ...both("sms.collected", { kitchen: k ? k.name : "" }) }
+    : [...chat].reverse().find((m) => m.dir === "in") || (myRow ? { dir: "in", ...both("sms.reserved", { ...vars, n: myRow.reserved, code: mine }) } : undefined);
   const stepNow = stage === "offer" ? 1 : stage === "count" ? 2 : 3;
 
   return (

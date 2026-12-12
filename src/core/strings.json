@@ -340,7 +340,21 @@
   "story.note": "Steps 1–2 (donor and coordinator portals) are simulated with a demo button until Members 01 and 04 add their pages.",
   "r3.choose": "Choose what you need",
   "r3.limit": "Up to {n} of each food per family. One code for everything.",
-  "r3.pick_one": "Choose at least 1 packet"
+  "r3.pick_one": "Choose at least 1 packet",
+  "kt.title": "Tonight at Hope Kitchen",
+  "kt.extras": "{n} extras",
+  "kt.go_handover": "Continue: volunteer arrival and handover",
+  "kt.go_share": "Continue: share the food you accepted",
+  "kt.next_help": "Your next step tonight",
+  "kt.nothing": "Nothing yet tonight. New offers appear on Home.",
+  "k1.see_pickups": "See pickups · {c} of {r} packets collected",
+  "k5.r_other": "Other (type the reason)",
+  "k5.other_label": "Reason in your own words",
+  "k42.join_how": "Families join by texting JOIN to the kitchen's number, or staff add them at the counter. Only the phone number and language are kept, never names.",
+  "k42.collected_sms_toast": "Code {code} marked as collected. A thank-you SMS was sent to their phone.",
+  "sms.collected": "DONNERS: Thank you for collecting your food from {kitchen}. Enjoy your meal.",
+  "sms.too_many": "DONNERS: Each family can reserve up to {max} packets. Reply a number from 1 to {max}.",
+  "r2.needs_hint": "Avoid some foods (for example gluten or nuts)? Tell us once and we'll mark them. Saved only on this phone."
  },
  "si": {
   "common.roles": "භූමිකා",
@@ -683,7 +697,21 @@
   "story.note": "පියවර 1–2 (පරිත්‍යාගශීලී සහ සම්බන්ධීකාරක ද්වාර) සාමාජික 01 සහ 04 ඔවුන්ගේ පිටු එක් කරන තුරු ඩෙමෝ බොත්තමකින් අනුකරණය වේ.",
   "r3.choose": "ඔබට අවශ්‍ය දේ තෝරන්න",
   "r3.limit": "එක් පවුලකට එක් ආහාරයකින් {n}ක් දක්වා. සියල්ලටම එක කේතයක්.",
-  "r3.pick_one": "අවම වශයෙන් පැකට් 1ක් තෝරන්න"
+  "r3.pick_one": "අවම වශයෙන් පැකට් 1ක් තෝරන්න",
+  "kt.title": "අද රෑ Hope Kitchen හි",
+  "kt.extras": "අමතර {n}",
+  "kt.go_handover": "ඉදිරියට: ස්වේච්ඡා සේවකයා පැමිණීම සහ භාරදීම",
+  "kt.go_share": "ඉදිරියට: පිළිගත් ආහාර බෙදන්න",
+  "kt.next_help": "අද රෑ ඔබේ ඊළඟ පියවර",
+  "kt.nothing": "අද රෑ තවම කිසිවක් නැත. නව යෝජනා මුල් පිටුවේ පෙන්වයි.",
+  "k1.see_pickups": "ලබාගැනීම් බලන්න · පැකට් {r}න් {c}ක් ලබාගෙන ඇත",
+  "k5.r_other": "වෙනත් (හේතුව ලියන්න)",
+  "k5.other_label": "ඔබේම වචනවලින් හේතුව",
+  "k42.join_how": "පවුල් JOIN ලෙස කුස්සියේ අංකයට SMS කර හෝ කවුන්ටරයේදී කාර්ය මණ්ඩලය හරහා එක් වේ. තබා ගන්නේ දුරකථන අංකය සහ භාෂාව පමණි, නම් නොවේ.",
+  "k42.collected_sms_toast": "කේතය {code} ලබාගත් ලෙස සලකුණු කළා. ඔවුන්ගේ දුරකථනයට ස්තුති SMS එකක් යැව්වා.",
+  "sms.collected": "DONNERS: {kitchen} වෙතින් ආහාර ලබාගත්තාට ස්තුතියි. රසවත් ආහාර වේලක්!",
+  "sms.too_many": "DONNERS: එක් පවුලකට පැකට් {max}ක් දක්වා වෙන් කළ හැක. 1 සිට {max} දක්වා අංකයක් යවන්න.",
+  "r2.needs_hint": "සමහර ආහාර (උදා. ග්ලූටන්, ඇට වර්ග) නොකන්නේද? එක් වරක් කියන්න, අපි ඒවා සලකුණු කරන්නෙමු. මෙම දුරකථනයේ පමණක් සුරැකේ."
  },
  "ta": {
   "common.roles": "பாத்திரங்கள்",
@@ -1026,6 +1054,20 @@
   "story.note": "படிகள் 1–2 (நன்கொடையாளர், ஒருங்கிணைப்பாளர் பகுதிகள்) உறுப்பினர்கள் 01, 04 தங்கள் பக்கங்களைச் சேர்க்கும் வரை டெமோ பொத்தானால் உருவகப்படுத்தப்படுகின்றன.",
   "r3.choose": "உங்களுக்குத் தேவையானதைத் தேர்ந்தெடுங்கள்",
   "r3.limit": "ஒரு குடும்பத்திற்கு ஒவ்வொரு உணவிலும் {n} வரை. எல்லாவற்றுக்கும் ஒரே குறியீடு.",
-  "r3.pick_one": "குறைந்தது 1 பொதியைத் தேர்ந்தெடுங்கள்"
+  "r3.pick_one": "குறைந்தது 1 பொதியைத் தேர்ந்தெடுங்கள்",
+  "kt.title": "இன்றிரவு Hope Kitchen-இல்",
+  "kt.extras": "கூடுதல் {n}",
+  "kt.go_handover": "தொடர்க: தன்னார்வலர் வருகை மற்றும் ஒப்படைப்பு",
+  "kt.go_share": "தொடர்க: ஏற்ற உணவைப் பகிருங்கள்",
+  "kt.next_help": "இன்றிரவு உங்கள் அடுத்த படி",
+  "kt.nothing": "இன்றிரவு இதுவரை எதுவும் இல்லை. புதிய வழங்கல்கள் முகப்பில் தோன்றும்.",
+  "k1.see_pickups": "பெறுதல்களைப் பார் · {r}-இல் {c} பொதிகள் பெறப்பட்டன",
+  "k5.r_other": "பிற (காரணத்தைத் தட்டச்சு செய்யுங்கள்)",
+  "k5.other_label": "உங்கள் சொந்த வார்த்தைகளில் காரணம்",
+  "k42.join_how": "குடும்பங்கள் சமையலக எண்ணுக்கு JOIN என SMS அனுப்பி அல்லது கவுண்டரில் ஊழியர்கள் மூலம் சேரலாம். தொலைபேசி எண்ணும் மொழியும் மட்டுமே வைக்கப்படும், பெயர்கள் அல்ல.",
+  "k42.collected_sms_toast": "குறியீடு {code} பெறப்பட்டதாகக் குறிக்கப்பட்டது. அவர்கள் தொலைபேசிக்கு நன்றி SMS அனுப்பப்பட்டது.",
+  "sms.collected": "DONNERS: {kitchen}-இலிருந்து உணவைப் பெற்றதற்கு நன்றி. நல்ல உணவு!",
+  "sms.too_many": "DONNERS: ஒரு குடும்பம் {max} பொதிகள் வரை முன்பதிவு செய்யலாம். 1 முதல் {max} வரை ஒரு எண்ணை அனுப்புங்கள்.",
+  "r2.needs_hint": "சில உணவுகளைத் தவிர்க்கிறீர்களா (உதா. குளூட்டன், கொட்டைகள்)? ஒருமுறை சொல்லுங்கள், நாங்கள் குறிப்போம். இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும்."
  }
 }

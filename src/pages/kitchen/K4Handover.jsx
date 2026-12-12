@@ -4,7 +4,7 @@ import { CircleCheck, Bike, MapPin, Store, TriangleAlert } from "lucide-react";
 import { Screen, TopBar, Hero, HeroTimer, Steps } from "../../components/Shell.jsx";
 import { useDB, nowMin, fmtTime, fmtLeft, timerState, toMin } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
-import { activeFor, volunteerById, acceptedVolunteer, minsLeft, setShareMethod } from "../../core/flow.js";
+import { activeFor, volunteerById, acceptedVolunteer, minsLeft } from "../../core/flow.js";
 import { KITCHEN_ID, safeByLabel, KitchenNav } from "./common.jsx";
 
 const TRAVEL_MIN = 12; // from the match reason (sample data)
@@ -20,7 +20,6 @@ export default function K4Handover() {
   const picked = d.status === "picked_up" || !!d.handover?.volunteerAt;
   const arrived = !!d.handover?.volunteerAt; // the volunteer typed the code on V6, so they are at the kitchen
   const arriveText = d.match.arriveAt ? fmtTime(toMin(d.match.arriveAt)) : fmtTime((picked && d.pickedUpAt ? pickedMin(d.pickedUpAt) : nowMin(s) + 10) + TRAVEL_MIN);
-  const share = d.shareMethod || "sms";
   const kitchenShort = s.kitchens.find((x) => x.id === KITCHEN_ID)?.short || "";
 
   return (
@@ -60,19 +59,8 @@ export default function K4Handover() {
           <span className="code">{d.handoverCode}</span>
         </div>
 
-        <fieldset className="radio-list">
-          <legend>{t("k4.share_q")}</legend>
-          <label className="radio">
-            <input type="radio" name="share" checked={share === "serve"} onChange={() => setShareMethod(d.id, "serve")} />
-            <span>{t("k4.serve")}<span className="help">{t("k4.serve_help")}</span></span>
-          </label>
-          <label className="radio">
-            <input type="radio" name="share" checked={share === "sms"} onChange={() => setShareMethod(d.id, "sms")} />
-            <span>{t("k4.sms")}<span className="help">{t("k4.sms_note")}</span></span>
-          </label>
-        </fieldset>
 
-        <Link className="btn" to="/kitchen/receipt" onClick={() => { if (!d.shareMethod) setShareMethod(d.id, share); }}>{t("k4.arrived")}</Link>
+        <Link className="btn" to="/kitchen/receipt">{t("k4.arrived")}</Link>
       </main>
       <KitchenNav />
     </Screen>

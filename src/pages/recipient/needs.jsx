@@ -37,6 +37,25 @@ export function NeedsButton() {
   );
 }
 
+// Tester K-01 (12 Dec) asked for "a place to add my allergies" and missed the button in the header.
+// So the Food list asks once, right where the food is, until needs are set.
+export function NeedsHint() {
+  const t = useT();
+  const needs = useNeeds();
+  const [open, setOpen] = useState(false);
+  if (needs.length) return null;
+  return (
+    <div className="note">
+      <HeartPulse size={20} aria-hidden />
+      <span style={{ display: "grid", gap: 6 }}>
+        <span>{t("r2.needs_hint")}</span>
+        <button className="btn secondary" style={{ width: "auto", justifySelf: "start", minHeight: 44 }} onClick={() => setOpen(true)} aria-haspopup="dialog">{t("r.needs")}</button>
+      </span>
+      {open && <NeedsSheet onClose={() => setOpen(false)} />}
+    </div>
+  );
+}
+
 function NeedsSheet({ onClose }) {
   const t = useT();
   const toast = useToast();

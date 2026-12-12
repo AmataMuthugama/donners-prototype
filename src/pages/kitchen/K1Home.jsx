@@ -163,7 +163,7 @@ export default function K1Home() {
                   {shared && shared.method === "sms" && (() => {
                     const p = pickupsFor(s, shared.id);
                     const r = p.reduce((a, x) => a + x.reserved, 0), c = p.filter((x) => x.collected).reduce((a, x) => a + x.reserved, 0);
-                    return <Link className="small" to="/kitchen/share">{t("k1.done_collected", { c, r })}</Link>;
+                    return <Link className="btn secondary" to="/kitchen/today">{t("k1.see_pickups", { c, r })}<ArrowRight size={18} aria-hidden /></Link>;
                   })()}
                 </div>
               );

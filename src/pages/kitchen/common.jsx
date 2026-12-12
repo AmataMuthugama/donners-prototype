@@ -56,12 +56,6 @@ export function KitchenNav() {
 }
 
 // "Today" tab: jump to whatever is in progress, or home if nothing is
-export function KitchenToday() {
-  const s = useDB();
-  const path = todayPath(s);
-  return <Navigate to={path || "/kitchen?none=1"} replace />;
-}
-
 export function allergenText(t, list) {
   if (!list || !list.length) return t("common.none");
   return list.map((a) => (a === "gluten" ? t("common.gluten") : a)).join(", ");

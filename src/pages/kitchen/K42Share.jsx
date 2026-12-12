@@ -22,7 +22,6 @@ export default function K42Share() {
   const s = useDB();
   const t = useT();
   const toast = useToast();
-  const [walkIn, setWalkIn] = useState(false);
   // the most recent delivered donation of this kitchen (stays visible after sharing)
   const d = activeFor(s, KITCHEN_ID) || [...s.donations].reverse().find((x) => x.match?.kitchenId === KITCHEN_ID && x.status === "delivered");
   if (!d || d.status !== "delivered") return <Navigate to="/kitchen" replace />;
@@ -57,7 +56,7 @@ export default function K42Share() {
         )}
 
         {method === "sms" && !share && (
-          <div className="note"><Users size={20} aria-hidden />{t("k42.families", { n: k.smsListSize || 50 })}</div>
+          <div className="note"><Users size={20} aria-hidden /><span>{t("k42.families", { n: k.smsListSize || 50 })}<br /><span className="muted small">{t("k42.join_how")}</span></span></div>
         )}
         {method === "sms" && !share && ["en", "si", "ta"].map((lang) => {
           const text = translate(lang, "sms.offer", vars);
@@ -89,29 +88,7 @@ export default function K42Share() {
             <Link className="btn secondary" to="/recipient/sms"><Smartphone size={20} aria-hidden />{t("r1.title")} (R1)</Link>
           </section>
         )}
-        {share && share.method === "sms" && (
-          <section className="card" aria-labelledby="pickups">
-            <h2 id="pickups" className="row"><Ticket size={18} color="var(--color-brand-text)" aria-hidden />{t("k42.pickups")}</h2>
-            <p className="muted small" style={{ margin: 0 }}>{t("k42.pickups_help")}</p>
-            {pickupsFor(s, share.id).length === 0 && <p className="small" style={{ margin: 0 }}>{t("k42.pickups_none")}</p>}
-            <ul className="pickups">
-              {pickupsFor(s, share.id).map((r) => {
-                const what = r.items.map((x) => { const it = share.items.find((y) => y.itemId === x.itemId); return t((it && it.food === "rice" ? "food.rice" : "food.bread") + (x.n === 1 ? "_1" : "_n"), { n: x.n }); }).join(" + ");
-                return (
-                  <li key={r.code}>
-                    <span className="code-chip" aria-label={t("k42.code", { code: r.code })}>{r.code}</span>
-                    <span className="grow small"><strong>{what}</strong><br />
-                      <span className="muted">{t("k42.via_" + (r.via || "sms"))}</span></span>
-                    {r.collected
-                      ? <span className="pill success"><CircleCheck size={16} aria-hidden />{t("k42.collected")}</span>
-                      : <button className="btn" style={{ width: "auto", minHeight: 44 }} onClick={() => { markCollected(r.code); toast(t("k42.collected_toast", { code: r.code })); }}>{t("k42.mark")}</button>}
-                  </li>
-                );
-              })}
-            </ul>
-            <button className="btn secondary" onClick={() => setWalkIn(true)}><UserPlus size={18} aria-hidden />{t("k42.walkin")}</button>
-          </section>
-        )}
+        {share && share.method === "sms" && <PickupsCard share={share} />}
         {share && share.method === "serve" && (
           <div className="card"><p style={{ margin: 0 }}>{t("k42.serve_done")}</p></div>
         )}
@@ -126,8 +103,42 @@ export default function K42Share() {
         )}
       </main>
       <KitchenNav />
-      {walkIn && share && <WalkInSheet share={share} onClose={() => setWalkIn(false)} />}
     </Screen>
+  );
+}
+
+// Pickups tonight: codes only, never names. Used on K4.2 and on the Today tab (tester K-01: the list was hard to find).
+export function PickupsCard({ share }) {
+  const s = useDB();
+  const t = useT();
+  const toast = useToast();
+  const [walkIn, setWalkIn] = useState(false);
+  const list = pickupsFor(s, share.id);
+  const done = list.filter((r) => r.collected).reduce((a, r) => a + r.reserved, 0);
+  const all = list.reduce((a, r) => a + r.reserved, 0);
+  return (
+    <section className="card" aria-labelledby="pickups">
+      <h2 id="pickups" className="row"><Ticket size={18} color="var(--color-brand-text)" aria-hidden />{t("k42.pickups")}</h2>
+      <p className="muted small" style={{ margin: 0 }}>{list.length ? t("k1.done_collected", { c: done, r: all }) + " · " : ""}{t("k42.pickups_help")}</p>
+      {list.length === 0 && <p className="small" style={{ margin: 0 }}>{t("k42.pickups_none")}</p>}
+      <ul className="pickups">
+        {list.map((r) => {
+          const what = r.items.map((x) => { const it = share.items.find((y) => y.itemId === x.itemId); return t((it && it.food === "rice" ? "food.rice" : "food.bread") + (x.n === 1 ? "_1" : "_n"), { n: x.n }); }).join(" + ");
+          return (
+            <li key={r.code}>
+              <span className="code-chip" aria-label={t("k42.code", { code: r.code })}>{r.code}</span>
+              <span className="grow small"><strong>{what}</strong><br />
+                <span className="muted">{t("k42.via_" + (r.via || "sms"))}</span></span>
+              {r.collected
+                ? <span className="pill success"><CircleCheck size={16} aria-hidden />{t("k42.collected")}</span>
+                : <button className="btn" style={{ width: "auto", minHeight: 44 }} onClick={() => { markCollected(r.code); toast(t(r.via === "sms" ? "k42.collected_sms_toast" : "k42.collected_toast", { code: r.code })); }}>{t("k42.mark")}</button>}
+            </li>
+          );
+        })}
+      </ul>
+      <button className="btn secondary" onClick={() => setWalkIn(true)}><UserPlus size={18} aria-hidden />{t("k42.walkin")}</button>
+      {walkIn && <WalkInSheet share={share} onClose={() => setWalkIn(false)} />}
+    </section>
   );
 }
 

@@ -348,3 +348,17 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | r3.choose | Choose what you need | ඔබට අවශ්‍ය දේ තෝරන්න | உங்களுக்குத் தேவையானதைத் தேர்ந்தெடுங்கள் |
 | r3.limit | Up to {n} of each food per family. One code for everything. | එක් පවුලකට එක් ආහාරයකින් {n}ක් දක්වා. සියල්ලටම එක කේතයක්. | ஒரு குடும்பத்திற்கு ஒவ்வொரு உணவிலும் {n} வரை. எல்லாவற்றுக்கும் ஒரே குறியீடு. |
 | r3.pick_one | Choose at least 1 packet | අවම වශයෙන් පැකට් 1ක් තෝරන්න | குறைந்தது 1 பொதியைத் தேர்ந்தெடுங்கள் |
+| kt.title | Tonight at Hope Kitchen | අද රෑ Hope Kitchen හි | இன்றிரவு Hope Kitchen-இல் |
+| kt.extras | {n} extras | අමතර {n} | கூடுதல் {n} |
+| kt.go_handover | Continue: volunteer arrival and handover | ඉදිරියට: ස්වේච්ඡා සේවකයා පැමිණීම සහ භාරදීම | தொடர்க: தன்னார்வலர் வருகை மற்றும் ஒப்படைப்பு |
+| kt.go_share | Continue: share the food you accepted | ඉදිරියට: පිළිගත් ආහාර බෙදන්න | தொடர்க: ஏற்ற உணவைப் பகிருங்கள் |
+| kt.next_help | Your next step tonight | අද රෑ ඔබේ ඊළඟ පියවර | இன்றிரவு உங்கள் அடுத்த படி |
+| kt.nothing | Nothing yet tonight. New offers appear on Home. | අද රෑ තවම කිසිවක් නැත. නව යෝජනා මුල් පිටුවේ පෙන්වයි. | இன்றிரவு இதுவரை எதுவும் இல்லை. புதிய வழங்கல்கள் முகப்பில் தோன்றும். |
+| k1.see_pickups | See pickups · {c} of {r} packets collected | ලබාගැනීම් බලන්න · පැකට් {r}න් {c}ක් ලබාගෙන ඇත | பெறுதல்களைப் பார் · {r}-இல் {c} பொதிகள் பெறப்பட்டன |
+| k5.r_other | Other (type the reason) | වෙනත් (හේතුව ලියන්න) | பிற (காரணத்தைத் தட்டச்சு செய்யுங்கள்) |
+| k5.other_label | Reason in your own words | ඔබේම වචනවලින් හේතුව | உங்கள் சொந்த வார்த்தைகளில் காரணம் |
+| k42.join_how | Families join by texting JOIN to the kitchen's number, or staff add them at the counter. Only the phone number and language are kept, never names. | පවුල් JOIN ලෙස කුස්සියේ අංකයට SMS කර හෝ කවුන්ටරයේදී කාර්ය මණ්ඩලය හරහා එක් වේ. තබා ගන්නේ දුරකථන අංකය සහ භාෂාව පමණි, නම් නොවේ. | குடும்பங்கள் சமையலக எண்ணுக்கு JOIN என SMS அனுப்பி அல்லது கவுண்டரில் ஊழியர்கள் மூலம் சேரலாம். தொலைபேசி எண்ணும் மொழியும் மட்டுமே வைக்கப்படும், பெயர்கள் அல்ல. |
+| k42.collected_sms_toast | Code {code} marked as collected. A thank-you SMS was sent to their phone. | කේතය {code} ලබාගත් ලෙස සලකුණු කළා. ඔවුන්ගේ දුරකථනයට ස්තුති SMS එකක් යැව්වා. | குறியீடு {code} பெறப்பட்டதாகக் குறிக்கப்பட்டது. அவர்கள் தொலைபேசிக்கு நன்றி SMS அனுப்பப்பட்டது. |
+| sms.collected | DONNERS: Thank you for collecting your food from {kitchen}. Enjoy your meal. | DONNERS: {kitchen} වෙතින් ආහාර ලබාගත්තාට ස්තුතියි. රසවත් ආහාර වේලක්! | DONNERS: {kitchen}-இலிருந்து உணவைப் பெற்றதற்கு நன்றி. நல்ல உணவு! |
+| sms.too_many | DONNERS: Each family can reserve up to {max} packets. Reply a number from 1 to {max}. | DONNERS: එක් පවුලකට පැකට් {max}ක් දක්වා වෙන් කළ හැක. 1 සිට {max} දක්වා අංකයක් යවන්න. | DONNERS: ஒரு குடும்பம் {max} பொதிகள் வரை முன்பதிவு செய்யலாம். 1 முதல் {max} வரை ஒரு எண்ணை அனுப்புங்கள். |
+| r2.needs_hint | Avoid some foods (for example gluten or nuts)? Tell us once and we'll mark them. Saved only on this phone. | සමහර ආහාර (උදා. ග්ලූටන්, ඇට වර්ග) නොකන්නේද? එක් වරක් කියන්න, අපි ඒවා සලකුණු කරන්නෙමු. මෙම දුරකථනයේ පමණක් සුරැකේ. | சில உணவுகளைத் தவிர்க்கிறீர்களா (உதா. குளூட்டன், கொட்டைகள்)? ஒருமுறை சொல்லுங்கள், நாங்கள் குறிப்போம். இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும். |

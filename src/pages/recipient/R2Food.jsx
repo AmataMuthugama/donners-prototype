@@ -1,7 +1,7 @@
 // R2 · Food near you (web view). Only food the kitchen ACCEPTED is shown. No names, no photos, no rankings.
 import { Link } from "react-router-dom";
 import { CircleCheck, Lock, Inbox, Info, MapPin } from "lucide-react";
-import { NeedsButton, NeedsWarning } from "./needs.jsx";
+import { NeedsButton, NeedsWarning, NeedsHint } from "./needs.jsx";
 import { Screen, TopBar, Hero, ReadAloud } from "../../components/Shell.jsx";
 import { useDB, fmtRange } from "../../core/store.js";
 import { useT, usePrefs } from "../../core/prefs.js";
@@ -43,6 +43,7 @@ export default function R2Food() {
           </div>
         )}
         {share && <p className="row small" style={{ margin: 0, fontWeight: 600 }}><MapPin size={16} color="var(--color-brand-text)" aria-hidden />{t("r2.where", { kitchen: k.name, area: k.area })}</p>}
+        {share && <NeedsHint />}
         {items.map((it) => (
           <Link className="card" key={it.itemId} to={`/recipient/reserve?item=${it.itemId}`} style={{ textDecoration: "none", color: "inherit" }}
             aria-label={`${foodName(t, it)}, ${t("r2.left", { n: itemLeft(it) })}`}>
