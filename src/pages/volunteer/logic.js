@@ -104,7 +104,8 @@ export function feed(s, vId) {
   const v = volunteerById(s, vId);
   const open = s.donations.filter((d) => OPEN.includes(d.status) && d.alert !== "ladder_exhausted");
   const offers = open.filter((d) => currentOffer(d)?.volunteerId === vId);
-  const unassigned = open.filter((d) => !currentOffer(d) && !d.match?.volunteerId);
+  // Member 04 (12 Dec): only missions that already have a kitchen (eligible listings wait for the coordinator's Rescue Match)
+  const unassigned = open.filter((d) => !currentOffer(d) && !d.match?.volunteerId && d.match?.kitchenId);
   const checked = unassigned.map((d) => ({ d, f: fits(s, v, d) }));
   const canTake = checked.filter((x) => x.f.ok);
   const noFit = checked.filter((x) => !x.f.ok);

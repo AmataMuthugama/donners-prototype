@@ -6,7 +6,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import { CircleCheck, Circle, ArrowRight, Route as RouteIcon, Play, RotateCcw } from "lucide-react";
 import { DB, useDB } from "../core/store.js";
 import { storySteps } from "../core/flow.js";
-import { startVolunteerDemo } from "../pages/volunteer/logic.js";
+import { seedTonight } from "../core/ladder.js";
 import { useT } from "../core/prefs.js";
 
 export function StoryList({ onGo }) {
@@ -17,7 +17,8 @@ export function StoryList({ onGo }) {
   const next = steps.find((x) => !x.done);
   const doneCount = steps.filter((x) => x.done).length;
   const go = (to) => { nav(to); onGo && onGo(); };
-  const start = () => { startVolunteerDemo(); go("/volunteer"); };
+  // Member 04 (12 Dec): until the donor pages are pushed, "Start" brings in Imesh's listing and opens the coordinator queue
+  const start = () => { seedTonight(); go("/coordinator"); };
   return (
     <div className="story">
       <p className="small muted" style={{ margin: 0 }}>

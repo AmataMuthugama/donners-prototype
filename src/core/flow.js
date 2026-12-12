@@ -318,7 +318,8 @@ export function storySteps(s) {
   // Text comes from strings.json (story.*) so the guide follows the chosen language
   return [
     { id: 1, who: "donor", key: "story.s1", done: !!d, to: null, demo: "start" },
-    { id: 2, who: "coordinator", key: "story.s2", done: !!(d && d.match), to: null, demo: "start" },
+    // Member 04 (12 Dec): step 2 is done in the real coordinator console once the match is approved and the first offer is out
+    { id: 2, who: "coordinator", key: "story.s2", done: !!(d && d.match && d.match.kitchenId && (d.ladder || []).length), to: d ? (d.status === "submitted" ? `/coordinator/review/${d.id}` : `/coordinator/match/${d.id}`) : "/coordinator" },
     { id: 3, who: "volunteer", key: declined ? "story.s3_done" : "story.s3", done: !!accepted, to: d ? `/volunteer/offer/${d.id}` : "/volunteer" },
     { id: 4, who: "kitchen", key: "story.s4", done: !!(d && d.match && d.match.kitchenReply === "accepted"), to: d ? `/kitchen/offer/${d.id}` : "/kitchen" },
     { id: 5, who: "volunteer", key: "story.s5", done: !!(d && d.handover && d.handover.volunteerAt), to: d ? `/volunteer/pickup/${d.id}` : "/volunteer" },

@@ -16,7 +16,7 @@ export default function Start() {
     { to: "/kitchen", icon: <ChefHat aria-hidden />, name: t("s0.kitchen"), text: t("s0.kitchen_text") },
     { to: "/recipient/sms", icon: <MessageSquare aria-hidden />, name: t("s0.sms"), text: t("s0.sms_text") },
     { to: "/recipient", icon: <Smartphone aria-hidden />, name: t("s0.portal"), text: t("s0.portal_text") },
-    { soon: true, icon: <LayoutDashboard aria-hidden />, name: t("s0.coord"), text: t("s0.coord_text") },
+    { to: "/coordinator", icon: <LayoutDashboard aria-hidden />, name: t("s0.coord"), text: t("s0.coord_text") },
   ];
   return (
     <Screen>

@@ -294,7 +294,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | s0.portal | Recipient portal · smartphone | ලබන්නාගේ ද්වාරය · ස්මාර්ට් ෆෝන් | பெறுநர் பகுதி · ஸ்மார்ட்போன் |
 | s0.portal_text | No name, no login: food near you, a private pickup code · R0, R2–R5 | නමක් නැත, ලොගින් නැත: ළඟ ඇති ආහාර, පෞද්ගලික කේතයක් · R0, R2–R5 | பெயர் இல்லை, உள்நுழைவு இல்லை: அருகிலுள்ள உணவு, தனிப்பட்ட குறியீடு · R0, R2–R5 |
 | s0.coord | Coordinator dashboard | සම්බන්ධීකාරක පුවරුව | ஒருங்கிணைப்பாளர் பலகை |
-| s0.coord_text | The organiser approves matches and handles problems · C1–C6 (Member 04) | සංවිධායක ගැළපීම් අනුමත කර ගැටලු විසඳයි · C1–C6 (සාමාජික 04) | ஒருங்கிணைப்பாளர் பொருத்தங்களை அங்கீகரித்து சிக்கல்களைக் கையாளுகிறார் · C1–C6 (உறுப்பினர் 04) |
+| s0.coord_text | The organiser checks food, approves matches and handles problems · C1–C6 | සංවිධායක ආහාර පරීක්ෂා කර, ගැළපීම් අනුමත කර ගැටලු විසඳයි · C1–C6 | ஒருங்கிணைப்பாளர் உணவைச் சரிபார்த்து, பொருத்தங்களை அங்கீகரித்து சிக்கல்களைக் கையாளுகிறார் · C1–C6 |
 | s0.reset | Reset demo | ඩෙමෝව නැවත අරඹන්න | டெமோவை மீட்டமை |
 | s0.fictional | All names and places are fictional. | සියලු නම් සහ ස්ථාන කල්පිතයි. | எல்லாப் பெயர்களும் இடங்களும் கற்பனையானவை. |
 | s0.demo | Show demo controls (for testing and the video) | ඩෙමෝ පාලන පෙන්වන්න (පරීක්ෂණ සහ වීඩියෝව සඳහා) | டெமோ கட்டுப்பாடுகளைக் காட்டு (சோதனை மற்றும் வீடியோவுக்கு) |
@@ -330,7 +330,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | story.who_recipient | Recipient | ලබන්නා | பெறுநர் |
 | story.who_impact | Impact | බලපෑම | தாக்கம் |
 | story.s1 | Imesh lists 25 rice and curry + 20 bread rolls. The food check passes. | ඉමේෂ් බත් සහ කරි 25ක් + පාන් රෝල් 20ක් ලැයිස්තුගත කරයි. ආහාර පරීක්ෂාව සමත් වේ. | இமேஷ் 25 சோறு கறி + 20 ரொட்டி ரோல்களைப் பட்டியலிடுகிறார். உணவுச் சோதனை தேறுகிறது. |
-| story.s2 | Rescue Match picks Hope Kitchen + Sachini, with plain reasons. | Rescue Match සරල හේතු සමඟ Hope Kitchen + සචිනි තෝරයි. | Rescue Match எளிய காரணங்களுடன் Hope Kitchen + சச்சினியைத் தேர்ந்தெடுக்கிறது. |
+| story.s2 | The coordinator checks the cooked meal; Rescue Match picks Hope Kitchen + Sachini with plain reasons. Approve it. | සම්බන්ධීකාරක පිසූ ආහාරය පරීක්ෂා කරයි; Rescue Match සරල හේතු සමඟ Hope Kitchen + සචිනි තෝරයි. එය අනුමත කරන්න. | ஒருங்கிணைப்பாளர் சமைத்த உணவைச் சரிபார்க்கிறார்; Rescue Match எளிய காரணங்களுடன் Hope Kitchen + சச்சினியைத் தேர்ந்தெடுக்கிறது. அதை அங்கீகரிக்கவும். |
 | story.s3 | Sachini declines (no penalty). The backup ladder offers it to Ashan, who accepts. | සචිනි ප්‍රතික්ෂේප කරයි (දඩුවමක් නැත). උපස්ථ ලැයිස්තුව එය අශාන්ට දෙයි, ඔහු පිළිගනී. | சச்சினி மறுக்கிறார் (அபராதம் இல்லை). மாற்றுப் பட்டியல் அதை அஷானுக்கு வழங்குகிறது, அவர் ஏற்கிறார். |
 | story.s3_done | Sachini declined (no penalty). The backup ladder offered it to Ashan. | සචිනි ප්‍රතික්ෂේප කළා (දඩුවමක් නැත). උපස්ථ ලැයිස්තුව එය අශාන්ට දුන්නා. | சச்சினி மறுத்தார் (அபராதம் இல்லை). மாற்றுப் பட்டியல் அதை அஷானுக்கு வழங்கியது. |
 | story.s4 | Hope Kitchen accepts the offer and gets handover code 4729. | Hope Kitchen යෝජනාව පිළිගෙන භාරදීමේ කේතය 4729 ලබාගනී. | Hope Kitchen வழங்கலை ஏற்று ஒப்படைப்புக் குறியீடு 4729 பெறுகிறது. |
@@ -339,12 +339,13 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | story.s7 | The kitchen texts families on its list. Accepted food only. | කුස්සිය තම ලැයිස්තුවේ පවුල්වලට SMS කරයි. පිළිගත් ආහාර පමණි. | சமையலகம் தன் பட்டியலில் உள்ள குடும்பங்களுக்கு SMS அனுப்புகிறது. ஏற்கப்பட்ட உணவு மட்டும். |
 | story.s8 | Harini replies by SMS on a basic phone and gets pickup code 58. | හරිනි සාමාන්‍ය දුරකථනයකින් SMS මගින් පිළිතුරු දී කේතය 58 ලබාගනී. | ஹரினி சாதாரண தொலைபேசியில் SMS மூலம் பதிலளித்து குறியீடு 58 பெறுகிறார். |
 | story.s9 | {name} gets +10 points; the Dehiwala mission moves; 43 items confirmed. | {name}ට ලකුණු +10; දෙහිවල මෙහෙයුම ඉදිරියට; අයිතම 43ක් තහවුරුයි. | {name}-க்கு +10 புள்ளிகள்; தெஹிவளை இலக்கு முன்னேறுகிறது; 43 பொருட்கள் உறுதி. |
-| story.start | Start the story (demo: steps 1–2) | කතාව අරඹන්න (ඩෙමෝ: පියවර 1–2) | கதையைத் தொடங்கு (டெமோ: படிகள் 1–2) |
+| story.start | Start the story (demo: Imesh's listing arrives) | කතාව අරඹන්න (ඩෙමෝ: ඉමේෂ්ගේ ලැයිස්තුව පැමිණේ) | கதையைத் தொடங்கு (டெமோ: இமேஷின் பட்டியல் வருகிறது) |
+| story.open_coordinator | Open coordinator console | සම්බන්ධීකාරක පුවරුව විවෘත කරන්න | ஒருங்கிணைப்பாளர் பலகையைத் திற |
 | story.open_volunteer | Open volunteer portal | ස්වේච්ඡා සේවක ද්වාරය විවෘත කරන්න | தன்னார்வலர் பகுதியைத் திற |
 | story.open_kitchen | Open kitchen portal | කුස්සිය ද්වාරය විවෘත කරන්න | சமையலக பகுதியைத் திற |
 | story.open_recipient | Open recipient portal | ලබන්නාගේ ද්වාරය විවෘත කරන්න | பெறுநர் பகுதியைத் திற |
 | story.open_impact | See the impact | බලපෑම බලන්න | தாக்கத்தைப் பார் |
-| story.note | Steps 1–2 (donor and coordinator portals) are simulated with a demo button until Members 01 and 04 add their pages. | පියවර 1–2 (පරිත්‍යාගශීලී සහ සම්බන්ධීකාරක ද්වාර) සාමාජික 01 සහ 04 ඔවුන්ගේ පිටු එක් කරන තුරු ඩෙමෝ බොත්තමකින් අනුකරණය වේ. | படிகள் 1–2 (நன்கொடையாளர், ஒருங்கிணைப்பாளர் பகுதிகள்) உறுப்பினர்கள் 01, 04 தங்கள் பக்கங்களைச் சேர்க்கும் வரை டெமோ பொத்தானால் உருவகப்படுத்தப்படுகின்றன. |
+| story.note | Step 1 (donor portal) is simulated with the Start button until Member 01's donor pages are added. | පියවර 1 (පරිත්‍යාගශීලී ද්වාරය) සාමාජික 01 ගේ පිටු එක් කරන තුරු ආරම්භ බොත්තමෙන් අනුකරණය වේ. | படி 1 (நன்கொடையாளர் பகுதி) உறுப்பினர் 01 இன் பக்கங்கள் சேர்க்கப்படும் வரை தொடக்கப் பொத்தானால் உருவகப்படுத்தப்படுகிறது. |
 | r3.choose | Choose what you need | ඔබට අවශ්‍ය දේ තෝරන්න | உங்களுக்குத் தேவையானதைத் தேர்ந்தெடுங்கள் |
 | r3.limit | Up to {n} of each food per family. One code for everything. | එක් පවුලකට එක් ආහාරයකින් {n}ක් දක්වා. සියල්ලටම එක කේතයක්. | ஒரு குடும்பத்திற்கு ஒவ்வொரு உணவிலும் {n} வரை. எல்லாவற்றுக்கும் ஒரே குறியீடு. |
 | r3.pick_one | Choose at least 1 packet | අවම වශයෙන් පැකට් 1ක් තෝරන්න | குறைந்தது 1 பொதியைத் தேர்ந்தெடுங்கள் |
