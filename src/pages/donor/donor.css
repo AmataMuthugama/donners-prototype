@@ -1,0 +1,119 @@
+/* Donor screens (Member 01). Uses the team tokens in src/styles/tokens.css; only donor-specific parts are here. */
+
+.bottom-nav.four { grid-template-columns: repeat(4, 1fr); }
+
+/* 4-part progress under the title on D2–D5 */
+.list-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 4px 0 0; padding: 0; list-style: none; }
+.list-steps li { height: 6px; border-radius: 999px; background: var(--hero-soft); }
+.list-steps li.on { background: var(--hero-line); }
+
+/* chips (one or many choices); real radio / checkbox inputs inside for keyboard and screen readers */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.chips legend { font-size: var(--fs-small); font-weight: 600; margin-bottom: 6px; padding: 0; }
+.chip { min-height: 44px; display: inline-flex; align-items: center; gap: 6px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--color-border); background: var(--color-surface); cursor: pointer; font-size: var(--fs-small); }
+.chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.chip:has(input:checked) { border: 2px solid var(--color-brand-text); background: var(--color-tint); color: var(--color-brand-text); font-weight: 600; }
+.chip:has(input:focus-visible) { outline: 3px solid var(--color-brand-text); outline-offset: 2px; }
+.chip svg { flex: none; }
+
+/* inputs */
+.input { min-height: 48px; width: 100%; box-sizing: border-box; }
+.input[aria-invalid="true"], .select[aria-invalid="true"] { border: 2px solid var(--color-error); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 12px; align-items: end; }
+.check-row { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; cursor: pointer; }
+.check-row input { width: 22px; height: 22px; margin: 1px 0 0; accent-color: var(--color-brand-text); flex: none; }
+.qty-row { display: flex; align-items: center; gap: 8px; }
+.qty-row button { width: 44px; height: 44px; border-radius: var(--radius-ctrl); border: 1px solid var(--color-border); background: var(--color-surface);
+  color: var(--color-brand-text); display: grid; place-items: center; cursor: pointer; flex: none; }
+.qty-row input { width: 3.5rem; padding-left: 4px; padding-right: 4px; text-align: center; font-weight: 700; }
+.qty-unit { display: grid; grid-template-columns: auto minmax(7rem, 1fr); gap: 12px; align-items: end; }
+@media (max-width: 340px) { .qty-unit { grid-template-columns: 1fr; } }
+.stack { display: grid; gap: 12px; }
+
+/* item cards on D2 */
+.item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.item-head h2 { margin: 0; font-size: var(--fs-body); }
+.item-closed { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: var(--color-surface);
+  border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 16px; cursor: pointer; color: var(--color-text); font: inherit; }
+.card.blocked { border: 2px solid var(--color-error); }
+.card.warn { border: 2px solid var(--color-warning); }
+
+/* safety coach line (D3) and rule results (D5, D7) */
+.coach { display: flex; gap: 10px; padding: 12px; border-radius: var(--radius-ctrl); align-items: flex-start; }
+.coach > div { display: grid; gap: 2px; min-width: 0; }
+.coach span { font-size: var(--fs-small); color: var(--color-text); }
+.coach svg { flex: none; margin-top: 1px; }
+.coach.success { background: var(--color-tint); color: var(--color-brand-text); }
+.coach.warning { background: var(--color-warn-bg); color: var(--color-warning-text); }
+.coach.error { background: var(--color-err-bg); color: var(--color-error); }
+.instead { display: grid; gap: 6px; padding: 12px; border-radius: var(--radius-ctrl); background: var(--color-info-bg); }
+.instead strong { display: flex; gap: 8px; align-items: center; }
+.instead ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: var(--fs-small); }
+
+/* action bar at the bottom of the listing steps */
+.action-bar { position: sticky; bottom: 0; z-index: 5; display: flex; gap: 12px; padding: 12px 16px; background: var(--color-surface); border-top: 1px solid var(--color-border); }
+.action-bar .btn.secondary { flex: 0 0 auto; width: auto; min-width: 96px; }
+.action-bar .btn:not(.secondary) { flex: 1; }
+
+/* repeat card on D1 */
+.repeat-card { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; font: inherit; cursor: pointer;
+  background: var(--color-surface); border: 1.5px solid var(--color-brand-text); border-radius: var(--radius-card); padding: 16px; color: var(--color-text); }
+.tile { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: var(--color-tint); color: var(--color-brand-text); flex: none; }
+.big-num { font-size: var(--fs-display); font-weight: 700; line-height: 1.1; color: var(--color-brand-text); }
+
+/* D6 tracker: safe-by ring in the hero */
+.ring-row { display: flex; gap: 16px; align-items: center; }
+.ring { position: relative; width: 112px; height: 112px; flex: none; }
+.ring svg { width: 112px; height: 112px; transform: rotate(-90deg); }
+.ring .track { stroke: var(--hero-soft); }
+.ring .fill { stroke: var(--hero-line); transition: stroke-dashoffset .6s ease; }
+.ring.soon .fill { stroke: #FFD08A; }
+.ring.urgent .fill { stroke: #FFB4AB; }
+.ring .mid { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; color: var(--color-on-brand); }
+.ring .mid b { font-size: var(--fs-body); }
+.ring .mid span { font-size: var(--fs-small); color: var(--hero-muted); }
+.ring-text { display: grid; gap: 4px; min-width: 0; }
+.ring-text strong { font-size: var(--fs-title); color: var(--color-on-brand); }
+.ring-text span { color: var(--hero-muted); }
+
+.who { display: flex; gap: 12px; align-items: center; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--color-tint); color: var(--color-brand-text); display: grid; place-items: center; font-weight: 700; flex: none; }
+
+.track-list { list-style: none; margin: 0; padding: 0; display: grid; }
+.track-list li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; }
+.track-list .rail { display: grid; justify-items: center; grid-template-rows: 28px 1fr; }
+.track-list .dot { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--color-border); background: var(--color-surface); color: var(--color-muted); box-sizing: border-box; }
+.track-list .line { width: 2px; background: var(--color-border); min-height: 12px; }
+.track-list li.done .dot { background: var(--color-brand); border-color: var(--color-brand); color: #fff; }
+.track-list li.done .line { background: var(--color-brand); }
+.track-list li.now .dot { border-color: var(--color-brand-text); color: var(--color-brand-text); }
+.track-list li:last-child .line { display: none; }
+.track-list .body { padding-bottom: 14px; display: grid; gap: 2px; min-width: 0; }
+.track-list .top { display: flex; gap: 8px; justify-content: space-between; align-items: baseline; }
+.track-list li:not(.done):not(.now) .top b { font-weight: 500; color: var(--color-muted); }
+.track-list .when { font-size: var(--fs-small); color: var(--color-muted); white-space: nowrap; }
+
+/* D8 impact */
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stat { border-radius: var(--radius-card); padding: 12px; display: grid; gap: 2px; }
+.stat b { font-size: var(--fs-display); line-height: 1.1; }
+.stat span { font-size: var(--fs-small); font-weight: 600; display: flex; gap: 4px; align-items: center; overflow-wrap: normal; word-break: normal; }
+.stat { padding: 10px; min-width: 0; }
+.stat.ok { background: var(--color-tint); color: var(--color-brand-text); }
+.stat.no { background: var(--color-warn-bg); color: var(--color-warning-text); }
+.stat.wait { background: var(--color-info-bg); color: var(--color-muted); }
+.bar { height: 10px; border-radius: 999px; background: var(--color-info-bg); overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--color-brand); border-radius: 999px; }
+.quote { font-weight: 600; margin: 0; }
+
+/* S0: the story card is shown in the page on phones; laptops already have the side panel */
+.s0-story { border: 2px solid var(--color-brand-text); }
+.s0-story .head { display: flex; gap: 10px; align-items: center; }
+@media (min-width: 1000px) { .s0-story .story-list-wrap { display: none; } .s0-story .laptop-hint { display: block; } }
+.s0-story .laptop-hint { display: none; }
+.setting { display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 44px; }
+.setting input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--color-brand-text); flex: none; }
+
+/* low-data mode: no decorative ring animation */
+.low-data .ring .fill { transition: none; }

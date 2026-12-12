@@ -33,15 +33,13 @@ export function StoryList({ onGo }) {
               <span className="grow">
                 <span className="who">{st.id}. {t("story.who_" + st.who)}</span>
                 <span className="what">{t(st.key, st.vars)}</span>
-                {now && st.demo === "start" && (
-                  <button className="btn" style={{ marginTop: 6, minHeight: 40 }} onClick={start}>
-                    <Play size={16} aria-hidden />{t("story.start")}
-                  </button>
-                )}
                 {now && st.to && (
-                  <button className="btn secondary" style={{ marginTop: 6, minHeight: 40 }} onClick={() => go(st.to)}>
+                  <button className={"btn" + (st.id === 1 ? "" : " secondary")} style={{ marginTop: 6, minHeight: 40 }} onClick={() => go(st.to)}>
                     {t("story.open_" + st.who)} <ArrowRight size={16} aria-hidden />
                   </button>
+                )}
+                {now && st.demo === "skip" && (
+                  <button className="link-btn" onClick={start}><Play size={14} aria-hidden /> {t("story.skip")}</button>
                 )}
               </span>
             </li>

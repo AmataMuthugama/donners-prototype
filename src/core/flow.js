@@ -317,7 +317,8 @@ export function storySteps(s) {
   const after = (...st) => d && st.includes(d.status);
   // Text comes from strings.json (story.*) so the guide follows the chosen language
   return [
-    { id: 1, who: "donor", key: "story.s1", done: !!d, to: null, demo: "start" },
+    // Step 1 (Member 01, 12 Dec): the donor really lists the food; "Skip" starts at the coordinator with sample data
+    { id: 1, who: "donor", key: "story.s1", done: !!(d && !["info_needed", "blocked"].includes(d.status)), to: "/donor", demo: "skip" },
     // Member 04 (12 Dec): step 2 is done in the real coordinator console once the match is approved and the first offer is out
     { id: 2, who: "coordinator", key: "story.s2", done: !!(d && d.match && d.match.kitchenId && (d.ladder || []).length), to: d ? (d.status === "submitted" ? `/coordinator/review/${d.id}` : `/coordinator/match/${d.id}`) : "/coordinator" },
     { id: 3, who: "volunteer", key: declined ? "story.s3_done" : "story.s3", done: !!accepted, to: d ? `/volunteer/offer/${d.id}` : "/volunteer" },

@@ -21,6 +21,8 @@ export default function DemoBar() {
       </div>
       <h2>{t("demo.setups")}</h2>
       <div className="grid">
+        <button className="btn secondary" onClick={() => fresh(() => {}, "demo.t1_done")}>T1/S1 · {t("demo.t1")}</button>
+        <button className="btn secondary" onClick={() => fresh(DEMO.readyForRecipients, "demo.t6_done")}>T6 · {t("demo.t6")}</button>
         <button className="btn secondary" onClick={() => fresh(DEMO.kitchenOffer, "demo.t4a_done")}>T4a · {t("demo.t4a")}</button>
         <button className="btn secondary" onClick={() => fresh(DEMO.readyForReceipt, "demo.t4b_done")}>T4b · {t("demo.t4b")}</button>
         <button className="btn secondary" onClick={() => fresh(DEMO.readyForRecipients, "demo.t5_done")}>T5 · {t("demo.t5")}</button>

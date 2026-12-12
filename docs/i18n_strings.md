@@ -366,3 +366,266 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k4.carrying | Bringing your food from {donor}. | {donor} වෙතින් ඔබේ ආහාර ගෙන එයි. | {donor}-இலிருந்து உங்கள் உணவைக் கொண்டு வருகிறார். |
 | k5.saved_offline | Receipt saved on this phone. It will be sent when you are back online, and then {name} (volunteer) gets +10 points. | ලැබීම මෙම දුරකථනයේ සුරැකුණා. නැවත සම්බන්ධ වූ විට එය යවනු ලැබේ, එවිට {name}ට (ස්වේච්ඡා සේවක) ලකුණු +10ක්. | பெறுதல் இந்தத் தொலைபேசியில் சேமிக்கப்பட்டது. மீண்டும் இணைந்ததும் அனுப்பப்படும், அப்போது {name}-க்கு (தன்னார்வலர்) +10 புள்ளிகள். |
 | k42.queued_toast | You are offline. The SMS to the {n} families on your list will be sent as soon as you are back online. | ඔබ නොබැඳි. නැවත සම්බන්ධ වූ වහාම ඔබේ ලැයිස්තුවේ පවුල් {n}ට SMS යවනු ලැබේ. | நீங்கள் இணைப்பில் இல்லை. மீண்டும் இணைந்ததும் உங்கள் பட்டியலில் உள்ள {n} குடும்பங்களுக்கு SMS அனுப்பப்படும். |
+
+## Donor D1–D8, start screen and story step 1 (Member 01, 12 Dec)
+
+Sinhala and Tamil are drafts, to be checked by a fluent speaker with the rest of this file. Includes Member 02's donor listing strings (project doc section 3). Rows here replace earlier rows with the same key.
+
+| Key | English | සිංහල (draft) | தமிழ் (draft) |
+|---|---|---|---|
+| d.step | List food {n}/4 | ආහාර ලැයිස්තුව {n}/4 | உணவுப் பட்டியல் {n}/4 |
+| d.repeat | Repeat last donation | පෙර පරිත්‍යාගය නැවත කරන්න | கடைசி நன்கொடையை மீண்டும் செய் |
+| d2.title | What food do you have? | ඔබ ළඟ ඇති ආහාර මොනවාද? | உங்களிடம் என்ன உணவு உள்ளது? |
+| d2.name | Food name | ආහාරයේ නම | உணவின் பெயர் |
+| d2.category | Category | වර්ගය | வகை |
+| d2.cat_cooked | Cooked meal | පිසූ ආහාර වේල | சமைத்த உணவு |
+| d2.cat_bakery | Same-day bakery | අද දින බේකරි නිෂ්පාදන | அன்றைய பேக்கரி பொருள் |
+| d2.cat_packaged | Sealed packaged food | මුද්‍රා තැබූ ඇසුරුම් ආහාර | சீல் செய்த பொதி உணவு |
+| d2.cat_dry | Dry rations | වියළි ආහාර ද්‍රව්‍ය | உலர் உணவுப் பொருட்கள் |
+| d2.cat_fruit | Whole fruit and vegetables | පලතුරු සහ එළවළු | முழு பழங்கள், காய்கறிகள் |
+| d2.qty | Quantity | ප්‍රමාණය | அளவு |
+| d2.unit | Unit | ඒකකය | அலகு |
+| d2.packaging | Packaging | ඇසුරුම | பொதியிடல் |
+| d2.add | Add another item | තවත් අයිතමයක් එක් කරන්න | இன்னொரு பொருளைச் சேர் |
+| d3.title | Food safety | ආහාර සුරක්ෂිතතාව | உணவுப் பாதுகாப்பு |
+| d3.prepared | Prepared at | සකස් කළ වේලාව | தயாரித்த நேரம் |
+| d3.holding | How is it kept? | එය තබා ඇත්තේ කෙසේද? | எப்படி வைக்கப்பட்டுள்ளது? |
+| d3.hot | Hot | උණුසුම්ව | சூடாக |
+| d3.chilled | Chilled | ශීතලව | குளிரூட்டி |
+| d3.room | Room temperature | කාමර උෂ්ණත්වයේ | அறை வெப்பநிலையில் |
+| d3.temp | Temperature (°C) | උෂ්ණත්වය (°C) | வெப்பநிலை (°C) |
+| d3.measured | I measured it | මම එය මැන්නා | நான் அளந்தேன் |
+| d3.since | Kept this way since | මේ විදිහට තබා ඇත්තේ | இவ்வாறு வைக்கப்பட்ட நேரம் |
+| d3.allergens | Allergens (as declared) | ආසාත්මිකතා (ප්‍රකාශ කළ පරිදි) | ஒவ்வாமைப் பொருட்கள் (அறிவித்தபடி) |
+| d4.title | Collection | එකතු කිරීම | சேகரிப்பு |
+| d4.address | Pickup address | ලබාගන්නා ලිපිනය | எடுக்கும் முகவரி |
+| d4.window | Pickup window | ලබාගත හැකි කාලය | எடுக்கும் நேரம் |
+| d4.from | From | සිට | முதல் |
+| d4.to | To | දක්වා | வரை |
+| d4.contact | Contact person | සම්බන්ධ විය යුතු පුද්ගලයා | தொடர்பு நபர் |
+| d4.method | Contact by | සම්බන්ධ කරගන්නා ආකාරය | தொடர்பு முறை |
+| d5.title | Check and submit | පරීක්ෂා කර යොමු කරන්න | சரிபார்த்து சமர்ப்பி |
+| d5.declare | I confirm this food was not served to customers and the details are true. | මෙම ආහාර පාරිභෝගිකයන්ට පිළිගැන්වූ ඒවා නොවන බවත් විස්තර සත්‍ය බවත් මම තහවුරු කරමි. | இந்த உணவு வாடிக்கையாளர்களுக்குப் பரிமாறப்படவில்லை, விவரங்கள் உண்மை என உறுதிப்படுத்துகிறேன். |
+| d5.submit | Submit for food check | ආහාර පරීක්ෂාවට යොමු කරන්න | உணவுச் சோதனைக்கு சமர்ப்பி |
+| d.role | Donor | පරිත්‍යාගශීලී | நன்கொடையாளர் |
+| d.nav_home | Home | මුල් පිටුව | முகப்பு |
+| d.nav_list | List food | ආහාර දාන්න | உணவைப் பட்டியலிடு |
+| d.nav_impact | Impact | බලපෑම | தாக்கம் |
+| d.nav_community | Community | ප්‍රජාව | சமூகம் |
+| d.step_eyebrow | List food · step {n} of 4 | ආහාර දැමීම · පියවර {n}/4 | உணவுப் பட்டியல் · படி {n}/4 |
+| d.st_submitted | Waiting for the coordinator's check | සම්බන්ධීකාරක පරීක්ෂාව බලාපොරොත්තුවෙන් | ஒருங்கிணைப்பாளர் சரிபார்ப்புக்காகக் காத்திருக்கிறது |
+| d.st_eligible | Passed the food check | ආහාර පරීක්ෂාව සමත් | உணவுச் சோதனையில் தேர்ச்சி |
+| d.st_matched | Matched with a kitchen | කුස්සියකට ගැළපුණා | சமையலகத்துடன் பொருந்தியது |
+| d.st_offered | Finding a volunteer | ස්වේච්ඡා සේවකයෙකු සොයමින් | தன்னார்வலரைத் தேடுகிறது |
+| d.st_accepted | Volunteer on the way | ස්වේච්ඡා සේවකයා එමින් සිටී | தன்னார்வலர் வருகிறார் |
+| d.st_picked_up | Picked up, on the way to the kitchen | ලබාගත්තා, කුස්සියට යමින් | எடுக்கப்பட்டது, சமையலகத்துக்குச் செல்கிறது |
+| d.st_delivered | Delivered and checked | ලැබී පරීක්ෂා කළා | சேர்ந்து சரிபார்க்கப்பட்டது |
+| d.st_info_needed | Information needed | තොරතුරු අවශ්‍යයි | தகவல் தேவை |
+| d.st_blocked | Can't be shared | බෙදිය නොහැක | பகிர முடியாது |
+| d.st_cancelled_safe | Pickup cancelled safely | ලබාගැනීම ආරක්ෂිතව අවලංගු කළා | எடுத்தல் பாதுகாப்பாக ரத்து செய்யப்பட்டது |
+| d1.sub | {area} · {level} partner | {area} · {level} හවුල්කරු | {area} · {level} கூட்டாளர் |
+| d1.active | Your donation now | ඔබේ දැන් පරිත්‍යාගය | உங்கள் தற்போதைய நன்கொடை |
+| d1.track | Track this donation | මෙම පරිත්‍යාගය බලන්න | இந்த நன்கொடையைப் பின்தொடர் |
+| d1.list | List food | ආහාර දාන්න | உணவைப் பட்டியலிடு |
+| d1.continue | Continue your listing | ඔබේ ලැයිස්තුව දිගටම කරන්න | உங்கள் பட்டியலைத் தொடருங்கள் |
+| d1.repeat_sub | {items} · fills everything in one tap | {items} · එක තට්ටුවකින් සියල්ල පිරේ | {items} · ஒரே தட்டலில் எல்லாம் நிரம்பும் |
+| d1.month | This month | මේ මාසය | இந்த மாதம் |
+| d1.confirmed | items confirmed delivered | අයිතම ලැබුණු බව තහවුරුයි | பொருட்கள் சேர்ந்ததாக உறுதி |
+| d1.impact_note | {r} turned away · counted only after the kitchen checks | {r}ක් ප්‍රතික්ෂේප · කුස්සිය පරීක්ෂා කළ පසු පමණක් ගණන් ගනී | {r} நிராகரிப்பு · சமையலகம் சரிபார்த்த பின்பே கணக்கிடப்படும் |
+| d1.none | No food listed tonight. When you close, list spare food in about 2 minutes. | අද රෑ ආහාර දමා නැත. වසන විට, විනාඩි 2කින් පමණ ඉතිරි ආහාර දාන්න. | இன்றிரவு உணவு பட்டியலிடப்படவில்லை. மூடும்போது சுமார் 2 நிமிடத்தில் மீதமுள்ள உணவைப் பட்டியலிடுங்கள். |
+| d1.new_night | Demo: a new listing starts a new evening and replaces {id}. | ඩෙමෝ: නව ලැයිස්තුවක් නව සවසක් අරඹා {id} වෙනුවට යයි. | டெமோ: புதிய பட்டியல் புதிய மாலையைத் தொடங்கி {id}-ஐ மாற்றும். |
+| d2.sub_repeat | Filled in from your last donation. Change anything. | ඔබේ පෙර පරිත්‍යාගයෙන් පුරවා ඇත. ඕනෑම දෙයක් වෙනස් කරන්න. | உங்கள் கடைசி நன்கொடையிலிருந்து நிரப்பப்பட்டது. எதையும் மாற்றலாம். |
+| d2.sub_new | Add each food you want to give. | දීමට කැමති සෑම ආහාරයක්ම එක් කරන්න. | கொடுக்க விரும்பும் ஒவ்வொரு உணவையும் சேர்க்கவும். |
+| d2.item | Item {n} | අයිතමය {n} | பொருள் {n} |
+| d2.remove | Remove item {n} | අයිතමය {n} ඉවත් කරන්න | பொருள் {n}-ஐ நீக்கு |
+| d2.edit | Edit {name} | {name} වෙනස් කරන්න | {name}-ஐத் திருத்து |
+| d2.name_ph | For example: rice and curry | උදා: බත් සහ කරි | எ.கா: சோறு கறி |
+| d2.pick | Choose | තෝරන්න | தேர்ந்தெடு |
+| d2.pk_boxes | Sealed food boxes | වසා ඇති ආහාර පෙට්ටි | மூடிய உணவுப் பெட்டிகள் |
+| d2.pk_paper | Paper bags | කඩදාසි බෑග් | காகிதப் பைகள் |
+| d2.pk_tubs | Tubs with lids | පියන සහිත බඳුන් | மூடியுள்ள டப்பாக்கள் |
+| d2.pk_sealed | Original sealed pack | මුල් මුද්‍රා තැබූ ඇසුරුම | அசல் சீல் பொதி |
+| d2.pk_damaged | Damaged packaging | හානි වූ ඇසුරුම | சேதமடைந்த பொதி |
+| unit.pieces | pieces | කෑලි | துண்டுகள் |
+| unit.packs | packs | පැකට් | பொதிகள் |
+| unit.kg | kg | කි.ග්‍රෑ. | கி.கி. |
+| d2.next | Next: food safety | ඊළඟ: ආහාර සුරක්ෂිතතාව | அடுத்து: உணவுப் பாதுகாப்பு |
+| d2.need_name | Add a name and a category for each item. | සෑම අයිතමයකටම නමක් සහ වර්ගයක් එක් කරන්න. | ஒவ்வொரு பொருளுக்கும் பெயரும் வகையும் சேர்க்கவும். |
+| d3.sub | We check each item as you type. | ඔබ ටයිප් කරන විටම සෑම අයිතමයක්ම පරීක්ෂා කරමු. | நீங்கள் தட்டச்சு செய்யும்போதே ஒவ்வொரு பொருளையும் சரிபார்க்கிறோம். |
+| d3.other | Other | වෙනත් | வேறு |
+| d3.now | Now | දැන් | இப்போது |
+| d3.repeat_note | Times and temperature are today's, so enter them fresh. | වේලාවන් සහ උෂ්ණත්වය අදට අදාළයි, එබැවින් අලුතින් දාන්න. | நேரமும் வெப்பநிலையும் இன்றையவை, எனவே புதிதாக உள்ளிடுங்கள். |
+| d3.next | Next: collection | ඊළඟ: එකතු කිරීම | அடுத்து: சேகரிப்பு |
+| d3.ai_note | Food safety uses fixed rules, never AI. | ආහාර සුරක්ෂිතතාවට ස්ථිර නීති පමණයි, AI නොවේ. | உணவுப் பாதுகாப்புக்கு நிலையான விதிகள் மட்டும், AI இல்லை. |
+| coach.ok | Looks safe to share | බෙදීමට ආරක්ෂිත බව පෙනේ | பகிர பாதுகாப்பானதாகத் தெரிகிறது |
+| coach.wait | Looks safe. A coordinator also checks it. | ආරක්ෂිත බව පෙනේ. සම්බන්ධීකාරකයෙකුද එය පරීක්ෂා කරයි. | பாதுகாப்பானதாகத் தெரிகிறது. ஒருங்கிணைப்பாளரும் சரிபார்ப்பார். |
+| coach.missing | Still needed | තවම අවශ්‍යයි | இன்னும் தேவை |
+| coach.blocked | This food can't be shared | මෙම ආහාර බෙදිය නොහැක | இந்த உணவைப் பகிர முடியாது |
+| rule.cooked | Kept hot (60 °C or more) or chilled (5 °C or less) and measured. Safe by {time}: 2 hours after it started being kept this way. | උණුසුම්ව (60 °C හෝ වැඩි) හෝ ශීතලව (5 °C හෝ අඩු) තබා, මැන ඇත. {time} දක්වා ආරක්ෂිතයි: එසේ තැබීම පටන් ගත් වේලාවේ සිට පැය 2. | சூடாக (60 °C அல்லது அதிகம்) அல்லது குளிர்ச்சியாக (5 °C அல்லது குறைவு) வைத்து அளக்கப்பட்டது. {time} வரை பாதுகாப்பானது: இப்படி வைக்கத் தொடங்கியதிலிருந்து 2 மணி நேரம். |
+| rule.bakery | Same-day bakery food can be shared today. | අද දින බේකරි ආහාර අද බෙදිය හැක. | அன்றைய பேக்கரி உணவை இன்று பகிரலாம். |
+| rule.packaged | Sealed packaged food can be shared within its date. | මුද්‍රා තැබූ ඇසුරුම් ආහාර දිනය තුළ බෙදිය හැක. | சீல் செய்த பொதி உணவை அதன் தேதிக்குள் பகிரலாம். |
+| rule.dry | Dry rations can be shared. | වියළි ආහාර ද්‍රව්‍ය බෙදිය හැක. | உலர் உணவுப் பொருட்களைப் பகிரலாம். |
+| rule.fruit | Whole fruit and vegetables can be shared. | පලතුරු සහ එළවළු බෙදිය හැක. | முழு பழங்கள், காய்கறிகளைப் பகிரலாம். |
+| rule.big_qty | This is much more than you usually give, so a coordinator checks it. | මෙය ඔබ සාමාන්‍යයෙන් දෙන ප්‍රමාණයට වඩා බොහෝ වැඩියි, එබැවින් සම්බන්ධීකාරකයෙකු පරීක්ෂා කරයි. | இது நீங்கள் வழக்கமாகக் கொடுப்பதை விட மிக அதிகம், எனவே ஒருங்கிணைப்பாளர் சரிபார்ப்பார். |
+| rule.cooked_room_long | Cooked food kept at room temperature for more than 2 hours (here: {h} h) is not safe for others. | පැය 2කට වඩා (මෙහි: පැය {h}) කාමර උෂ්ණත්වයේ තැබූ පිසූ ආහාර අන් අයට ආරක්ෂිත නැත. | 2 மணி நேரத்துக்கு மேல் (இங்கே: {h} மணி) அறை வெப்பநிலையில் வைத்த சமைத்த உணவு மற்றவர்களுக்குப் பாதுகாப்பானது அல்ல. |
+| rule.cooked_room | Cooked food must be kept hot (60 °C or more) or chilled (5 °C or less) to be shared. | පිසූ ආහාර බෙදීමට නම් උණුසුම්ව (60 °C හෝ වැඩි) හෝ ශීතලව (5 °C හෝ අඩු) තැබිය යුතුයි. | சமைத்த உணவைப் பகிர, சூடாக (60 °C அல்லது அதிகம்) அல்லது குளிர்ச்சியாக (5 °C அல்லது குறைவு) வைக்க வேண்டும். |
+| rule.not_hot | {t} °C is not hot enough. Hot food must be 60 °C or more. | {t} °C ප්‍රමාණවත් ලෙස උණුසුම් නැත. උණුසුම් ආහාර 60 °C හෝ වැඩි විය යුතුයි. | {t} °C போதுமான சூடு இல்லை. சூடான உணவு 60 °C அல்லது அதிகமாக இருக்க வேண்டும். |
+| rule.not_cold | {t} °C is not cold enough. Chilled food must be 5 °C or less. | {t} °C ප්‍රමාණවත් ලෙස ශීතල නැත. ශීතල ආහාර 5 °C හෝ අඩු විය යුතුයි. | {t} °C போதுமான குளிர் இல்லை. குளிர்ந்த உணவு 5 °C அல்லது குறைவாக இருக்க வேண்டும். |
+| rule.too_late | It has been kept for more than 2 hours, so its safe time has passed. | පැය 2කට වඩා තබා ඇති නිසා එහි ආරක්ෂිත කාලය ඉක්මවා ඇත. | 2 மணி நேரத்துக்கு மேல் வைக்கப்பட்டதால் பாதுகாப்பான நேரம் கடந்துவிட்டது. |
+| rule.damaged | Food in damaged packaging can't be shared. | හානි වූ ඇසුරුමක ඇති ආහාර බෙදිය නොහැක. | சேதமடைந்த பொதியிலுள்ள உணவைப் பகிர முடியாது. |
+| rule.home | Home-cooked food is not part of the pilot. | ගෙදර පිසූ ආහාර නියමු ව්‍යාපෘතියට අයත් නැත. | வீட்டில் சமைத்த உணவு முன்னோட்டத் திட்டத்தில் இல்லை. |
+| rule.missing | Please add: {list} | කරුණාකර එක් කරන්න: {list} | தயவுசெய்து சேர்க்கவும்: {list} |
+| rule.measure | Please measure the temperature with a thermometer and tick "I measured it". | කරුණාකර උෂ්ණත්වමානයකින් උෂ්ණත්වය මැන "මම එය මැන්නා" සලකුණු කරන්න. | வெப்பமானியால் வெப்பநிலையை அளந்து "நான் அளந்தேன்" என்பதைக் குறியிடுங்கள். |
+| rule.instead_title | What you can do instead | ඒ වෙනුවට ඔබට කළ හැකි දේ | அதற்குப் பதிலாக நீங்கள் செய்யக்கூடியவை |
+| rule.instead1 | Use it for staff meals or compost today. | අද එය සේවක ආහාරයට හෝ කොම්පෝස්ට් සඳහා යොදන්න. | இன்று அதை ஊழியர் உணவுக்கு அல்லது உரத்துக்குப் பயன்படுத்துங்கள். |
+| rule.instead2 | Next time, keep cooked food hot (60 °C or more) or chilled (5 °C or less) and list it early. | ඊළඟ වතාවේ, පිසූ ආහාර උණුසුම්ව (60 °C හෝ වැඩි) හෝ ශීතලව (5 °C හෝ අඩු) තබා ඉක්මනින් දාන්න. | அடுத்த முறை, சமைத்த உணவைச் சூடாக (60 °C அல்லது அதிகம்) அல்லது குளிர்ச்சியாக (5 °C அல்லது குறைவு) வைத்து விரைவில் பட்டியலிடுங்கள். |
+| rule.instead_pack | Next time, use clean, closed packaging. | ඊළඟ වතාවේ පිරිසිදු, වසා ඇති ඇසුරුම් භාවිත කරන්න. | அடுத்த முறை சுத்தமான, மூடிய பொதியைப் பயன்படுத்துங்கள். |
+| f.name | food name | ආහාරයේ නම | உணவின் பெயர் |
+| f.category | category | වර්ගය | வகை |
+| f.qty | quantity | ප්‍රමාණය | அளவு |
+| f.unit | unit | ඒකකය | அலகு |
+| f.packaging | packaging | ඇසුරුම | பொதியிடல் |
+| f.holding | how it is kept | තබා ඇති ආකාරය | வைக்கப்பட்டுள்ள முறை |
+| f.preparedat | when it was made | සෑදූ වේලාව | தயாரித்த நேரம் |
+| f.holdingsince | since when it is kept this way | මේ විදිහට තැබූ වේලාව | இப்படி வைத்த நேரம் |
+| f.tempc | temperature | උෂ්ණත්වය | வெப்பநிலை |
+| f.tempmeasured | measured temperature | මැනූ උෂ්ණත්වය | அளந்த வெப்பநிலை |
+| d4.sub | Your saved details are filled in. | ඔබ සුරැකි විස්තර පුරවා ඇත. | நீங்கள் சேமித்த விவரங்கள் நிரப்பப்பட்டுள்ளன. |
+| d4.change | Change | වෙනස් කරන්න | மாற்று |
+| d4.lock | Volunteers only see "{area}" until they accept. Then they see the exact address. | ස්වේච්ඡා සේවකයින් පිළිගන්නා තුරු දකින්නේ "{area}" පමණයි. ඉන්පසු නිවැරදි ලිපිනය දකියි. | தன்னார்வலர்கள் ஏற்கும் வரை "{area}" மட்டுமே பார்ப்பார்கள். பின்னர் சரியான முகவரியைப் பார்ப்பார்கள். |
+| d4.ready | Ready for pickup | ලබාගැනීමට සූදානම් | எடுக்கத் தயார் |
+| d4.ready_now | Ready now | දැන් සූදානම් | இப்போது தயார் |
+| d4.in30 | In 30 min | විනාඩි 30කින් | 30 நிமிடத்தில் |
+| d4.in60 | In 1 hour | පැය 1කින් | 1 மணி நேரத்தில் |
+| d4.m_call | Call | ඇමතුම | அழைப்பு |
+| d4.m_sms | SMS | SMS | SMS |
+| d4.m_whatsapp | WhatsApp | WhatsApp | WhatsApp |
+| d4.next | Next: check and submit | ඊළඟ: පරීක්ෂා කර යොමු කරන්න | அடுத்து: சரிபார்த்து சமர்ப்பி |
+| d4.window_err | The "to" time must be after the "from" time. | "දක්වා" වේලාව "සිට" වේලාවට පසු විය යුතුයි. | "வரை" நேரம் "முதல்" நேரத்துக்குப் பிறகு இருக்க வேண்டும். |
+| d4.need | Please fill in the address, pickup window and contact person. | කරුණාකර ලිපිනය, ලබාගත හැකි කාලය සහ සම්බන්ධ පුද්ගලයා පුරවන්න. | முகவரி, எடுக்கும் நேரம், தொடர்பு நபரை நிரப்புங்கள். |
+| d5.sub | Takes about 2 minutes in total. | සම්පූර්ණයෙන් විනාඩි 2ක් පමණ ගතවේ. | மொத்தம் சுமார் 2 நிமிடம் ஆகும். |
+| d5.food | Food | ආහාර | உணவு |
+| d5.pickup | Pickup | ලබාගැනීම | எடுத்தல் |
+| d5.edit | Edit | වෙනස් කරන්න | திருத்து |
+| d5.safe | Safe | ආරක්ෂිතයි | பாதுகாப்பு |
+| d5.fix | Needs a fix | නිවැරදි කිරීම අවශ්‍යයි | திருத்தம் தேவை |
+| d5.no | Can't share | බෙදිය නොහැක | பகிர முடியாது |
+| d5.kept_hot | Hot · {t} °C | උණුසුම් · {t} °C | சூடு · {t} °C |
+| d5.kept_chilled | Chilled · {t} °C | ශීතල · {t} °C | குளிர் · {t} °C |
+| d5.kept_room | Room temperature | කාමර උෂ්ණත්වය | அறை வெப்பநிலை |
+| d5.kept_other | Other | වෙනත් | வேறு |
+| d5.contains | contains {list} | {list} අඩංගුයි | {list} உள்ளது |
+| d5.window | Ready {range} · {contact}, by {method} | සූදානම් {range} · {contact}, {method} මගින් | தயார் {range} · {contact}, {method} மூலம் |
+| d5.safeby_note | Cooked meal: 2 hours after it started being kept hot or chilled | පිසූ ආහාර: උණුසුම්ව හෝ ශීතලව තැබීම පටන් ගත් වේලාවේ සිට පැය 2 | சமைத்த உணவு: சூடாக அல்லது குளிர்ச்சியாக வைக்கத் தொடங்கியதிலிருந்து 2 மணி நேரம் |
+| d5.human | Cooked meals are also checked by a coordinator. This usually takes a few minutes. | පිසූ ආහාර සම්බන්ධීකාරකයෙකු විසින්ද පරීක්ෂා කරයි. සාමාන්‍යයෙන් විනාඩි කිහිපයක් ගතවේ. | சமைத்த உணவை ஒருங்கிணைப்பாளரும் சரிபார்ப்பார். பொதுவாக சில நிமிடங்கள் ஆகும். |
+| d5.declare_err | Please tick the box to confirm. | කරුණාකර තහවුරු කිරීමට කොටුව සලකුණු කරන්න. | உறுதிப்படுத்த பெட்டியைக் குறியிடுங்கள். |
+| d5.sent_wait | Submitted. A coordinator is checking your cooked food. | යොමු කළා. සම්බන්ධීකාරකයෙකු ඔබේ පිසූ ආහාර පරීක්ෂා කරයි. | சமர்ப்பிக்கப்பட்டது. ஒருங்கிணைப்பாளர் உங்கள் சமைத்த உணவைச் சரிபார்க்கிறார். |
+| d5.sent_ok | Submitted. Your food passed the check. | යොමු කළා. ඔබේ ආහාර පරීක්ෂාව සමත් විය. | சமர்ப்பிக்கப்பட்டது. உங்கள் உணவு சோதனையில் தேறியது. |
+| d6.eyebrow | {id} · live · updates by itself | {id} · සජීවී · ඉබේම යාවත්කාලීන වේ | {id} · நேரலை · தானாகப் புதுப்பிக்கும் |
+| d6.left | left | ඉතිරියි | மீதம் |
+| d6.who | Who is coming | එන්නේ කවුද | யார் வருகிறார் |
+| d6.vol | {name} (volunteer) | {name} (ස්වේච්ඡා සේවක) | {name} (தன்னார்வலர்) |
+| d6.crew | {crew} · {vehicle} | {crew} · {vehicle} | {crew} · {vehicle} |
+| d6.bike | bike with insulated bag | පරිවරණ බෑගය සහිත බයිසිකලය | வெப்பப் பையுடன் சைக்கிள் |
+| d6.car | car | කාරය | கார் |
+| d6.arrives | Arrives about {time} | {time} පමණ පැමිණේ | சுமார் {time}-க்கு வருவார் |
+| d6.privacy | We share only first names. {name} can see your exact address now. | අපි බෙදාගන්නේ මුල් නම් පමණයි. {name}ට දැන් ඔබේ නිවැරදි ලිපිනය පෙනේ. | முதல் பெயர்களை மட்டுமே பகிர்கிறோம். {name} இப்போது உங்கள் சரியான முகவரியைப் பார்க்கலாம். |
+| d6.keep_hot | Please keep the food hot until it is collected. | ආහාර ලබාගන්නා තුරු උණුසුම්ව තබන්න. | உணவு எடுக்கப்படும் வரை சூடாக வையுங்கள். |
+| d6.cancelled | Please don't hold this food. The coordinator cancelled the pickup safely. Thank you for trying. | කරුණාකර මෙම ආහාර තබා නොගන්න. සම්බන්ධීකාරක ලබාගැනීම ආරක්ෂිතව අවලංගු කළා. උත්සාහයට ස්තූතියි. | இந்த உணவை வைத்திருக்க வேண்டாம். ஒருங்கிணைப்பாளர் எடுத்தலைப் பாதுகாப்பாக ரத்து செய்தார். முயற்சிக்கு நன்றி. |
+| d6.problem | Something changed? Tell the coordinator | යමක් වෙනස් වුණාද? සම්බන්ධීකාරකට කියන්න | ஏதாவது மாறியதா? ஒருங்கிணைப்பாளரிடம் சொல்லுங்கள் |
+| d6.problem_toast | The coordinator has been told. | සම්බන්ධීකාරකට දැනුම් දුන්නා. | ஒருங்கிணைப்பாளருக்குத் தெரிவிக்கப்பட்டது. |
+| d6.impact | See the impact | බලපෑම බලන්න | தாக்கத்தைப் பார் |
+| d6.none | No donation to track yet. | බැලීමට තවම පරිත්‍යාගයක් නැත. | பின்தொடர இன்னும் நன்கொடை இல்லை. |
+| tr.submitted | Submitted | යොමු කළා | சமர்ப்பிக்கப்பட்டது |
+| tr.check | Food check passed | ආහාර පරීක්ෂාව සමත් | உணவுச் சோதனையில் தேர்ச்சி |
+| tr.check_sub | Rules + coordinator check | නීති + සම්බන්ධීකාරක පරීක්ෂාව | விதிகள் + ஒருங்கிணைப்பாளர் சரிபார்ப்பு |
+| tr.check_wait | A coordinator is checking the food | සම්බන්ධීකාරකයෙකු ආහාර පරීක්ෂා කරයි | ஒருங்கிணைப்பாளர் உணவைச் சரிபார்க்கிறார் |
+| tr.check_wait_sub | Cooked meals always get a human check. | පිසූ ආහාර සැමවිටම මිනිසෙකු පරීක්ෂා කරයි. | சமைத்த உணவை எப்போதும் ஒருவர் சரிபார்ப்பார். |
+| tr.matched | Matched: {kitchen} | ගැළපුණා: {kitchen} | பொருந்தியது: {kitchen} |
+| tr.matched_wait | Matching with a kitchen | කුස්සියකට ගළපමින් | சமையலகத்துடன் பொருத்துகிறது |
+| tr.volunteer | Volunteer on the way | ස්වේච්ඡා සේවකයා එමින් | தன்னார்வலர் வருகிறார் |
+| tr.volunteer_sub | {name} accepted. | {name} පිළිගත්තා. | {name} ஏற்றார். |
+| tr.volunteer_sub2 | {declined} couldn't go (no problem). {name} accepted. | {declined}ට යා නොහැකි විය (කමක් නැත). {name} පිළිගත්තා. | {declined} செல்ல முடியவில்லை (பரவாயில்லை). {name} ஏற்றார். |
+| tr.volunteer_wait | Finding a volunteer | ස්වේච්ඡා සේවකයෙකු සොයමින් | தன்னார்வலரைத் தேடுகிறது |
+| tr.volunteer_wait_sub | Offered to volunteers who fit, one at a time. | ගැළපෙන ස්වේච්ඡා සේවකයින්ට එකින් එක ලබා දෙයි. | பொருந்தும் தன்னார்வலர்களுக்கு ஒவ்வொருவராக வழங்கப்படுகிறது. |
+| tr.picked | Picked up | ලබාගත්තා | எடுக்கப்பட்டது |
+| tr.picked_sub | The volunteer ticks the pickup checklist | ස්වේච්ඡා සේවකයා ලැයිස්තුව සලකුණු කරයි | தன்னார்வலர் சரிபார்ப்புப் பட்டியலைக் குறிக்கிறார் |
+| tr.delivered | Delivered and checked | ලැබී පරීක්ෂා කළා | சேர்ந்து சரிபார்க்கப்பட்டது |
+| tr.delivered_sub | The kitchen counts what it accepts | කුස්සිය පිළිගන්නා දේ ගණන් කරයි | சமையலகம் ஏற்பதைக் கணக்கிடுகிறது |
+| tr.delivered_done | {a} accepted · {r} turned away | {a}ක් පිළිගත්තා · {r}ක් ප්‍රතික්ෂේප | {a} ஏற்கப்பட்டது · {r} நிராகரிப்பு |
+| d7.eyebrow | Food check result | ආහාර පරීක්ෂාවේ ප්‍රතිඵලය | உணவுச் சோதனை முடிவு |
+| d7.blocked_1 | 1 item can't be shared | අයිතම 1ක් බෙදිය නොහැක | 1 பொருளைப் பகிர முடியாது |
+| d7.blocked_n | {n} items can't be shared | අයිතම {n}ක් බෙදිය නොහැක | {n} பொருட்களைப் பகிர முடியாது |
+| d7.blocked_sub | Your other food can still go out tonight. | ඔබේ අනෙක් ආහාර අද රෑම යැවිය හැක. | உங்கள் மற்ற உணவை இன்றிரவே அனுப்பலாம். |
+| d7.blocked_sub_none | Nothing in this listing can be shared tonight. | මෙම ලැයිස්තුවේ කිසිවක් අද රෑ බෙදිය නොහැක. | இந்தப் பட்டியலில் எதையும் இன்றிரவு பகிர முடியாது. |
+| d7.rule | Rule: cooked meals must be hot (60 °C or more) or chilled (5 °C or less), with a measured temperature. | නීතිය: පිසූ ආහාර මැනූ උෂ්ණත්වයකින් උණුසුම් (60 °C හෝ වැඩි) හෝ ශීතල (5 °C හෝ අඩු) විය යුතුයි. | விதி: சமைத்த உணவு அளந்த வெப்பநிலையுடன் சூடாக (60 °C அல்லது அதிகம்) அல்லது குளிர்ச்சியாக (5 °C அல்லது குறைவு) இருக்க வேண்டும். |
+| d7.send_others | Send the other items only | අනෙක් අයිතම පමණක් යවන්න | மற்ற பொருட்களை மட்டும் அனுப்பு |
+| d7.change | Change the details | විස්තර වෙනස් කරන්න | விவரங்களை மாற்று |
+| d7.thanks | Thank you for checking first. Starting rule, to be reviewed by a food-safety expert. | මුලින්ම පරීක්ෂා කළාට ස්තූතියි. ආරම්භක නීතියකි, ආහාර සුරක්ෂිතතා විශේෂඥයෙකු සමාලෝචනය කළ යුතුයි. | முதலில் சரிபார்த்ததற்கு நன்றி. தொடக்க விதி, உணவுப் பாதுகாப்பு நிபுணர் மதிப்பாய்வு செய்ய வேண்டும். |
+| d7.can_share | Can be shared | බෙදිය හැක | பகிரலாம் |
+| d7.info_1 | One detail is missing | එක් විස්තරයක් අඩුයි | ஒரு விவரம் இல்லை |
+| d7.info_n | {n} details are missing | විස්තර {n}ක් අඩුයි | {n} விவரங்கள் இல்லை |
+| d7.info_sub | Add it and we check again straight away. | එය එක් කළ විගස අපි නැවත පරීක්ෂා කරමු. | அதைச் சேர்த்தவுடன் மீண்டும் சரிபார்ப்போம். |
+| d7.fix | Fix and check again | නිවැරදි කර නැවත පරීක්ෂා කරන්න | திருத்தி மீண்டும் சரிபார் |
+| d7.saved | Everything else you entered is saved. | ඔබ ඇතුළත් කළ අනෙක් සියල්ල සුරැකී ඇත. | நீங்கள் உள்ளிட்ட மற்றவை எல்லாம் சேமிக்கப்பட்டுள்ளன. |
+| d7.passed | Passed | සමත් | தேர்ச்சி |
+| d8.eyebrow | Your impact · {id} | ඔබේ බලපෑම · {id} | உங்கள் தாக்கம் · {id} |
+| d8.title | {n} items reached people | අයිතම {n}ක් මිනිසුන්ට ලැබුණා | {n} பொருட்கள் மக்களைச் சேர்ந்தன |
+| d8.title_wait | Waiting for the kitchen's check | කුස්සියේ පරීක්ෂාව බලාපොරොත්තුවෙන් | சமையலகத்தின் சரிபார்ப்புக்காகக் காத்திருக்கிறது |
+| d8.sub | Confirmed by {kitchen} at {time}. | {time}ට {kitchen} තහවුරු කළා. | {time}-க்கு {kitchen} உறுதிப்படுத்தியது. |
+| d8.sub_wait | Impact counts only after the kitchen checks the food. | කුස්සිය ආහාර පරීක්ෂා කළ පසු පමණක් බලපෑම ගණන් ගනී. | சமையலகம் உணவைச் சரிபார்த்த பின்பே தாக்கம் கணக்கிடப்படும். |
+| d8.confirmed | Confirmed | තහවුරුයි | உறுதி |
+| d8.turned | Turned away | ප්‍රතික්ෂේප | நிராகரிப்பு |
+| d8.waiting | Waiting | බලාපොරොත්තුවෙන් | காத்திருப்பு |
+| d8.receipt | From the kitchen's receipt check | කුස්සියේ ලැබීම පරීක්ෂාවෙන් | சமையலகத்தின் பெறுதல் சோதனையிலிருந்து |
+| d8.row | {a} of {n} {name} accepted | {name} {n}න් {a}ක් පිළිගත්තා | {name} {n}-இல் {a} ஏற்கப்பட்டது |
+| d8.row_rej | {r} turned away: {reason} | {r}ක් ප්‍රතික්ෂේප: {reason} | {r} நிராகரிப்பு: {reason} |
+| d8.tip_pack | Tip: pack bread and buns in sealed boxes, like your rice. They travel better. | උපදෙස: ඔබේ බත් මෙන් පාන් සහ බනිස් වසා ඇති පෙට්ටිවල දාන්න. ඒවා හොඳින් ගෙන යා හැක. | குறிப்பு: உங்கள் சோறு போல ரொட்டி, பன்களை மூடிய பெட்டிகளில் வையுங்கள். நன்றாகக் கொண்டு செல்லலாம். |
+| d8.tip_temp | Tip: keep hot food in hot holding until the volunteer arrives. | උපදෙස: ස්වේච්ඡා සේවකයා එන තුරු උණුසුම් ආහාර උණුසුම්ව තබන්න. | குறிப்பு: தன்னார்வலர் வரும் வரை சூடான உணவைச் சூடாக வையுங்கள். |
+| d8.tip_late | Tip: list food as early as you can, so it reaches the kitchen in time. | උපදෙස: ආහාර කාලයට කුස්සියට ලැබෙන්න හැකි ඉක්මනින් දාන්න. | குறிப்பு: உணவு நேரத்துக்குச் சமையலகத்தை அடைய முடிந்தவரை விரைவில் பட்டியலிடுங்கள். |
+| d8.tip_other | Tip: check the food just before the volunteer arrives. | උපදෙස: ස්වේච්ඡා සේවකයා එන්න ටිකකට පෙර ආහාර පරීක්ෂා කරන්න. | குறிப்பு: தன்னார்வலர் வருவதற்குச் சற்று முன் உணவைச் சரிபாருங்கள். |
+| d8.note_from | Note from {kitchen} | {kitchen} ගෙන් සටහනක් | {kitchen}-இடமிருந்து குறிப்பு |
+| d8.note | "Thank you, {donor}. The food arrived safely and was shared tonight." | "ස්තූතියි, {donor}. ආහාර ආරක්ෂිතව ලැබී අද රෑ බෙදා දුන්නා." | "நன்றி, {donor}. உணவு பாதுகாப்பாக வந்து இன்றிரவு பகிரப்பட்டது." |
+| d8.privacy | We never share who received the food. | ආහාර ලැබුණේ කාටදැයි අපි කිසිදා බෙදා නොගනිමු. | உணவைப் பெற்றவர் யார் என்பதை நாங்கள் ஒருபோதும் பகிர்வதில்லை. |
+| d8.level | {level} partner | {level} හවුල්කරු | {level} கூட்டாளர் |
+| d8.level_next | {n} more complete listings to reach {level} | {level} වෙත යාමට තවත් සම්පූර්ණ ලැයිස්තු {n}ක් | {level} அடைய இன்னும் {n} முழுமையான பட்டியல்கள் |
+| d8.level_top | You're at the top level. Thank you! | ඔබ ඉහළම මට්ටමේ සිටී. ස්තූතියි! | நீங்கள் மிக உயர்ந்த நிலையில் உள்ளீர்கள். நன்றி! |
+| d8.listings | Complete listings | සම්පූර්ණ ලැයිස්තු | முழுமையான பட்டியல்கள் |
+| d8.ontime | Ready on time | කාලයට සූදානම් | நேரத்துக்குத் தயார் |
+| d8.level_rule | Levels come from complete listings and being ready on time. Never from how much you give. | මට්ටම් ලැබෙන්නේ සම්පූර්ණ ලැයිස්තු සහ කාලයට සූදානම් වීමෙනි. ඔබ කොපමණ දෙනවාද යන්නෙන් කිසිදා නොවේ. | நிலைகள் முழுமையான பட்டியல்கள், நேரத்துக்குத் தயாராக இருப்பதிலிருந்து வருகின்றன. நீங்கள் எவ்வளவு கொடுக்கிறீர்கள் என்பதிலிருந்து ஒருபோதும் அல்ல. |
+| d8.mission | Dehiwala community mission | දෙහිවල ප්‍රජා මෙහෙයුම | தெஹிவளை சமூக இலக்கு |
+| d8.mission_sub | {n} of {target} confirmed this month | මේ මාසයේ {target}න් {n}ක් තහවුරුයි | இந்த மாதம் {target}-இல் {n} உறுதி |
+| d8.mission_link | See community missions | ප්‍රජා මෙහෙයුම් බලන්න | சமூக இலக்குகளைப் பார் |
+| d8.regular_title | Give at a regular time? | නිතිපතා වේලාවකට දෙනවාද? | வழக்கமான நேரத்தில் கொடுக்கவா? |
+| d8.regular_sub | For example weekdays around 9 PM. Kitchens can plan ahead. | උදාහරණයක් ලෙස සතියේ දිනවල රෑ 9 පමණ. කුස්සිවලට කලින් සැලසුම් කළ හැක. | எ.கா. வார நாட்களில் இரவு 9 மணியளவில். சமையலகங்கள் முன்கூட்டியே திட்டமிடலாம். |
+| d8.regular_btn | Set a regular time | නිතිපතා වේලාවක් සකසන්න | வழக்கமான நேரத்தை அமை |
+| d8.regular_days | Which days? | කුමන දිනද? | எந்த நாட்கள்? |
+| d8.regular_time | About what time? | දළ වශයෙන් කීයටද? | சுமார் எந்த நேரம்? |
+| d8.days_weekdays | Weekdays | සතියේ දින | வார நாட்கள் |
+| d8.days_everyday | Every day | සෑම දිනම | ஒவ்வொரு நாளும் |
+| d8.days_weekends | Weekends | සති අන්ත | வார இறுதி |
+| d8.regular_set | Regular time: {days}, around {time} | නිතිපතා වේලාව: {days}, {time} පමණ | வழக்கமான நேரம்: {days}, சுமார் {time} |
+| d8.regular_save | Save | සුරකින්න | சேமி |
+| d8.regular_toast | Saved. Kitchens nearby can plan for it. | සුරැකුණා. ළඟ කුස්සිවලට ඒ අනුව සැලසුම් කළ හැක. | சேமிக்கப்பட்டது. அருகிலுள்ள சமையலகங்கள் அதற்கேற்பத் திட்டமிடலாம். |
+| d8.regular_note | Prototype: saved on this phone only. | මූලාකෘතිය: මෙම දුරකථනයේ පමණක් සුරැකේ. | முன்மாதிரி: இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும். |
+| d8.foot | Counts only food the kitchen accepted. Sample data. | කුස්සිය පිළිගත් ආහාර පමණක් ගණන් ගනී. නියැදි දත්ත. | சமையலகம் ஏற்ற உணவு மட்டுமே கணக்கிடப்படும். மாதிரித் தரவு. |
+| d8.none | Your impact shows here once a kitchen checks your food. | කුස්සියක් ඔබේ ආහාර පරීක්ෂා කළ පසු ඔබේ බලපෑම මෙහි පෙනේ. | சமையலகம் உங்கள் உணவைச் சரிபார்த்தவுடன் உங்கள் தாக்கம் இங்கே தெரியும். |
+| s0.donor_text | Lotus Family Restaurant lists spare food · D1–D8 | Lotus Family Restaurant ඉතිරි ආහාර දමයි · D1–D8 | Lotus Family Restaurant மீதமுள்ள உணவைப் பட்டியலிடுகிறது · D1–D8 |
+| s0.story_title | Follow one donation | එක් පරිත්‍යාගයක් අනුගමනය කරන්න | ஒரு நன்கொடையைப் பின்தொடருங்கள் |
+| s0.story_sub | Story mode for judges and testers · 9 steps · about 4 minutes | විනිසුරුවන් සහ පරීක්ෂකයින් සඳහා කතා ආකාරය · පියවර 9 · විනාඩි 4ක් පමණ | நடுவர்கள், சோதனையாளர்களுக்கான கதை முறை · 9 படிகள் · சுமார் 4 நிமிடம் |
+| s0.or_role | Or open one portal | නැත්නම් එක් ද්වාරයක් විවෘත කරන්න | அல்லது ஒரு பகுதியைத் திறக்கவும் |
+| s0.settings | Demo settings | ඩෙමෝ සැකසුම් | டெமோ அமைப்புகள் |
+| s0.lowdata | Low-data mode | අඩු දත්ත ආකාරය | குறைந்த தரவு முறை |
+| s0.lowdata_sub | No images, system fonts, plain lists | රූප නැත, පද්ධති අකුරු, සරල ලැයිස්තු | படங்கள் இல்லை, கணினி எழுத்துருக்கள், எளிய பட்டியல்கள் |
+| s0.offline | Pretend to be offline (E6) | නොබැඳි ලෙස පෙන්වන්න (E6) | இணைப்பில் இல்லாதது போல் காட்டு (E6) |
+| s0.offline_sub | Actions are saved and sync later | ක්‍රියා සුරැකී පසුව යාවත්කාලීන වේ | செயல்கள் சேமிக்கப்பட்டு பின்னர் ஒத்திசைக்கப்படும் |
+| story.open_donor | Open donor portal | පරිත්‍යාගශීලී ද්වාරය විවෘත කරන්න | நன்கொடையாளர் பகுதியைத் திற |
+| story.skip | Skip to step 3 (demo) | පියවර 3ට යන්න (ඩෙමෝ) | படி 3-க்குச் செல் (டெமோ) |
+| demo.t1 | Donor: list food | පරිත්‍යාගශීලී: ආහාර දාන්න | நன்கொடையாளர்: உணவைப் பட்டியலிடு |
+| demo.t1_done | Ready: open the Donor portal and list the food (T1, S1) | සූදානම්: පරිත්‍යාගශීලී ද්වාරය විවෘත කර ආහාර දාන්න (T1, S1) | தயார்: நன்கொடையாளர் பகுதியைத் திறந்து உணவைப் பட்டியலிடுங்கள் (T1, S1) |
+| demo.t6 | Donor: see impact | පරිත්‍යාගශීලී: බලපෑම බලන්න | நன்கொடையாளர்: தாக்கத்தைப் பார் |
+| demo.t6_done | Ready: the food was delivered and checked (T6) | සූදානම්: ආහාර ලැබී පරීක්ෂා කළා (T6) | தயார்: உணவு சேர்ந்து சரிபார்க்கப்பட்டது (T6) |
+| d7.coord_said | The coordinator checked it: {note} | සම්බන්ධීකාරක පරීක්ෂා කළා: {note} | ஒருங்கிணைப்பாளர் சரிபார்த்தார்: {note} |
+| d7.coord_asks | The coordinator asks: {note} | සම්බන්ධීකාරක අසයි: {note} | ஒருங்கிணைப்பாளர் கேட்கிறார்: {note} |
+| story.note | Start at the donor portal, or skip to step 2 to begin with tonight's sample listings. Use Reset demo to start again. | පරිත්‍යාගශීලී ද්වාරයෙන් අරඹන්න, නැත්නම් අද රෑ නියැදි ලැයිස්තු සමඟ පියවර 2ට යන්න. නැවත ඇරඹීමට Reset demo භාවිත කරන්න. | நன்கொடையாளர் பகுதியில் தொடங்குங்கள், அல்லது இன்றிரவு மாதிரிப் பட்டியல்களுடன் படி 2-க்குச் செல்லுங்கள். மீண்டும் தொடங்க Reset demo-ஐப் பயன்படுத்துங்கள். |
+| story.skip | Skip to step 2 (sample listings) | පියවර 2ට යන්න (නියැදි ලැයිස්තු) | படி 2-க்குச் செல் (மாதிரிப் பட்டியல்கள்) |
