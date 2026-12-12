@@ -355,7 +355,8 @@
   "sms.collected": "DONNERS: Thank you for collecting your food from {kitchen}. Enjoy your meal.",
   "sms.too_many": "DONNERS: Each family can reserve up to {max} packets. Reply a number from 1 to {max}.",
   "r2.needs_hint": "Avoid some foods (for example gluten or nuts)? Tell us once and we'll mark them. Saved only on this phone.",
-  "k4.carrying": "Bringing your food from {donor}."
+  "k4.carrying": "Bringing your food from {donor}.",
+  "k5.saved_offline": "Receipt saved on this phone. It will be sent when you are back online, and then {name} (volunteer) gets +10 points."
  },
  "si": {
   "common.roles": "භූමිකා",
@@ -713,7 +714,8 @@
   "sms.collected": "DONNERS: {kitchen} වෙතින් ආහාර ලබාගත්තාට ස්තුතියි. රසවත් ආහාර වේලක්!",
   "sms.too_many": "DONNERS: එක් පවුලකට පැකට් {max}ක් දක්වා වෙන් කළ හැක. 1 සිට {max} දක්වා අංකයක් යවන්න.",
   "r2.needs_hint": "සමහර ආහාර (උදා. ග්ලූටන්, ඇට වර්ග) නොකන්නේද? එක් වරක් කියන්න, අපි ඒවා සලකුණු කරන්නෙමු. මෙම දුරකථනයේ පමණක් සුරැකේ.",
-  "k4.carrying": "{donor} වෙතින් ඔබේ ආහාර ගෙන එයි."
+  "k4.carrying": "{donor} වෙතින් ඔබේ ආහාර ගෙන එයි.",
+  "k5.saved_offline": "ලැබීම මෙම දුරකථනයේ සුරැකුණා. නැවත සම්බන්ධ වූ විට එය යවනු ලැබේ, එවිට {name}ට (ස්වේච්ඡා සේවක) ලකුණු +10ක්."
  },
  "ta": {
   "common.roles": "பாத்திரங்கள்",
@@ -1071,6 +1073,7 @@
   "sms.collected": "DONNERS: {kitchen}-இலிருந்து உணவைப் பெற்றதற்கு நன்றி. நல்ல உணவு!",
   "sms.too_many": "DONNERS: ஒரு குடும்பம் {max} பொதிகள் வரை முன்பதிவு செய்யலாம். 1 முதல் {max} வரை ஒரு எண்ணை அனுப்புங்கள்.",
   "r2.needs_hint": "சில உணவுகளைத் தவிர்க்கிறீர்களா (உதா. குளூட்டன், கொட்டைகள்)? ஒருமுறை சொல்லுங்கள், நாங்கள் குறிப்போம். இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும்.",
-  "k4.carrying": "{donor}-இலிருந்து உங்கள் உணவைக் கொண்டு வருகிறார்."
+  "k4.carrying": "{donor}-இலிருந்து உங்கள் உணவைக் கொண்டு வருகிறார்.",
+  "k5.saved_offline": "பெறுதல் இந்தத் தொலைபேசியில் சேமிக்கப்பட்டது. மீண்டும் இணைந்ததும் அனுப்பப்படும், அப்போது {name}-க்கு (தன்னார்வலர்) +10 புள்ளிகள்."
  }
 }

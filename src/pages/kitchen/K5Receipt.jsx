@@ -50,7 +50,9 @@ export default function K5Receipt() {
   const confirm = () => {
     const res = confirmReceipt(d.id, rows.map(({ other, ...r }) => ({ ...r, reason: reasonText({ ...r, other }) })));
     const m = missionProgress(DB.get()); // read the state just saved
-    toast(res.points
+    // Practice run 12 Dec: offline, the toast claimed points were given. Say it waits for the connection.
+    toast(DB.get().offline ? t("k5.saved_offline", { name: v ? v.name : "" })
+      : res.points
       ? t("k5.saved_toast", { name: v ? v.name : "", n: m ? m.progress : "", target: m ? m.target : "" })
       : t("k5.saved_pending", { name: v ? v.name : "" }));
     nav("/kitchen/share");
