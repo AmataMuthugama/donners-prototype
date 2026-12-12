@@ -34,7 +34,7 @@ export default function K42Share() {
 
   const send = () => {
     shareFood(d.id, method);
-    toast(method === "sms" ? t("k42.sent_toast") : t("k42.serve_done"), method === "sms" ? <MessageSquare size={22} aria-hidden /> : <Store size={22} aria-hidden />);
+    toast(method === "sms" ? t("k42.sent_toast", { n: k.smsListSize || 50 }) : t("k42.serve_done"), method === "sms" ? <MessageSquare size={22} aria-hidden /> : <Store size={22} aria-hidden />);
   };
 
   return (
@@ -79,7 +79,7 @@ export default function K42Share() {
 
         {share && share.method === "sms" && (
           <section className="card" aria-live="polite">
-            <h2>{t("k42.sent_toast")}</h2>
+            <h2>{t("k42.sent_toast", { n: k.smsListSize || 50 })}</h2>
             {share.items.map((it) => (
               <div key={it.itemId} className="kv"><dt>{t(it.food === "rice" ? "food.rice_packet" : "food.bread")}</dt>
                 <dd>{t("k42.reserved", { n: it.reserved, total: it.total })}</dd></div>
@@ -96,7 +96,7 @@ export default function K42Share() {
         {method === "sms" && <div className="note privacy"><Lock size={20} aria-hidden />{t("k42.privacy")}</div>}
         {!share ? (
           <button className="btn" onClick={send}>
-            {method === "sms" ? <><MessageSquare size={20} aria-hidden />{t("k42.send")}</> : <><Check size={20} aria-hidden />{t("k4.serve")}</>}
+            {method === "sms" ? <><MessageSquare size={20} aria-hidden />{t("k42.send", { n: k.smsListSize || 50 })}</> : <><Check size={20} aria-hidden />{t("k4.serve")}</>}
           </button>
         ) : (
           <Link className="btn" to="/kitchen"><House size={20} aria-hidden />{t("k42.back_home")}</Link>

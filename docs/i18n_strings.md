@@ -121,14 +121,14 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k42.title | Share privately | පෞද්ගලිකව බෙදන්න | தனிப்பட்ட முறையில் பகிர் |
 | k42.sub | SMS to your kitchen's own list. Accepted food only. | ඔබේ කුස්සියේම ලැයිස්තුවට SMS. පිළිගත් ආහාර පමණයි. | உங்கள் சமையலகத்தின் சொந்தப் பட்டியலுக்கு SMS. ஏற்கப்பட்ட உணவு மட்டும். |
 | k42.privacy | No names, no photos. People reply 1 and get a private code. | නම් නැත, ඡායාරූප නැත. 1 යවා පෞද්ගලික කේතයක් ලබාගනී. | பெயர்கள் இல்லை, புகைப்படங்கள் இல்லை. 1 அனுப்பி தனிப்பட்ட குறியீடு பெறுவார்கள். |
-| k42.send | Send to my list | මගේ ලැයිස්තුවට යවන්න | என் பட்டியலுக்கு அனுப்பு |
-| k42.sent_toast | SMS sent to your list. You can see replies here. | ඔබේ ලැයිස්තුවට SMS යැව්වා. පිළිතුරු මෙහි දැකිය හැක. | உங்கள் பட்டியலுக்கு SMS அனுப்பப்பட்டது. பதில்களை இங்கே காணலாம். |
+| k42.send | Send SMS to the {n} families on my list | මගේ ලැයිස්තුවේ පවුල් {n}ට SMS යවන්න | என் பட்டியலில் உள்ள {n} குடும்பங்களுக்கு SMS அனுப்பு |
+| k42.sent_toast | SMS sent to the {n} families on your list. Their pickup codes appear under Pickups tonight. | ඔබේ ලැයිස්තුවේ පවුල් {n}ට SMS යැව්වා. ඔවුන්ගේ කේත අද රෑ ලබාගැනීම් යටතේ පෙන්වයි. | உங்கள் பட்டியலில் உள்ள {n} குடும்பங்களுக்கு SMS அனுப்பப்பட்டது. அவர்களின் குறியீடுகள் இன்றிரவு பெறுதல்கள் கீழ் தோன்றும். |
 | k42.reserved | {n} of {total} packets reserved | පැකට් {total}න් {n}ක් වෙන් කර ඇත | {total}-இல் {n} பொதிகள் முன்பதிவு |
 | k42.serve_done | Saved. Serve the accepted food tonight at the kitchen. | සුරැකුණා. පිළිගත් ආහාර අද රෑ කුස්සියේදී බෙදන්න. | சேமிக்கப்பட்டது. ஏற்கப்பட்ட உணவை இன்றிரவு சமையலகத்தில் பரிமாறுங்கள். |
 | k42.sms_one | 1 SMS · {n} of 160 characters | SMS 1 · අක්ෂර 160න් {n} | 1 SMS · 160-இல் {n} எழுத்துகள் |
 | k42.sms_many | {parts} SMS · Unicode, 67 characters per part | SMS {parts} · Unicode, කොටසකට අක්ෂර 67 | {parts} SMS · Unicode, ஒரு பகுதிக்கு 67 எழுத்துகள் |
 | sms.offer | DONNERS: Food packets at {kitchen} tonight {from}-{to}. Reply 1 to reserve. | DONNERS: අද රෑ {from}-{to} {kitchen} එකේ කෑම පැකට් ලැබෙනවා. වෙන් කරගන්න 1 යවන්න. | DONNERS: இன்று இரவு {from}-{to} {kitchen}-ல் உணவுப் பொதிகள் உள்ளன. முன்பதிவு செய்ய 1 அனுப்பவும். |
-| sms.reserved | {n} packets reserved. Code {code}. {kitchen}, {from}-{to}. No name needed. | පැකට් {n}ක් වෙන් කළා. කේතය {code}. {kitchen}, {from}-{to}. නම අවශ්‍ය නැත. | {n} பொதிகள் முன்பதிவு. குறியீடு {code}. {kitchen}, {from}-{to}. பெயர் தேவையில்லை. |
+| sms.reserved | {n} packets reserved. Show code {code} at {kitchen}, {from}-{to}. No name needed. | පැකට් {n}ක් වෙන් කළා. {from}-{to} අතර {kitchen} එකේදී කේතය {code} පෙන්වන්න. නම අවශ්‍ය නැහැ. | {n} பொதிகள் முன்பதிவு. {from}-{to} இடையே {kitchen}-இல் குறியீடு {code} காட்டுங்கள். பெயர் தேவையில்லை. |
 | sms.none_left | Sorry, all packets are reserved. We will SMS you next time. | සමාවන්න, සියලු පැකට් වෙන් වී ඇත. ඊළඟ වතාවේ SMS කරනවා. | மன்னிக்கவும், எல்லா பொதிகளும் முன்பதிவாகிவிட்டன. அடுத்த முறை SMS அனுப்புவோம். |
 | r1.title | Basic phone | සාමාන්‍ය දුරකථනය | சாதாரண தொலைபேசி |
 | r1.sub | Reserve by SMS. No app, no internet. | SMS මගින් වෙන් කරන්න. ඇප් හෝ අන්තර්ජාලය අවශ්‍ය නැත. | SMS மூலம் முன்பதிவு. செயலியோ இணையமோ தேவையில்லை. |
@@ -203,7 +203,7 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | k1.how_title | How it works | මෙය ක්‍රියා කරන ආකාරය | இது எப்படி வேலை செய்கிறது |
 | k1.how_1 | A restaurant offers spare food. | අවන්හලක් ඉතිරි ආහාර ලබා දෙයි. | ஓர் உணவகம் மீதமுள்ள உணவை வழங்குகிறது. |
 | k1.how_2 | You accept it, or say no (no penalty). | ඔබ එය පිළිගන්නවා, නැත්නම් බැහැ කියනවා (දඩුවමක් නැත). | நீங்கள் ஏற்கிறீர்கள், அல்லது மறுக்கிறீர்கள் (தண்டனை இல்லை). |
-| k1.how_3 | A volunteer brings it. Show them your code. | ස්වේච්ඡා සේවකයෙක් එය ගෙනෙයි. ඔබේ කේතය පෙන්වන්න. | ஒரு தன்னார்வலர் கொண்டு வருகிறார். உங்கள் குறியீட்டைக் காட்டுங்கள். |
+| k1.how_3 | A volunteer collects it from the restaurant and brings it here. Show them your code. | ස්වේච්ඡා සේවකයෙක් එය අවන්හලෙන් රැගෙන මෙහි ගෙනෙයි. ඔබේ කේතය පෙන්වන්න. | ஒரு தன்னார்வலர் உணவகத்திலிருந்து எடுத்து இங்கே கொண்டு வருவார். உங்கள் குறியீட்டைக் காட்டுங்கள். |
 | k1.how_4 | Check each item. Keep only what is safe. | සෑම අයිතමයක්ම පරීක්ෂා කරන්න. ආරක්ෂිත දේ පමණක් තබාගන්න. | ஒவ்வொரு பொருளையும் சரிபாருங்கள். பாதுகாப்பானதை மட்டும் வைத்திருங்கள். |
 | k1.how_5 | Serve it here, or text families to collect. | මෙහිදී බෙදන්න, නැත්නම් පවුල්වලට ගන්න SMS කරන්න. | இங்கே பரிமாறுங்கள், அல்லது குடும்பங்கள் பெற SMS அனுப்புங்கள். |
 | k1.how_hide | Got it, hide this | තේරුණා, සඟවන්න | புரிந்தது, மறை |
@@ -362,3 +362,4 @@ Sinhala and Tamil are DRAFTS until a fluent speaker checks them.
 | sms.collected | DONNERS: Thank you for collecting your food from {kitchen}. Enjoy your meal. | DONNERS: {kitchen} වෙතින් ආහාර ලබාගත්තාට ස්තුතියි. රසවත් ආහාර වේලක්! | DONNERS: {kitchen}-இலிருந்து உணவைப் பெற்றதற்கு நன்றி. நல்ல உணவு! |
 | sms.too_many | DONNERS: Each family can reserve up to {max} packets. Reply a number from 1 to {max}. | DONNERS: එක් පවුලකට පැකට් {max}ක් දක්වා වෙන් කළ හැක. 1 සිට {max} දක්වා අංකයක් යවන්න. | DONNERS: ஒரு குடும்பம் {max} பொதிகள் வரை முன்பதிவு செய்யலாம். 1 முதல் {max} வரை ஒரு எண்ணை அனுப்புங்கள். |
 | r2.needs_hint | Avoid some foods (for example gluten or nuts)? Tell us once and we'll mark them. Saved only on this phone. | සමහර ආහාර (උදා. ග්ලූටන්, ඇට වර්ග) නොකන්නේද? එක් වරක් කියන්න, අපි ඒවා සලකුණු කරන්නෙමු. මෙම දුරකථනයේ පමණක් සුරැකේ. | சில உணவுகளைத் தவிர்க்கிறீர்களா (உதா. குளூட்டன், கொட்டைகள்)? ஒருமுறை சொல்லுங்கள், நாங்கள் குறிப்போம். இந்தத் தொலைபேசியில் மட்டும் சேமிக்கப்படும். |
+| k4.carrying | Bringing your food from {donor}. | {donor} වෙතින් ඔබේ ආහාර ගෙන එයි. | {donor}-இலிருந்து உங்கள் உணவைக் கொண்டு வருகிறார். |

@@ -21,12 +21,15 @@ export default function K4Handover() {
   const arrived = !!d.handover?.volunteerAt; // the volunteer typed the code on V6, so they are at the kitchen
   const arriveText = d.match.arriveAt ? fmtTime(toMin(d.match.arriveAt)) : fmtTime((picked && d.pickedUpAt ? pickedMin(d.pickedUpAt) : nowMin(s) + 10) + TRAVEL_MIN);
   const kitchenShort = s.kitchens.find((x) => x.id === KITCHEN_ID)?.short || "";
+  // Tester K-02 thought the restaurant delivers the food, so say who carries it from where
+  const dn = s.donors.find((x) => x.id === d.donorId);
+  const donorName = dn ? dn.business || dn.name : "";
 
   return (
     <Screen>
       <TopBar role={t("k.role")} back="/kitchen" />
       <Hero title={v ? t(arrived ? "k4.here" : "k4.on_way", { name: v.name }) : t("k4.waiting")}
-        sub={v ? `${crew ? crew.name + " · " : ""}${arrived ? t("k4.here_sub") : t("k4.arrives", { time: arriveText })}` : ""}>
+        sub={v ? `${arrived ? t("k4.here_sub") : t("k4.carrying", { donor: donorName }) + " " + t("k4.arrives", { time: arriveText })}${crew ? " · " + crew.name : ""}` : ""}>
         <HeroTimer safeBy={safeByLabel(d)} left={fmtLeft(left)} state={timerState(left)} />
         <Steps current={2} />
       </Hero>
