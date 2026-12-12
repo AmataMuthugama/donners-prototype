@@ -15,7 +15,9 @@ export function ToastProvider({ children }) {
   const show = (message, icon) => {
     clearTimeout(timer.current);
     setToast({ message, icon, id: Date.now() });
-    timer.current = setTimeout(() => setToast(null), 4200);
+    // Tester S-03: a long message disappeared before it was read. Time grows with length (about 3 words a second), 4.2–12 s.
+    const words = String(message).split(/\s+/).length;
+    timer.current = setTimeout(() => setToast(null), Math.min(12000, Math.max(4200, 1500 + words * 330)));
   };
   return (
     <ToastCtx.Provider value={show}>
