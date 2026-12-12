@@ -59,6 +59,7 @@ export default function V4Offer() {
   }
 
   const accept = () => {
+    if (reason) return; // a reason for saying no was picked: decline only
     done.current = true;
     acceptOffer(id, me.id);
     toast(s.offline ? "Saved on this phone. It will send when you are back online." : "Mission accepted. The pickup address is now shown.");
@@ -95,9 +96,16 @@ export default function V4Offer() {
           ))}
         </fieldset>
         <div className="note privacy"><ShieldCheck size={18} aria-hidden />No penalty for saying no. Your points and streak stay the same.</div>
+        {reason && (
+          <p className="small" role="status" style={{ margin: 0 }}>
+            You picked a reason for saying no, so you can only decline.{" "}
+            <button type="button" className="link-btn" style={{ padding: 0, minHeight: 0, display: "inline" }} onClick={() => setReason("")}>Changed your mind? Clear the reason</button>
+          </p>
+        )}
         <div className="btn-row">
-          <button className="btn secondary" onClick={decline}>Decline</button>
-          <button className="btn" onClick={accept}>Accept</button>
+          <button className={reason ? "btn" : "btn secondary"} onClick={decline}>Decline</button>
+          <button className={reason ? "btn secondary" : "btn"} onClick={accept} disabled={!!reason}
+            title={reason ? "Clear the reason first to accept" : undefined}>Accept</button>
         </div>
       </main>
     </Screen>
