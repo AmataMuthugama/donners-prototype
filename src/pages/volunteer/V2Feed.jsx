@@ -2,11 +2,11 @@
 // (with the reason, so you can change your availability). Approximate area only; exact address after accepting.
 import { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { Check, Thermometer, Inbox, Bike, Clock, CircleSlash, SlidersHorizontal } from "lucide-react";
-import { Screen, TopBar, Hero } from "../../components/Shell.jsx";
+import { Check, Thermometer, Inbox, Bike, Clock, CircleSlash, SlidersHorizontal, RotateCcw } from "lucide-react";
+import { Screen, TopBar, Hero, useToast } from "../../components/Shell.jsx";
 import { useDB, fmtTime, toMin } from "../../core/store.js";
 import { kitchenById } from "../../core/flow.js";
-import { feed, fits, isHot, itemCount, title, currentOffer, offerSecondsLeft, ensureOpenMissions } from "./logic.js";
+import { feed, fits, isHot, itemCount, title, currentOffer, offerSecondsLeft, ensureVolunteerStart, startVolunteerDemo, STORY_ID } from "./logic.js";
 import { useMe, Timer, VolunteerNav, PhoneSwitch, ContinueAs } from "./common.jsx";
 import { useTick, mmss } from "./tick.js";
 
@@ -74,9 +74,19 @@ function NoFitCard({ s, d, me, why }) {
 export default function V2Feed() {
   const s = useDB();
   const me = useMe();
-  const storyOn = s.donations.some((d) => d.id === "DN-0142");
-  useEffect(() => { ensureOpenMissions(); }, [storyOn]);
+  const toast = useToast();
+  const story = s.donations.find((d) => d.id === STORY_ID);
+  // Opening the volunteer portal with no story (e.g. after Reset demo) starts it, so Hope Kitchen's mission is here
+  const hasStory = !!story;
+  useEffect(() => { ensureVolunteerStart(); }, [hasStory]);
   const f = feed(s, me.id);
+  const holder = story && (currentOffer(story)?.volunteerId || (["accepted", "picked_up"].includes(story.status) ? story.match?.volunteerId : null));
+  const storyIdle = story && !holder && !f.offers.some((d) => d.id === STORY_ID);
+  const storyNote = !story ? "" : story.status === "delivered" ? "Hope Kitchen's mission was delivered tonight."
+    : story.alert === "ladder_exhausted" ? "Nobody accepted Hope Kitchen's mission; the coordinator was alerted."
+    : ["submitted", "eligible", "info_needed"].includes(story.status) ? "Hope Kitchen's mission is waiting for the coordinator's check."
+    : "Hope Kitchen's mission is not with a volunteer right now.";
+  const restart = () => { startVolunteerDemo(); toast("Hope Kitchen's mission is offered to Sachini again"); };
   const nothing = !f.active.length && !f.offers.length && !f.canTake.length && !f.noFit.length;
   return (
     <Screen>
@@ -99,6 +109,14 @@ export default function V2Feed() {
         {f.offers.map((d) => <OfferCard key={d.id} s={s} d={d} me={me} />)}
         {!f.active.length && !f.offers.length && <ContinueAs d={s.donations.find((x) => x.id === "DN-0142")} />}
 
+        {storyIdle && (
+          <div className="note" style={{ alignItems: "flex-start" }}>
+            <RotateCcw size={18} aria-hidden />
+            <span>{storyNote}<br />
+              <button className="link-btn" style={{ paddingLeft: 0 }} onClick={restart}>Offer it to Sachini again (restarts the demo)</button></span>
+          </div>
+        )}
+
         {f.canTake.length > 0 && (
           <section aria-labelledby="h-open" style={{ display: "grid", gap: 12 }}>
             <h2 id="h-open" className="section-title">Open missions you can take ({f.canTake.length})</h2>
@@ -118,7 +136,7 @@ export default function V2Feed() {
           <div className="card" style={{ justifyItems: "center", textAlign: "center" }}>
             <Inbox size={32} color="var(--color-brand-text)" aria-hidden />
             <h2>No missions right now</h2>
-            <p className="muted small" style={{ margin: 0 }}>Missions show here when a donor lists food near you. To run the demo, open the Story guide and press "Start the story".</p>
+            <p className="muted small" style={{ margin: 0 }}>Missions show here when a donor lists food near you.</p>
           </div>
         )}
         <p className="muted small" style={{ margin: 0 }}><Check size={14} aria-hidden /> Sample data · simulated AI (rules + sample data)</p>

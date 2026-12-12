@@ -6,7 +6,9 @@
 //   Rescue Match: next feasible volunteers, then the crew lead), donation.alert = "ladder_exhausted" (E4).
 import { useSyncExternalStore } from "react";
 import { DB, nowMin, toMin, fmtTime } from "../../core/store.js";
-import { awardIfBoth, kitchenById, volunteerById, receiptTotals, missionProgress, HOPE, newNight } from "../../core/flow.js";
+import { awardIfBoth, kitchenById, volunteerById, receiptTotals, missionProgress, HOPE } from "../../core/flow.js";
+import { seedTonight, markEligible, approvePlan, matchOptions } from "../../core/ladder.js";
+import { rescueMatch, getWeights } from "../../core/match.js";
 
 export const OFFER_MIN = 10;   // spec 6.3: wait 10 min (demo clock; "Skip 10 min" moves it)
 export const POINTS_RULE = "+10 when you and the kitchen both confirm the handover. Same for every mission, up to 50 a day.";
@@ -26,36 +28,6 @@ export function useDevice() {
 }
 export const setMe = (id) => setDevice({ me: id });
 
-
-// Same demo donation as the kitchen's demo (core/flow.js), built here so this folder needs no changes to core/.
-function demoDonation(s) {
-  const now = Date.now();
-  return {
-    id: "DN-0142", donorId: "DO-1", createdAt: now - 20 * 60000,
-    items: [
-      { id: "IT-1", name: "Rice and curry", category: "cooked", qty: 25, unit: "portions", packaging: "Sealed food boxes",
-        preparedAt: "18:15", holding: "hot", tempC: 62, tempMeasured: true, holdingSince: "18:15", allergens: [] },
-      { id: "IT-2", name: "Bread rolls", category: "bakery", qty: 20, unit: "rolls", packaging: "Paper bags",
-        preparedAt: "16:00", holding: "room", note: "Same-day bakery", tempC: null, tempMeasured: false, holdingSince: "16:00", allergens: ["gluten"] },
-    ],
-    pickup: { ...s.donors[0].savedPickup },
-    loadKg: 9,
-    status: "offered",
-    safeBy: "20:15", // cooked meal: 2 h from leaving hot holding at 6:15 PM (spec 6.1)
-    ruleResults: [
-      { itemId: "IT-1", result: "human_check", rule: "Cooked meal: hot >= 60 °C, measured, registered kitchen only", reviewer: "Coordinator", decision: "eligible" },
-      { itemId: "IT-2", result: "pass", rule: "Same-day bakery" },
-    ],
-    match: {
-      kitchenId: HOPE, volunteerId: "VO-1", travelMin: 12, arriveAt: "19:20",
-      scores: { time: 27, need: 25, travel: 16, fair: 12, fit: 8, total: 88 },
-      reason: "Hope Kitchen needs 40 meals tonight, can keep them hot and is 12 minutes away.",
-      alternatives: [{ kitchenId: "KI-4", total: 71 }, { kitchenId: "KI-2", total: 54 }],
-      kitchenReply: null,
-    },
-    ladder: [], handover: { volunteerAt: null, kitchenAt: null }, pickupCheck: {}, receipt: [], log: [],
-  };
-}
 
 // ---------- reading helpers ----------
 export const isHot = (d) => d.items.some((i) => i.holding === "hot");
@@ -206,6 +178,7 @@ export function confirmHandover(id, vId, code) {
 // Open missions (sample data) so the volunteer feed is never empty: 3 that fit Sachini and Ashan, 2 that don't.
 // They go to kitchens other than Hope Kitchen, so the kitchen portal's story stays the same, and they have no
 // rule results, so the coordinator's queue does not list them until a volunteer takes one.
+export const STORY_ID = "DN-0142";
 export const OPEN_MISSION_IDS = ["DN-0143", "DN-0144", "DN-0145", "DN-0146", "DN-0147"];
 function addOpenMissions(s) {
     const open = (id, donorId, area, item, kitchenId, from, to, kg, safeBy, code) => ({
@@ -239,24 +212,24 @@ export function ensureOpenMissions() {
   DB.update((s) => { if (!s.donations.some((d) => OPEN_MISSION_IDS.includes(d.id))) addOpenMissions(s); }, "Volunteer open missions (sample)");
 }
 
-// DEMO ONLY: the story from spec step 3-4. Food check passed, Rescue Match approved, offer goes to Sachini.
+// Volunteer portal opened with no story running (e.g. right after Reset demo): run the real start of the story
+// with Member 04's own functions, so the match, reasons and backup ladder are the same as in the full story:
+// tonight's listings -> coordinator marks Imesh's listing eligible -> Rescue Match -> approve -> offer to Sachini.
 export function startVolunteerDemo() {
-  DB.update((s) => {
-    s.donations = s.donations.filter((d) => !["DN-0142", "DN-0143", "DN-0144", "DN-0145", "DN-0146", "DN-0147"].includes(d.id));
-    s.clock = { base: 19 * 60, startedAt: Date.now(), skip: 0 };
-    s.shares = []; s.recipients = []; s.smsLog = []; s.nextCode = 58;
-    newNight(s); // added by Member 02 (11 Dec test): kitchen counts start fresh when the story restarts
-    const d = demoDonation(s);
-    d.status = "offered";
-    d.match.volunteerId = "VO-1";
-    d.match.backups = ["VO-2", "VO-3"]; // Ashan, then Ravi (crew lead of Dehiwala Riders)
-    d.ladder = [{ volunteerId: "VO-1", offeredAt: Date.now(), offeredAtMin: s.clock.base, reply: null }];
-    d.handover = { volunteerAt: null, kitchenAt: null };
-    d.log = [{ at: Date.now(), who: "Coordinator", what: "Approved Rescue Match: Hope Kitchen + Sachini" }];
-    s.donations.push(d);
-    addOpenMissions(s);
-  }, "Demo: volunteer offer");
-  setMe("VO-1");
+  seedTonight();
+  markEligible(STORY_ID, "started from the volunteer portal (demo)");
+  const s = DB.get();
+  const d = s.donations.find((x) => x.id === STORY_ID);
+  const res = d && rescueMatch(s, d, { ...matchOptions(d), weights: getWeights(s) });
+  if (res?.best) approvePlan(STORY_ID, res.best, res.alternatives);
+  ensureOpenMissions();
+  setMe(res?.best?.v.id || "VO-1");
+}
+
+// Called by the Missions screen: start the story if there is none, and make sure the open missions are there.
+export function ensureVolunteerStart() {
+  if (!DB.get().donations.some((d) => d.id === STORY_ID)) startVolunteerDemo();
+  else ensureOpenMissions();
 }
 
 // ---------- gamification views ----------
