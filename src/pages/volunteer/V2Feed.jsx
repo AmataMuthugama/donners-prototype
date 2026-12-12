@@ -1,11 +1,12 @@
 // V2 · Mission feed: offers to you, open missions you can take, and missions that don't fit you right now
 // (with the reason, so you can change your availability). Approximate area only; exact address after accepting.
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Check, Thermometer, Inbox, Bike, Clock, CircleSlash, SlidersHorizontal } from "lucide-react";
 import { Screen, TopBar, Hero } from "../../components/Shell.jsx";
 import { useDB, fmtTime, toMin } from "../../core/store.js";
 import { kitchenById } from "../../core/flow.js";
-import { feed, fits, isHot, itemCount, title, currentOffer, offerSecondsLeft } from "./logic.js";
+import { feed, fits, isHot, itemCount, title, currentOffer, offerSecondsLeft, ensureOpenMissions } from "./logic.js";
 import { useMe, Timer, VolunteerNav, PhoneSwitch, ContinueAs } from "./common.jsx";
 import { useTick, mmss } from "./tick.js";
 
@@ -73,6 +74,8 @@ function NoFitCard({ s, d, me, why }) {
 export default function V2Feed() {
   const s = useDB();
   const me = useMe();
+  const storyOn = s.donations.some((d) => d.id === "DN-0142");
+  useEffect(() => { ensureOpenMissions(); }, [storyOn]);
   const f = feed(s, me.id);
   const nothing = !f.active.length && !f.offers.length && !f.canTake.length && !f.noFit.length;
   return (

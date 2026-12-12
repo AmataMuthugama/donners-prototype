@@ -202,23 +202,12 @@ export function confirmHandover(id, vId, code) {
   return "ok";
 }
 
-// DEMO ONLY: the story from spec step 3-4. Food check passed, Rescue Match approved, offer goes to Sachini.
-export function startVolunteerDemo() {
-  DB.update((s) => {
-    s.donations = s.donations.filter((d) => !["DN-0142", "DN-0143", "DN-0144", "DN-0145", "DN-0146", "DN-0147"].includes(d.id));
-    s.clock = { base: 19 * 60, startedAt: Date.now(), skip: 0 };
-    s.shares = []; s.recipients = []; s.smsLog = []; s.nextCode = 58;
-    newNight(s); // added by Member 02 (11 Dec test): kitchen counts start fresh when the story restarts
-    const d = demoDonation(s);
-    d.status = "offered";
-    d.match.volunteerId = "VO-1";
-    d.match.backups = ["VO-2", "VO-3"]; // Ashan, then Ravi (crew lead of Dehiwala Riders)
-    d.ladder = [{ volunteerId: "VO-1", offeredAt: Date.now(), offeredAtMin: s.clock.base, reply: null }];
-    d.handover = { volunteerAt: null, kitchenAt: null };
-    d.log = [{ at: Date.now(), who: "Coordinator", what: "Approved Rescue Match: Hope Kitchen + Sachini" }];
-    s.donations.push(d);
-    // Open missions (sample data) so the feed is never empty: 3 that fit Sachini and Ashan, 2 that don't.
-    // They go to kitchens other than Hope Kitchen, so the kitchen portal's story stays the same.
+
+// Open missions (sample data) so the volunteer feed is never empty: 3 that fit Sachini and Ashan, 2 that don't.
+// They go to kitchens other than Hope Kitchen, so the kitchen portal's story stays the same, and they have no
+// rule results, so the coordinator's queue does not list them until a volunteer takes one.
+export const OPEN_MISSION_IDS = ["DN-0143", "DN-0144", "DN-0145", "DN-0146", "DN-0147"];
+function addOpenMissions(s) {
     const open = (id, donorId, area, item, kitchenId, from, to, kg, safeBy, code) => ({
       id, donorId, createdAt: Date.now(),
       items: [{ id: "IT-1", packaging: "Sealed", allergens: [], holding: "room", ...item }],
@@ -239,6 +228,33 @@ export function startVolunteerDemo() {
       { name: "Dry rations", category: "dry", qty: 30, unit: "packs" }, "KI-2", "19:30", "20:30", 35, "23:59", "2468"));
     s.donations.push(open("DN-0144", "DO-7", "Dehiwala, near the junction",
       { name: "Bread and buns", category: "bakery", qty: 15, unit: "pieces", allergens: ["gluten"] }, "KI-3", "21:30", "22:00", 2, "23:59", "1357"));
+}
+
+// The story now starts in the coordinator portal (Member 04's seedTonight), which does not add these.
+// Add them once the story is running and they are missing (tester K-02: "Nothing in the Volunteer app right now").
+export function ensureOpenMissions() {
+  const s0 = DB.get();
+  if (!s0.donations.some((d) => d.id === "DN-0142")) return;
+  if (s0.donations.some((d) => OPEN_MISSION_IDS.includes(d.id))) return;
+  DB.update((s) => { if (!s.donations.some((d) => OPEN_MISSION_IDS.includes(d.id))) addOpenMissions(s); }, "Volunteer open missions (sample)");
+}
+
+// DEMO ONLY: the story from spec step 3-4. Food check passed, Rescue Match approved, offer goes to Sachini.
+export function startVolunteerDemo() {
+  DB.update((s) => {
+    s.donations = s.donations.filter((d) => !["DN-0142", "DN-0143", "DN-0144", "DN-0145", "DN-0146", "DN-0147"].includes(d.id));
+    s.clock = { base: 19 * 60, startedAt: Date.now(), skip: 0 };
+    s.shares = []; s.recipients = []; s.smsLog = []; s.nextCode = 58;
+    newNight(s); // added by Member 02 (11 Dec test): kitchen counts start fresh when the story restarts
+    const d = demoDonation(s);
+    d.status = "offered";
+    d.match.volunteerId = "VO-1";
+    d.match.backups = ["VO-2", "VO-3"]; // Ashan, then Ravi (crew lead of Dehiwala Riders)
+    d.ladder = [{ volunteerId: "VO-1", offeredAt: Date.now(), offeredAtMin: s.clock.base, reply: null }];
+    d.handover = { volunteerAt: null, kitchenAt: null };
+    d.log = [{ at: Date.now(), who: "Coordinator", what: "Approved Rescue Match: Hope Kitchen + Sachini" }];
+    s.donations.push(d);
+    addOpenMissions(s);
   }, "Demo: volunteer offer");
   setMe("VO-1");
 }

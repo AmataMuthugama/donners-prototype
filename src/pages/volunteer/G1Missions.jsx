@@ -48,8 +48,8 @@ export default function G1Missions() {
             : <span className="small">Nothing confirmed yet tonight.</span>}
         </section>
         <dl className="kv">
-          <dt>Pending (not counted yet)</dt><dd>{m.pending}</dd>
-          <dt>Rejected (never counted)</dt><dd>{m.rejected}</dd>
+          <dt>On the way to a kitchen (counted once the kitchen checks it)</dt><dd>{m.pending}</dd>
+          <dt>Turned away by the kitchen (never counted)</dt><dd>{m.rejected}</dd>
         </dl>
         <p className="muted small" style={{ margin: 0 }}>Shared screen: also linked from the donor and kitchen pages. Sample data.</p>
       </main>
