@@ -2,7 +2,7 @@
 import { Navigate, Link } from "react-router-dom";
 import { Check, Bike, Clock, Lock, Info, ChevronRight, Flame } from "lucide-react";
 import { Screen, TopBar, useToast } from "../../components/Shell.jsx";
-import { DB, useDB, nowMin, toMin, fmtLeft, timerState } from "../../core/store.js";
+import { DB, useDB, nowMin, toMin, fmtLeft, fmtTime, timerState } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { volunteerById, acceptedVolunteer } from "../../core/flow.js";
 import { DonorNav, hhmm, Note } from "./common.jsx";
@@ -65,7 +65,7 @@ export default function D6Track() {
     <Screen>
       <TopBar role={t("d.role")} back="/donor" />
       <section className="hero" aria-labelledby="page-title">
-        <span className="eyebrow">{t("d6.eyebrow", { id: d.id })}</span>
+        <span className="eyebrow">{t("d6.eyebrow", { id: d.id })} · {t("d6.demo_time", { time: fmtTime(nowMin(s)) })}</span>
         {hasClock ? (
           <div className="ring-row">
             <Ring left={left} total={120} state={timerState(left)} />

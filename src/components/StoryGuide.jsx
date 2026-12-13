@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import { CircleCheck, Circle, ArrowRight, Route as RouteIcon, Play, RotateCcw } from "lucide-react";
-import { DB, useDB } from "../core/store.js";
+import { DB, useDB, nowMin, fmtTime } from "../core/store.js";
 import { storySteps } from "../core/flow.js";
 import { seedTonight } from "../core/ladder.js";
 import { useT } from "../core/prefs.js";
@@ -24,6 +24,8 @@ export function StoryList({ onGo }) {
       <p className="small muted" style={{ margin: 0 }}>
         {t("story.intro", { n: doneCount, total: steps.length })}
       </p>
+      {/* Member 01 (13 Dec, from a phone test): the story runs on a pretend evening clock, so say so */}
+      <p className="pill info" style={{ margin: "8px 0 0", width: "fit-content" }}>{t("story.demo_time", { time: fmtTime(nowMin(s)) })}</p>
       <ol className="story-steps">
         {steps.map((st) => {
           const now = next && next.id === st.id;

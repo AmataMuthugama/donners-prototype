@@ -98,7 +98,7 @@ export function acceptOffer(id, vId) {
     last.reply = "accepted"; last.repliedAt = Date.now();
     d.status = "accepted";
     d.match.volunteerId = vId;
-    d.log.push({ at: Date.now(), who: volunteerById(s, vId).name, what: "Accepted the mission" });
+    d.log.push({ at: Date.now(), atMin: nowMin(s), who: volunteerById(s, vId).name, what: "Accepted the mission" });
   }, "Volunteer accepted");
 }
 
@@ -112,7 +112,7 @@ export function takeMission(id, vId) {
     d.ladder = [...(d.ladder || []), { volunteerId: vId, offeredAt: Date.now(), offeredAtMin: nowMin(s), reply: "accepted", repliedAt: Date.now(), self: true }];
     d.status = "accepted";
     d.match.volunteerId = vId;
-    d.log.push({ at: Date.now(), who: v.name, what: "Took the open mission" });
+    d.log.push({ at: Date.now(), atMin: nowMin(s), who: v.name, what: "Took the open mission" });
     ok = true;
   }, "Volunteer took an open mission");
   return ok;
@@ -128,20 +128,20 @@ export function passOffer(id, reply, reason) {
     if (!last) return;
     last.reply = reply; last.repliedAt = Date.now(); if (reason) last.reason = reason;
     const who = volunteerById(s, last.volunteerId).name;
-    d.log.push({ at: Date.now(), who, what: reply === "declined" ? `Declined${reason ? " (" + reason + ")" : ""}. No penalty.` : "No reply in time. No penalty." });
+    d.log.push({ at: Date.now(), atMin: nowMin(s), who, what: reply === "declined" ? `Declined${reason ? " (" + reason + ")" : ""}. No penalty.` : "No reply in time. No penalty." });
     const asked = new Set(d.ladder.map((l) => l.volunteerId));
     const order = d.match.backups || [];
     const nv = order.map((vid) => volunteerById(s, vid)).find((v) => v && !asked.has(v.id) && fits(s, v, d).ok);
     if (nv) {
       d.ladder.push({ volunteerId: nv.id, offeredAt: Date.now(), offeredAtMin: nowMin(s), reply: null });
       d.match.volunteerId = nv.id;
-      d.log.push({ at: Date.now(), who: "Backup ladder", what: `Offered to the next volunteer (${nv.name})` });
+      d.log.push({ at: Date.now(), atMin: nowMin(s), who: "Backup ladder", what: `Offered to the next volunteer (${nv.name})` });
       next = nv.name;
     } else {
       d.status = "matched";
       d.match.volunteerId = null;
       d.alert = "ladder_exhausted";
-      d.log.push({ at: Date.now(), who: "Backup ladder", what: "Nobody accepted. Coordinator alerted: kitchen collects, partner pickup or safe cancel (E4)." });
+      d.log.push({ at: Date.now(), atMin: nowMin(s), who: "Backup ladder", what: "Nobody accepted. Coordinator alerted: kitchen collects, partner pickup or safe cancel (E4)." });
     }
   }, reply === "declined" ? "Volunteer declined" : "Offer timed out");
   return next;
@@ -154,7 +154,7 @@ export function confirmPickup(id, vId, checks) {
     d.pickupCheck = { ...checks, at: Date.now(), by: vId };
     d.status = "picked_up";
     d.pickedUpAt = fmtTime(nowMin(s)); // the kitchen's K4 shows this
-    d.log.push({ at: Date.now(), who: volunteerById(s, vId).name, what: "Picked up after the checklist" });
+    d.log.push({ at: Date.now(), atMin: nowMin(s), who: volunteerById(s, vId).name, what: "Picked up after the checklist" });
   }, "Picked up");
 }
 
@@ -168,7 +168,7 @@ export function confirmHandover(id, vId, code) {
   DB.update((s) => {
     const d = s.donations.find((x) => x.id === id);
     d.handover = { ...(d.handover || {}), volunteerAt: Date.now() };
-    d.log.push({ at: Date.now(), who: volunteerById(s, vId).name, what: "Entered the kitchen's handover code" });
+    d.log.push({ at: Date.now(), atMin: nowMin(s), who: volunteerById(s, vId).name, what: "Entered the kitchen's handover code" });
     awardIfBoth(s, d);
   }, "Volunteer handover");
   return "ok";

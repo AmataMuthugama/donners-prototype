@@ -611,7 +611,9 @@
   "demo.t6": "Donor: see impact",
   "demo.t6_done": "Ready: the food was delivered and checked (T6)",
   "d7.coord_said": "The coordinator checked it: {note}",
-  "d7.coord_asks": "The coordinator asks: {note}"
+  "d7.coord_asks": "The coordinator asks: {note}",
+  "story.demo_time": "Demo evening · it is {time} in the story",
+  "d6.demo_time": "demo time {time}"
  },
  "si": {
   "common.roles": "භූමිකා",
@@ -1225,7 +1227,9 @@
   "demo.t6": "පරිත්‍යාගශීලී: බලපෑම බලන්න",
   "demo.t6_done": "සූදානම්: ආහාර ලැබී පරීක්ෂා කළා (T6)",
   "d7.coord_said": "සම්බන්ධීකාරක පරීක්ෂා කළා: {note}",
-  "d7.coord_asks": "සම්බන්ධීකාරක අසයි: {note}"
+  "d7.coord_asks": "සම්බන්ධීකාරක අසයි: {note}",
+  "story.demo_time": "ඩෙමෝ සවස · කතාවේ වේලාව {time}",
+  "d6.demo_time": "ඩෙමෝ වේලාව {time}"
  },
  "ta": {
   "common.roles": "பாத்திரங்கள்",
@@ -1839,6 +1843,8 @@
   "demo.t6": "நன்கொடையாளர்: தாக்கத்தைப் பார்",
   "demo.t6_done": "தயார்: உணவு சேர்ந்து சரிபார்க்கப்பட்டது (T6)",
   "d7.coord_said": "ஒருங்கிணைப்பாளர் சரிபார்த்தார்: {note}",
-  "d7.coord_asks": "ஒருங்கிணைப்பாளர் கேட்கிறார்: {note}"
+  "d7.coord_asks": "ஒருங்கிணைப்பாளர் கேட்கிறார்: {note}",
+  "story.demo_time": "டெமோ மாலை · கதையில் நேரம் {time}",
+  "d6.demo_time": "டெமோ நேரம் {time}"
  }
 }

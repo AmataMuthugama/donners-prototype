@@ -44,7 +44,7 @@ export function updateKitchen(id, patch) {
     const k = kitchenById(s, id);
     Object.assign(k, patch);
     k.needToday = kitchenNeed(k); // keep the spec field in step for Rescue Match (Member 04)
-    s.log.push({ at: Date.now(), who: k.name, what: "Updated tonight's details" });
+    s.log.push({ at: Date.now(), atMin: nowMin(s), who: k.name, what: "Updated tonight's details" });
   }, "Kitchen details");
 }
 
@@ -70,7 +70,7 @@ export function kitchenAccept(id) {
     d.match.kitchenReply = "accepted";
     const k = kitchenById(s, d.match.kitchenId);
     d.handoverCode = d.handoverCode || k.handoverCode || "4729";
-    d.log.push({ at: Date.now(), who: k.name, what: "Kitchen accepted the offer" });
+    d.log.push({ at: Date.now(), atMin: nowMin(s), who: k.name, what: "Kitchen accepted the offer" });
   }, "Kitchen accepted offer");
 }
 
@@ -80,7 +80,7 @@ export function kitchenDecline(id, reason) {
     d.match.kitchenReply = "declined";
     d.match.kitchenDeclineReason = reason;
     d.alert = "kitchen_declined"; // coordinator (C5) re-matches; no penalty for the kitchen
-    d.log.push({ at: Date.now(), who: kitchenById(s, d.match.kitchenId).name, what: "Kitchen declined: " + reason });
+    d.log.push({ at: Date.now(), atMin: nowMin(s), who: kitchenById(s, d.match.kitchenId).name, what: "Kitchen declined: " + reason });
   }, "Kitchen declined offer");
 }
 
@@ -105,7 +105,7 @@ export function confirmReceipt(id, rows) {
     const ex = (k.extrasToday || []).map((x) => ({ ...x }));
     rm.extras.forEach((e) => { const f = ex.find((x) => x.name === e.name); if (f) f.qty += e.qty; else ex.push({ ...e }); });
     k.extrasToday = ex;
-    d.log.push({ at: Date.now(), who: k.name, what: `Receipt check: ${accepted} accepted, ${rejected} rejected` });
+    d.log.push({ at: Date.now(), atMin: nowMin(s), who: k.name, what: `Receipt check: ${accepted} accepted, ${rejected} rejected` });
     result = { accepted, rejected, points: awardIfBoth(s, d) };
   }, "Receipt check");
   return result;
@@ -138,7 +138,7 @@ export function shareFood(id, method) {
     s.shares.push({ id: "SH-" + id.slice(3), donationId: id, kitchenId: k.id, method, from, to, items, sentAt: Date.now(), perHousehold: 3 });
     d.shareMethod = method;
     if (method === "sms") s.smsLog = [{ at: Date.now(), kind: "offer", shareId: "SH-" + id.slice(3) }];
-    d.log.push({ at: Date.now(), who: k.name, what: method === "sms" ? "Shared privately by SMS" : "Serving tonight at the kitchen" });
+    d.log.push({ at: Date.now(), atMin: nowMin(s), who: k.name, what: method === "sms" ? "Shared privately by SMS" : "Serving tonight at the kitchen" });
   }, "Share food");
 }
 

@@ -629,3 +629,5 @@ Sinhala and Tamil are drafts, to be checked by a fluent speaker with the rest of
 | d7.coord_asks | The coordinator asks: {note} | සම්බන්ධීකාරක අසයි: {note} | ஒருங்கிணைப்பாளர் கேட்கிறார்: {note} |
 | story.note | Start at the donor portal, or skip to step 2 to begin with tonight's sample listings. Use Reset demo to start again. | පරිත්‍යාගශීලී ද්වාරයෙන් අරඹන්න, නැත්නම් අද රෑ නියැදි ලැයිස්තු සමඟ පියවර 2ට යන්න. නැවත ඇරඹීමට Reset demo භාවිත කරන්න. | நன்கொடையாளர் பகுதியில் தொடங்குங்கள், அல்லது இன்றிரவு மாதிரிப் பட்டியல்களுடன் படி 2-க்குச் செல்லுங்கள். மீண்டும் தொடங்க Reset demo-ஐப் பயன்படுத்துங்கள். |
 | story.skip | Skip to step 2 (sample listings) | පියවර 2ට යන්න (නියැදි ලැයිස්තු) | படி 2-க்குச் செல் (மாதிரிப் பட்டியல்கள்) |
+| story.demo_time | Demo evening · it is {time} in the story | ඩෙමෝ සවස · කතාවේ වේලාව {time} | டெமோ மாலை · கதையில் நேரம் {time} |
+| d6.demo_time | demo time {time} | ඩෙමෝ වේලාව {time} | டெமோ நேரம் {time} |
