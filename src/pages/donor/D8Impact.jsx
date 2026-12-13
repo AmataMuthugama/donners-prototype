@@ -56,6 +56,14 @@ export default function D8Impact() {
               <span className="row small muted"><Lock size={14} aria-hidden />{t("d8.privacy")}</span>
             </section>
           </>
+        ) : d && d.status !== "cancelled_safe" ? (
+          // Tester D-01, 13 Dec: "the reasons for turning away are not shown". Say what is waiting and where the reasons will appear.
+          <section className="card" aria-label={t("d8.waiting_title")}>
+            <span className="small muted" style={{ fontWeight: 600 }}>{t("d8.waiting_title")}</span>
+            {d.items.map((it) => <span key={it.id}>{it.qty} {foodName(t, it).toLowerCase()}</span>)}
+            <p className="note"><Clock size={18} aria-hidden /><span>{t("d8.waiting_note")}</span></p>
+            <Link className="link-btn row" to="/donor/track">{t("d1.track")} <ChevronRight size={16} aria-hidden /></Link>
+          </section>
         ) : (
           <Note>{t("d8.none")}</Note>
         )}

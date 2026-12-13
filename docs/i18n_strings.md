@@ -631,3 +631,5 @@ Sinhala and Tamil are drafts, to be checked by a fluent speaker with the rest of
 | story.skip | Skip to step 2 (sample listings) | පියවර 2ට යන්න (නියැදි ලැයිස්තු) | படி 2-க்குச் செல் (மாதிரிப் பட்டியல்கள்) |
 | story.demo_time | Demo evening · it is {time} in the story | ඩෙමෝ සවස · කතාවේ වේලාව {time} | டெமோ மாலை · கதையில் நேரம் {time} |
 | d6.demo_time | demo time {time} | ඩෙමෝ වේලාව {time} | டெமோ நேரம் {time} |
+| d8.waiting_title | Waiting for the kitchen's receipt check | කුස්සියේ ලැබීම පරීක්ෂාව බලාපොරොත්තුවෙන් | சமையலகத்தின் பெறுதல் சோதனைக்காகக் காத்திருக்கிறது |
+| d8.waiting_note | When the kitchen checks your food, you will see here how much it accepted and the reason for anything it turned away. | කුස්සිය ඔබේ ආහාර පරීක්ෂා කළ පසු, එය කොපමණ පිළිගත්තාද සහ ප්‍රතික්ෂේප කළ දේට හේතුව මෙහි පෙනේ. | சமையலகம் உங்கள் உணவைச் சரிபார்த்ததும், எவ்வளவு ஏற்றது, நிராகரித்தவற்றுக்கான காரணம் இங்கே தெரியும். |

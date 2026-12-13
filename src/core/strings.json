@@ -613,7 +613,9 @@
   "d7.coord_said": "The coordinator checked it: {note}",
   "d7.coord_asks": "The coordinator asks: {note}",
   "story.demo_time": "Demo evening · it is {time} in the story",
-  "d6.demo_time": "demo time {time}"
+  "d6.demo_time": "demo time {time}",
+  "d8.waiting_title": "Waiting for the kitchen's receipt check",
+  "d8.waiting_note": "When the kitchen checks your food, you will see here how much it accepted and the reason for anything it turned away."
  },
  "si": {
   "common.roles": "භූමිකා",
@@ -1229,7 +1231,9 @@
   "d7.coord_said": "සම්බන්ධීකාරක පරීක්ෂා කළා: {note}",
   "d7.coord_asks": "සම්බන්ධීකාරක අසයි: {note}",
   "story.demo_time": "ඩෙමෝ සවස · කතාවේ වේලාව {time}",
-  "d6.demo_time": "ඩෙමෝ වේලාව {time}"
+  "d6.demo_time": "ඩෙමෝ වේලාව {time}",
+  "d8.waiting_title": "කුස්සියේ ලැබීම පරීක්ෂාව බලාපොරොත්තුවෙන්",
+  "d8.waiting_note": "කුස්සිය ඔබේ ආහාර පරීක්ෂා කළ පසු, එය කොපමණ පිළිගත්තාද සහ ප්‍රතික්ෂේප කළ දේට හේතුව මෙහි පෙනේ."
  },
  "ta": {
   "common.roles": "பாத்திரங்கள்",
@@ -1845,6 +1849,8 @@
   "d7.coord_said": "ஒருங்கிணைப்பாளர் சரிபார்த்தார்: {note}",
   "d7.coord_asks": "ஒருங்கிணைப்பாளர் கேட்கிறார்: {note}",
   "story.demo_time": "டெமோ மாலை · கதையில் நேரம் {time}",
-  "d6.demo_time": "டெமோ நேரம் {time}"
+  "d6.demo_time": "டெமோ நேரம் {time}",
+  "d8.waiting_title": "சமையலகத்தின் பெறுதல் சோதனைக்காகக் காத்திருக்கிறது",
+  "d8.waiting_note": "சமையலகம் உங்கள் உணவைச் சரிபார்த்ததும், எவ்வளவு ஏற்றது, நிராகரித்தவற்றுக்கான காரணம் இங்கே தெரியும்."
  }
 }

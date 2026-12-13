@@ -39,6 +39,9 @@ export function removeItem(i) {
   saveDraft({ ...draft, items: items.length ? items : [newItem(1)], open: 0 });
 }
 export function clearDraft() { saveDraft(null); }
+// Reset demo and the test set-ups also clear a half-finished listing on this phone
+// (tester D-01, 13 Dec: started T1 on "Continue your listing" with an old draft)
+DB.on("reset", () => saveDraft(null));
 
 export function newItem(n) {
   return { id: "IT-" + n, name: "", category: "", qty: 1, unit: "portions", packaging: "", preparedAt: "", holding: "",
@@ -180,7 +183,8 @@ export function trackerSteps(s, d) {
 
 // Impact for D1 / D8: only food the kitchen accepted counts (spec 6.5)
 export function impactOf(d) {
-  if (!d || d.status !== "delivered") return { accepted: 0, rejected: 0, waiting: d && d.match ? d.items.reduce((a, it) => a + it.qty, 0) : 0, rows: [] };
+  const counting = d && !["info_needed", "blocked", "cancelled_safe"].includes(d.status);
+  if (!d || d.status !== "delivered") return { accepted: 0, rejected: 0, waiting: counting ? d.items.reduce((a, it) => a + it.qty, 0) : 0, rows: [] };
   const t = receiptTotals(d);
   const rows = d.items.map((it) => ({ it, r: (d.receipt || []).find((x) => x.itemId === it.id) || { accepted: 0, rejected: 0 } }));
   return { accepted: t.accepted, rejected: t.rejected, waiting: 0, rows };
