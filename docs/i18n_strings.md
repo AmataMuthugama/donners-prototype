@@ -633,3 +633,207 @@ Sinhala and Tamil are drafts, to be checked by a fluent speaker with the rest of
 | d6.demo_time | demo time {time} | ඩෙමෝ වේලාව {time} | டெமோ நேரம் {time} |
 | d8.waiting_title | Waiting for the kitchen's receipt check | කුස්සියේ ලැබීම පරීක්ෂාව බලාපොරොත්තුවෙන් | சமையலகத்தின் பெறுதல் சோதனைக்காகக் காத்திருக்கிறது |
 | d8.waiting_note | When the kitchen checks your food, you will see here how much it accepted and the reason for anything it turned away. | කුස්සිය ඔබේ ආහාර පරීක්ෂා කළ පසු, එය කොපමණ පිළිගත්තාද සහ ප්‍රතික්ෂේප කළ දේට හේතුව මෙහි පෙනේ. | சமையலகம் உங்கள் உணவைச் சரிபார்த்ததும், எவ்வளவு ஏற்றது, நிராகரித்தவற்றுக்கான காரணம் இங்கே தெரியும். |
+
+## Volunteer V1–V8 and G1 (Member 03's screens, translated by Member 02 on 13 Dec)
+
+| Key | English | සිංහල (draft) | தமிழ் (draft) |
+|---|---|---|---|
+| v.role | Volunteer | ස්වේච්ඡා සේවක | தன்னார்வலர் |
+| v.safe_by | Safe by {time} | {time} දක්වා ආරක්ෂිතයි | {time} வரை பாதுகாப்பானது |
+| v.nav_missions | Missions | මෙහෙයුම් | பணிகள் |
+| v.nav_availability | Availability | ලබා ගත හැකි වේලාව | கிடைக்கும் நேரம் |
+| v.nav_profile | Profile | පැතිකඩ | சுயவிவரம் |
+| v.phone_of | Demo · phone of | ඩෙමෝ · දුරකථනය | டெமோ · தொலைபேசி |
+| v.continue_as | Continue on {name}'s phone (demo) | {name}ගේ දුරකථනයෙන් ඉදිරියට (ඩෙමෝ) | {name}-இன் தொலைபேசியில் தொடர்க (டெமோ) |
+| v.veh_bike | Bike | බයිසිකලය | சைக்கிள் |
+| v.veh_car | Car | කාරය | கார் |
+| v.veh_walk | Walk | පයින් | நடை |
+| v.veh_bus | Bus | බස් | பேருந்து |
+| v.by | by {vehicle} | {vehicle} මගින් | {vehicle} மூலம் |
+| v.min_by | {n} min by {vehicle} | {vehicle} මගින් විනාඩි {n} | {vehicle} மூலம் {n} நிமி |
+| v.saved_offline | Saved on this phone. It will send when you are back online. | මෙම දුරකථනයේ සුරැකුණා. නැවත සම්බන්ධ වූ විට යවනු ලැබේ. | இந்தத் தொலைபேசியில் சேமிக்கப்பட்டது. மீண்டும் இணைந்ததும் அனுப்பப்படும். |
+| v.hot | Hot food | උණුසුම් ආහාර | சூடான உணவு |
+| v.from | From | සිට | இருந்து |
+| v.to | To | දක්වා | வரை |
+| v.pickup | Pickup | ලබාගැනීම | எடுத்தல் |
+| v.items_n | {n} items | අයිතම {n} | {n} பொருட்கள் |
+| v.about_kg | about {kg} kg | කි.ග්‍රෑ. {kg} පමණ | சுமார் {kg} கிலோ |
+| v.min_n | {n} min | විනාඩි {n} | {n} நிமி |
+| v.cant_now | You can't take this right now | ඔබට මෙය දැන් ගත නොහැක | இதை இப்போது நீங்கள் எடுக்க முடியாது |
+| v.change_avail | Change availability | ලබා ගත හැකි වේලාව වෙනස් කරන්න | கிடைக்கும் நேரத்தை மாற்று |
+| v.back | Back to missions | මෙහෙයුම් වෙත ආපසු | பணிகளுக்குத் திரும்பு |
+| v.sample | Sample data · simulated AI (rules + sample data) | නියැදි දත්ත · අනුකරණය කළ AI (නීති + නියැදි දත්ත) | மாதிரித் தரவு · உருவகப்படுத்திய AI (விதிகள் + மாதிரித் தரவு) |
+| v.sim | Simulated AI: rules + sample data | අනුකරණය කළ AI: නීති + නියැදි දත්ත | உருவகப்படுத்திய AI: விதிகள் + மாதிரித் தரவு |
+| v.less | Less | අඩු කරන්න | குறை |
+| v.more | More | වැඩි කරන්න | கூட்டு |
+| v.bag_yes | insulated bag | තාප පරිවාරක බෑගය ඇත | வெப்பக் காப்புப் பை உள்ளது |
+| v.bag_no | no insulated bag | තාප පරිවාරක බෑගයක් නැත | வெப்பக் காப்புப் பை இல்லை |
+| v.why_close | You can't reach the pickup before it closes at {time} | {time}ට වැසීමට පෙර ඔබට ලබාගන්නා තැනට යා නොහැක | {time}-க்கு மூடும் முன் நீங்கள் எடுக்கும் இடத்தை அடைய முடியாது |
+| v.why_free | It ends after you are free: you'd reach the kitchen at {arrive}, you're free until {free} | ඔබ නිදහස් කාලයෙන් පසු අවසන් වේ: ඔබ {arrive}ට කුස්සියට ළඟා වේ, ඔබ නිදහස් {free} දක්වා පමණි | நீங்கள் இலவசமாக இருக்கும் நேரத்திற்குப் பின் முடியும்: {arrive}-க்கு சமையலகத்தை அடைவீர்கள், {free} வரை மட்டுமே இலவசம் |
+| v.why_heavy | Too heavy: the load is about {kg} kg and you can carry {cap} kg | බර වැඩියි: භාරය කි.ග්‍රෑ. {kg} පමණ, ඔබට ගෙන යා හැක්කේ කි.ග්‍රෑ. {cap} | அதிக எடை: சுமை சுமார் {kg} கிலோ, நீங்கள் {cap} கிலோ மட்டுமே சுமக்கலாம் |
+| v.why_car | Needs a car: the load is about {kg} kg and you can carry {cap} kg | කාරයක් අවශ්‍යයි: භාරය කි.ග්‍රෑ. {kg} පමණ, ඔබට ගෙන යා හැක්කේ කි.ග්‍රෑ. {cap} | கார் தேவை: சுமை சுமார் {kg} கிலோ, நீங்கள் {cap} கிலோ மட்டுமே சுமக்கலாம் |
+| v.why_bag | Needs an insulated bag to keep the hot food hot | උණුසුම් ආහාර උණුසුම්ව තබා ගැනීමට තාප පරිවාරක බෑගයක් අවශ්‍යයි | சூடான உணவைச் சூடாக வைக்க வெப்பக் காப்புப் பை தேவை |
+| v.why_safe | You can't reach the kitchen 15 minutes before the safe-by time ({time}) | ආරක්ෂිත කාලයට ({time}) විනාඩි 15කට පෙර ඔබට කුස්සියට යා නොහැක | பாதுகாப்பு நேரத்திற்கு ({time}) 15 நிமிடம் முன் சமையலகத்தை அடைய முடியாது |
+| v.points_rule | +10 when you and the kitchen both confirm the handover. Same for every mission, up to 50 a day. | ඔබ සහ කුස්සිය දෙදෙනාම භාරදීම තහවුරු කළ විට +10. සෑම මෙහෙයුමකටම එකමයි, දිනකට 50 දක්වා. | நீங்களும் சமையலகமும் ஒப்படைப்பை உறுதிப்படுத்தும்போது +10. ஒவ்வொரு பணிக்கும் ஒரே அளவு, நாளுக்கு 50 வரை. |
+| v.badge_first_handover | First handover | පළමු භාරදීම | முதல் ஒப்படைப்பு |
+| v.badge_first_handover_rule | 1 handover the kitchen confirmed | කුස්සිය තහවුරු කළ භාරදීම් 1 | சமையலகம் உறுதிப்படுத்திய 1 ஒப்படைப்பு |
+| v.badge_ten_handovers | 10 verified handovers | තහවුරු කළ භාරදීම් 10 | உறுதிப்படுத்திய 10 ஒப்படைப்புகள் |
+| v.badge_ten_handovers_rule | 10 handovers the kitchen confirmed | කුස්සිය තහවුරු කළ භාරදීම් 10 | சமையலகம் உறுதிப்படுத்திய 10 ஒப்படைப்புகள் |
+| v.badge_safe_handling | Safe-handling basics | ආරක්ෂිතව හැසිරවීමේ මූලික කරුණු | பாதுகாப்பாகக் கையாளும் அடிப்படைகள் |
+| v.badge_safe_handling_rule | Short training, not a certificate | කෙටි පුහුණුවක්, සහතිකයක් නොවේ | குறுகிய பயிற்சி, சான்றிதழ் அல்ல |
+| v.badge_crew_founder | Crew founder | කණ්ඩායම ආරම්භකයා | குழு நிறுவுநர் |
+| v.badge_crew_founder_rule | Start a crew in your area | ඔබේ ප්‍රදේශයේ කණ්ඩායමක් අරඹන්න | உங்கள் பகுதியில் ஒரு குழுவைத் தொடங்குங்கள் |
+| v1.title | When can you help? | ඔබට උදව් කළ හැක්කේ කවදාද? | நீங்கள் எப்போது உதவலாம்? |
+| v1.sub | We only show missions that fit you. Change this any time. | ඔබට ගැළපෙන මෙහෙයුම් පමණක් පෙන්වමු. ඕනෑම වේලාවක වෙනස් කරන්න. | உங்களுக்குப் பொருந்தும் பணிகளை மட்டுமே காட்டுவோம். எப்போது வேண்டுமானாலும் மாற்றலாம். |
+| v1.free | Free until | නිදහස් වේලාව දක්වා | இலவசமாக இருக்கும் நேரம் வரை |
+| v1.today | {time} today | අද {time} | இன்று {time} |
+| v1.travel | How will you travel? | ඔබ ගමන් කරන්නේ කෙසේද? | எப்படிப் பயணம் செய்வீர்கள்? |
+| v1.carry | I can carry (kg) | මට ගෙන යා හැකි බර (කි.ග්‍රෑ.) | நான் சுமக்கக்கூடியது (கிலோ) |
+| v1.guess | A guess is fine | අනුමානයක් ප්‍රමාණවත් | ஒரு மதிப்பீடு போதும் |
+| v1.bag | I have an insulated bag | මට තාප පරිවාරක බෑගයක් ඇත | என்னிடம் வெப்பக் காப்புப் பை உள்ளது |
+| v1.bag_help | Needed for hot cooked food. | උණුසුම් පිසූ ආහාර සඳහා අවශ්‍යයි. | சூடான சமைத்த உணவுக்குத் தேவை. |
+| v1.area | Area | ප්‍රදේශය | பகுதி |
+| v1.save | Save and see missions | සුරකින්න, මෙහෙයුම් බලන්න | சேமித்து பணிகளைப் பார் |
+| v1.saved | Availability saved | ලබා ගත හැකි වේලාව සුරැකුණා | கிடைக்கும் நேரம் சேமிக்கப்பட்டது |
+| v2.title | Missions for you, {name} | {name}, ඔබට මෙහෙයුම් | {name}, உங்களுக்கான பணிகள் |
+| v2.sub | Matched to: free until {time} · {vehicle} · up to {kg} kg · {bag} | ගැළපුවේ: {time} දක්වා නිදහස් · {vehicle} · කි.ග්‍රෑ. {kg} දක්වා · {bag} | பொருத்தியது: {time} வரை இலவசம் · {vehicle} · {kg} கிலோ வரை · {bag} |
+| v2.pickup_from | pickup from | ලබාගැනීම ආරම්භය | எடுக்கத் தொடக்கம் |
+| v2.offered | Offered to you · reply within {time} | ඔබට පිරිනමා ඇත · {time} ඇතුළත පිළිතුරු දෙන්න | உங்களுக்கு வழங்கப்பட்டது · {time}-க்குள் பதிலளியுங்கள் |
+| v2.view | View mission | මෙහෙයුම බලන්න | பணியைப் பார் |
+| v2.aria_offer | Offer: {title} | යෝජනාව: {title} | வழங்கல்: {title} |
+| v2.aria_open | Open mission: {title} | විවෘත මෙහෙයුම: {title} | திறந்த பணி: {title} |
+| v2.aria_nofit | Doesn't fit you: {title} | ඔබට නොගැළපේ: {title} | உங்களுக்குப் பொருந்தாது: {title} |
+| v2.note_delivered | Hope Kitchen's mission was delivered tonight. | Hope Kitchen මෙහෙයුම අද රෑ භාර දුන්නා. | Hope Kitchen பணி இன்றிரவு ஒப்படைக்கப்பட்டது. |
+| v2.note_noone | Nobody accepted Hope Kitchen's mission; the coordinator was alerted. | Hope Kitchen මෙහෙයුම කිසිවෙක් පිළිගත්තේ නැත; සම්බන්ධීකාරකට දැනුම් දුන්නා. | Hope Kitchen பணியை யாரும் ஏற்கவில்லை; ஒருங்கிணைப்பாளருக்குத் தெரிவிக்கப்பட்டது. |
+| v2.note_waiting | Hope Kitchen's mission is waiting for the coordinator's check. | Hope Kitchen මෙහෙයුම සම්බන්ධීකාරකගේ පරීක්ෂාව එනතුරු රැඳී ඇත. | Hope Kitchen பணி ஒருங்கிணைப்பாளரின் சோதனைக்குக் காத்திருக்கிறது. |
+| v2.note_idle | Hope Kitchen's mission is not with a volunteer right now. | Hope Kitchen මෙහෙයුම දැනට කිසිදු ස්වේච්ඡා සේවකයෙකු සතු නැත. | Hope Kitchen பணி இப்போது எந்தத் தன்னார்வலரிடமும் இல்லை. |
+| v2.restart | Offer it to Sachini again (restarts the demo) | නැවත සචිනිට පිරිනමන්න (ඩෙමෝව නැවත අරඹයි) | மீண்டும் சச்சினிக்கு வழங்கு (டெமோ மீண்டும் தொடங்கும்) |
+| v2.restart_toast | Hope Kitchen's mission is offered to Sachini again | Hope Kitchen මෙහෙයුම නැවත සචිනිට පිරිනමා ඇත | Hope Kitchen பணி மீண்டும் சச்சினிக்கு வழங்கப்பட்டது |
+| v2.accepted_go | Accepted · go to pickup | පිළිගත්තා · ලබාගැනීමට යන්න | ஏற்கப்பட்டது · எடுக்கச் செல்லுங்கள் |
+| v2.picked_go | Picked up · go to the kitchen | රැගෙන ගියා · කුස්සියට යන්න | எடுக்கப்பட்டது · சமையலகத்திற்குச் செல்லுங்கள் |
+| v2.go_pickup | Go to pickup checklist | ලබාගැනීමේ ලැයිස්තුවට යන්න | எடுக்கும் சரிபார்ப்புப் பட்டியலுக்குச் செல் |
+| v2.go_handover | Go to handover | භාරදීමට යන්න | ஒப்படைப்புக்குச் செல் |
+| v2.open | Open missions you can take ({n}) | ඔබට ගත හැකි විවෘත මෙහෙයුම් ({n}) | நீங்கள் எடுக்கக்கூடிய திறந்த பணிகள் ({n}) |
+| v2.nofit | Don't fit you right now ({n}) | දැනට ඔබට නොගැළපේ ({n}) | இப்போது உங்களுக்குப் பொருந்தாதவை ({n}) |
+| v2.nofit_help | Change your availability and these may move up to the missions you can take. | ඔබේ වේලාව වෙනස් කළොත් මේවා ඔබට ගත හැකි මෙහෙයුම් අතරට එන්න පුළුවන්. | உங்கள் நேரத்தை மாற்றினால் இவை நீங்கள் எடுக்கக்கூடிய பணிகளில் சேரலாம். |
+| v2.none | No missions right now | දැනට මෙහෙයුම් නැත | இப்போது பணிகள் இல்லை |
+| v2.none_help | Missions show here when a donor lists food near you. | ඔබ ළඟ පරිත්‍යාගශීලියෙක් ආහාර ලැයිස්තුගත කළ විට මෙහෙයුම් මෙහි පෙන්වයි. | உங்களுக்கு அருகில் ஒரு நன்கொடையாளர் உணவைப் பட்டியலிடும்போது பணிகள் இங்கே தோன்றும். |
+| v3.taken | Mission taken. The pickup address is now shown. | මෙහෙයුම ගත්තා. ලබාගන්නා ලිපිනය දැන් පෙන්වයි. | பணி எடுக்கப்பட்டது. எடுக்கும் முகவரி இப்போது காட்டப்படுகிறது. |
+| v3.taken_other | Someone else took this mission first. | මෙම මෙහෙයුම වෙනත් අයෙක් මුලින් ගත්තා. | இந்தப் பணியை வேறொருவர் முதலில் எடுத்தார். |
+| v3.r_free | free until {time} | {time} දක්වා නිදහස් | {time} வரை இலவசம் |
+| v3.r_bag | have an insulated bag | තාප පරිවාරක බෑගයක් ඇත | வெப்பக் காப்புப் பை உள்ளது |
+| v3.r_near | are about {n} min from the pickup | ලබාගන්නා තැනට විනාඩි {n} පමණ දුරින් | எடுக்கும் இடத்திலிருந்து சுமார் {n} நிமி தொலைவில் |
+| v3.you_are | You are {list}. | ඔබ {list}. | நீங்கள் {list}. |
+| v3.hot_sub | Hot cooked food · keep it hot | උණුසුම් පිසූ ආහාර · උණුසුම්ව තබන්න | சூடான சமைத்த உணவு · சூடாக வைத்திருங்கள் |
+| v3.where | Where | කොහේද | எங்கே |
+| v3.address_after | Exact address shown after you accept | පිළිගත් පසු නිවැරදි ලිපිනය පෙන්වයි | ஏற்ற பிறகு சரியான முகவரி காட்டப்படும் |
+| v3.what | When and what | කවදා සහ මොනවාද | எப்போது, என்ன |
+| v3.hot_tag | · hot | · උණුසුම් | · சூடு |
+| v3.allergens | Allergens (as declared) | ආසාත්මිකතා (ප්‍රකාශ කළ පරිදි) | ஒவ்வாமைப் பொருட்கள் (அறிவித்தபடி) |
+| v3.keep_hot | Keep the hot food in the insulated bag. Do not open the boxes. | උණුසුම් ආහාර තාප පරිවාරක බෑගයේ තබන්න. පෙට්ටි විවෘත නොකරන්න. | சூடான உணவை வெப்பக் காப்புப் பையில் வையுங்கள். பெட்டிகளைத் திறக்க வேண்டாம். |
+| v3.why | Why you | ඇයි ඔබ | ஏன் நீங்கள் |
+| v3.reply | Reply to the offer | යෝජනාවට පිළිතුරු දෙන්න | வழங்கலுக்குப் பதிலளி |
+| v3.go_pickup | Go to pickup | ලබාගැනීමට යන්න | எடுக்கச் செல் |
+| v3.take | Take this mission | මෙම මෙහෙයුම ගන්න | இந்தப் பணியை எடு |
+| v3.not_avail | This mission is not available to you right now. | මෙම මෙහෙයුම දැනට ඔබට ලබා ගත නොහැක. | இந்தப் பணி இப்போது உங்களுக்குக் கிடைக்கவில்லை. |
+| v3.notfound | This mission is not available. | මෙම මෙහෙයුම ලබා ගත නොහැක. | இந்தப் பணி கிடைக்கவில்லை. |
+| v4.r_now | Not available now | දැන් නිදහස් නැත | இப்போது முடியாது |
+| v4.r_far | Too far for me | මට ඉතා දුරයි | எனக்கு மிகத் தொலைவு |
+| v4.r_load | Can't carry this load | මෙම භාරය ගෙන යා නොහැක | இந்தச் சுமையைச் சுமக்க முடியாது |
+| v4.timeout | Time ran out. The mission went to the next volunteer. No penalty. | කාලය අවසන්. මෙහෙයුම ඊළඟ ස්වේච්ඡා සේවකයාට ගියා. දඩුවමක් නැත. | நேரம் முடிந்தது. பணி அடுத்த தன்னார்வலருக்குச் சென்றது. அபராதம் இல்லை. |
+| v4.accepted | Mission accepted. The pickup address is now shown. | මෙහෙයුම පිළිගත්තා. ලබාගන්නා ලිපිනය දැන් පෙන්වයි. | பணி ஏற்கப்பட்டது. எடுக்கும் முகவரி இப்போது காட்டப்படுகிறது. |
+| v4.passed | Offer passed to the next volunteer. No penalty. | යෝජනාව ඊළඟ ස්වේච්ඡා සේවකයාට දුන්නා. දඩුවමක් නැත. | வழங்கல் அடுத்த தன்னார்வலருக்கு அனுப்பப்பட்டது. அபராதம் இல்லை. |
+| v4.not_you | This mission was not offered to you. | මෙම මෙහෙයුම ඔබට පිරිනමා නැත. | இந்தப் பணி உங்களுக்கு வழங்கப்படவில்லை. |
+| v4.you_accepted | You accepted this mission. | ඔබ මෙම මෙහෙයුම පිළිගත්තා. | நீங்கள் இந்தப் பணியை ஏற்றீர்கள். |
+| v4.moved | This offer went to the next volunteer. No penalty: your points and streak stay the same. | මෙම යෝජනාව ඊළඟ ස්වේච්ඡා සේවකයාට ගියා. දඩුවමක් නැත: ඔබේ ලකුණු සහ අඛණ්ඩතාව එලෙසම පවතී. | இந்த வழங்கல் அடுத்த தன்னார்வலருக்குச் சென்றது. அபராதம் இல்லை: உங்கள் புள்ளிகளும் தொடர்ச்சியும் மாறாது. |
+| v4.title_short | Mission offer | මෙහෙයුම් යෝජනාව | பணி வழங்கல் |
+| v4.title | New mission offer | නව මෙහෙයුම් යෝජනාවක් | புதிய பணி வழங்கல் |
+| v4.sub | {title} · {n} items | {title} · අයිතම {n} | {title} · {n} பொருட்கள் |
+| v4.hot_suffix | , hot food | , උණුසුම් ආහාර | , சூடான உணவு |
+| v4.reply_within | Reply within {time} · then we ask the next volunteer | {time} ඇතුළත පිළිතුරු දෙන්න · ඉන්පසු ඊළඟ කෙනාගෙන් අසමු | {time}-க்குள் பதிலளியுங்கள் · பின்னர் அடுத்தவரிடம் கேட்போம் |
+| v4.details | See all details | සියලු විස්තර බලන්න | எல்லா விவரங்களையும் பார் |
+| v4.why | Can't take it? Tell us why (optional) | ගත නොහැකිද? හේතුව කියන්න (අවශ්‍ය නම්) | எடுக்க முடியவில்லையா? காரணம் சொல்லுங்கள் (விருப்பம்) |
+| v4.no_penalty | No penalty for saying no. Your points and streak stay the same. | එපා කීමට දඩුවමක් නැත. ඔබේ ලකුණු සහ අඛණ්ඩතාව එලෙසම පවතී. | மறுப்பதற்கு அபராதம் இல்லை. உங்கள் புள்ளிகளும் தொடர்ச்சியும் மாறாது. |
+| v4.reason_picked | You picked a reason for saying no, so you can only decline. | ඔබ එපා කීමට හේතුවක් තෝරා ඇති නිසා ප්‍රතික්ෂේප කිරීමට පමණක් හැක. | மறுப்பதற்கான காரணத்தைத் தேர்ந்ததால் நீங்கள் மறுக்க மட்டுமே முடியும். |
+| v4.clear | Changed your mind? Clear the reason | අදහස වෙනස් වුණාද? හේතුව ඉවත් කරන්න | மனம் மாறியதா? காரணத்தை நீக்குங்கள் |
+| v4.clear_first | Clear the reason first to accept | පිළිගැනීමට පළමුව හේතුව ඉවත් කරන්න | ஏற்க முதலில் காரணத்தை நீக்குங்கள் |
+| v4.decline | Decline | ප්‍රතික්ෂේප කරන්න | மறு |
+| v4.accept | Accept | පිළිගන්න | ஏற்றுக்கொள் |
+| v5.counted | {n} {food} counted | {food} {n} ගණන් කළා | {n} {food} எண்ணப்பட்டது |
+| v5.hot60 | Hot food is 60 °C or more | උණුසුම් ආහාර 60 °C හෝ ඊට වැඩියි | சூடான உணவு 60 °C அல்லது அதற்கு மேல் |
+| v5.bag_closed | In the insulated bag, lids closed | තාප පරිවාරක බෑගයේ, පියන් වසා | வெப்பக் காப்புப் பையில், மூடிகள் மூடப்பட்டு |
+| v5.packed | Packed, nothing torn or leaking | ඇසුරුම් කළා, ඉරීම් හෝ කාන්දු නැත | பொதி செய்யப்பட்டது, கிழிவோ கசிவோ இல்லை |
+| v5.title | Pickup | ලබාගැනීම | எடுத்தல் |
+| v5.after_accept | The exact pickup address shows here only after you accept a mission. | නිවැරදි ලිපිනය පෙන්වන්නේ ඔබ මෙහෙයුමක් පිළිගත් පසු පමණි. | நீங்கள் ஒரு பணியை ஏற்ற பிறகே சரியான முகவரி இங்கே காட்டப்படும். |
+| v5.picked | Picked up. Head to the kitchen. | රැගෙන ගියා. කුස්සියට යන්න. | எடுக்கப்பட்டது. சமையலகத்திற்குச் செல்லுங்கள். |
+| v5.at | Pickup at {donor} | {donor} වෙතින් ලබාගැනීම | {donor}-இல் எடுத்தல் |
+| v5.done | Picked up | රැගෙන ගියා | எடுக்கப்பட்டது |
+| v5.on_way | Accepted · on your way | පිළිගත්තා · ඔබ එමින් | ஏற்கப்பட்டது · வழியில் |
+| v5.call | phone call | දුරකථන ඇමතුම | தொலைபேசி அழைப்பு |
+| v5.window | window {from} – {to} | කාලය {from} – {to} | நேரம் {from} – {to} |
+| v5.before | Before you leave | පිටත් වීමට පෙර | புறப்படும் முன் |
+| v5.all | All checked. | සියල්ල පරීක්ෂා කළා. | எல்லாம் சரிபார்க்கப்பட்டது. |
+| v5.tick_all | Tick all {n} to continue. | ඉදිරියට යාමට {n}ම සලකුණු කරන්න. | தொடர எல்லா {n}-ஐயும் குறியுங்கள். |
+| v5.go | Picked up, go to the kitchen | රැගෙන ගියා, කුස්සියට යන්න | எடுத்தேன், சமையலகத்திற்குச் செல் |
+| v6.title | Handover | භාරදීම | ஒப்படைப்பு |
+| v6.finish_first | Finish the pickup checklist first. | පළමුව ලබාගැනීමේ ලැයිස්තුව අවසන් කරන්න. | முதலில் எடுக்கும் சரிபார்ப்புப் பட்டியலை முடியுங்கள். |
+| v6.at | Hand over at {kitchen} | {kitchen} හි භාර දෙන්න | {kitchen}-இல் ஒப்படையுங்கள் |
+| v6.confirmed | Handover confirmed by the kitchen | කුස්සිය භාරදීම තහවුරු කළා | சமையலகம் ஒப்படைப்பை உறுதிப்படுத்தியது |
+| v6.wait_receipt | Waiting for the kitchen's receipt check | කුස්සියේ ලැබීම පරීක්ෂාව එනතුරු | சமையலகத்தின் பெறுதல் சோதனைக்குக் காத்திருக்கிறது |
+| v6.wait_accept | Waiting for the kitchen to accept the offer | කුස්සිය යෝජනාව පිළිගන්නා තුරු | சமையலகம் வழங்கலை ஏற்கக் காத்திருக்கிறது |
+| v6.ask | Ask the kitchen for the 4-digit handover code | කුස්සියෙන් ඉලක්කම් 4ක භාරදීමේ කේතය ඉල්ලන්න | சமையலகத்திடம் 4 இலக்க ஒப்படைப்புக் குறியீட்டைக் கேளுங்கள் |
+| v6.code | Handover code | භාරදීමේ කේතය | ஒப்படைப்புக் குறியீடு |
+| v6.wrong | Wrong code. Ask the kitchen to read it again. | වැරදි කේතයකි. කුස්සියට නැවත කියවන්න කියන්න. | தவறான குறியீடு. சமையலகத்திடம் மீண்டும் படிக்கச் சொல்லுங்கள். |
+| v6.shown | Shown on the kitchen's screen | කුස්සියේ තිරයේ පෙන්වයි | சமையலகத் திரையில் காட்டப்படும் |
+| v6.confirm | Confirm handover | භාරදීම තහවුරු කරන්න | ஒப்படைப்பை உறுதிப்படுத்து |
+| v6.your_done | You confirmed. Now the kitchen's turn. | ඔබ තහවුරු කළා. දැන් කුස්සියේ වාරයයි. | நீங்கள் உறுதிப்படுத்தினீர்கள். இப்போது சமையலகத்தின் முறை. |
+| v6.kitchen_does | What the kitchen still does | කුස්සිය තව කළ යුතු දේ | சமையலகம் இன்னும் செய்ய வேண்டியவை |
+| v6.k_accepts | {kitchen} accepts the offer | {kitchen} යෝජනාව පිළිගනී | {kitchen} வழங்கலை ஏற்கிறது |
+| v6.counts | Kitchen counts the food (receipt check) | කුස්සිය ආහාර ගණන් කරයි (ලැබීම පරීක්ෂාව) | சமையலகம் உணவை எண்ணுகிறது (பெறுதல் சோதனை) |
+| v6.done | Done | අවසන් | முடிந்தது |
+| v6.waiting | Waiting | රැඳී ඇත | காத்திருக்கிறது |
+| v6.next | Next | ඊළඟ | அடுத்து |
+| v6.auto | This page updates by itself when the kitchen finishes, even in another tab. | කුස්සිය අවසන් කළ විට මෙම පිටුව ඉබේම යාවත්කාලීන වේ, වෙනත් ටැබයක වුවද. | சமையலகம் முடித்ததும் இந்தப் பக்கம் தானாகப் புதுப்பிக்கப்படும், வேறு தாவலிலும் கூட. |
+| v6.open_receipt | Open the kitchen's receipt check (demo) | කුස්සියේ ලැබීම පරීක්ෂාව විවෘත කරන්න (ඩෙමෝ) | சமையலகத்தின் பெறுதல் சோதனையைத் திற (டெமோ) |
+| v6.open_offer | Open the kitchen's offer (demo) | කුස්සියේ යෝජනාව විවෘත කරන්න (ඩෙමෝ) | சமையலகத்தின் வழங்கலைத் திற (டெமோ) |
+| v6.only_hope | In this prototype only Hope Kitchen has a kitchen portal, so {kitchen}'s confirmation is not shown. Points come when they confirm. | මෙම මූලාකෘතියේ කුස්සි ද්වාරයක් ඇත්තේ Hope Kitchen ට පමණි, එබැවින් {kitchen} තහවුරු කිරීම පෙන්වන්නේ නැත. ඔවුන් තහවුරු කළ විට ලකුණු ලැබේ. | இந்த முன்மாதிரியில் Hope Kitchen-க்கு மட்டுமே சமையலகப் பகுதி உள்ளது, எனவே {kitchen} உறுதிப்படுத்தல் காட்டப்படாது. அவர்கள் உறுதிப்படுத்தியதும் புள்ளிகள் வரும். |
+| v6.receipt_aria | Kitchen receipt check | කුස්සියේ ලැබීම පරීක්ෂාව | சமையலகப் பெறுதல் சோதனை |
+| v6.checked | Kitchen checked the food | කුස්සිය ආහාර පරීක්ෂා කළා | சமையலகம் உணவைச் சரிபார்த்தது |
+| v6.n_of | {a} / {n} accepted | {n}න් {a}ක් පිළිගත්තා | {n}-இல் {a} ஏற்கப்பட்டது |
+| v6.rejected | {n} {food} rejected: {reason}. Not counted. | {food} {n}ක් ප්‍රතික්ෂේප කළා: {reason}. ගණන් නොකෙරේ. | {n} {food} நிராகரிக்கப்பட்டது: {reason}. எண்ணப்படாது. |
+| v6.plus10 | +10 points added | ලකුණු +10ක් එක් කළා | +10 புள்ளிகள் சேர்க்கப்பட்டன |
+| v6.nopoints | No points this time | මෙවර ලකුණු නැත | இம்முறை புள்ளிகள் இல்லை |
+| v6.because | Because you and the kitchen both confirmed the handover. {n} items now count for the community mission. | ඔබ සහ කුස්සිය දෙදෙනාම භාරදීම තහවුරු කළ නිසා. දැන් අයිතම {n}ක් ප්‍රජා මෙහෙයුමට ගණන් වේ. | நீங்களும் சமையலகமும் ஒப்படைப்பை உறுதிப்படுத்தியதால். இப்போது {n} பொருட்கள் சமூக இலக்கில் எண்ணப்படுகின்றன. |
+| v6.cap | You reached today's cap of 50. Thank you! | ඔබ අද සීමාව 50 කරා ළඟා වුණා. ස්තුතියි! | இன்றைய வரம்பு 50-ஐ அடைந்தீர்கள். நன்றி! |
+| v7.sub_crew | {crew} crew · sample data | {crew} කණ්ඩායම · නියැදි දත්ත | {crew} குழு · மாதிரித் தரவு |
+| v7.sample | sample data | නියැදි දත්ත | மாதிரித் தரவு |
+| v7.points | points | ලකුණු | புள்ளிகள் |
+| v7.wks | {n} wks | සති {n} | {n} வாரங்கள் |
+| v7.slots | slots kept | රැකි වේලාවන් | கடைப்பிடித்த நேரங்கள் |
+| v7.handovers | handovers | භාරදීම් | ஒப்படைப்புகள் |
+| v7.rule_extra | Today: {n} / 50. Streak = weeks with every slot kept; giving a slot back 3+ hours early does not break it. | අද: {n} / 50. අඛණ්ඩතාව = සෑම වේලාවක්ම රැකි සති; පැය 3කට පෙර වේලාවක් ආපසු දීම එය බිඳ නොදමයි. | இன்று: {n} / 50. தொடர்ச்சி = ஒவ்வொரு நேரத்தையும் கடைப்பிடித்த வாரங்கள்; 3+ மணி நேரம் முன்பே நேரத்தைத் திருப்பித் தருவது அதை உடைக்காது. |
+| v7.badges | Badges | ලාංඡන | பதக்கங்கள் |
+| v7.earned | Earned | ලැබුණා | பெற்றது |
+| v7.crew_slots | Crew: slots kept this month | කණ්ඩායම: මේ මාසයේ රැකි වේලාවන් | குழு: இந்த மாதம் கடைப்பிடித்த நேரங்கள் |
+| v7.never_speed | Counts slots kept, never speed or distance. | ගණන් කරන්නේ රැකි වේලාවන්, කිසිවිටෙක වේගය හෝ දුර නොවේ. | கடைப்பிடித்த நேரங்களை மட்டுமே எண்ணும், வேகம் அல்லது தூரம் அல்ல. |
+| v7.leaderboard | Crew leaderboard | කණ්ඩායම් ලකුණු පුවරුව | குழு தரவரிசை |
+| v8.sub | Teams only. Ranked by % of slots kept this month, never by speed, distance or amount. | කණ්ඩායම් පමණි. මේ මාසයේ රැකි වේලාවන්ගේ % අනුව, කිසිවිටෙක වේගය, දුර හෝ ප්‍රමාණය අනුව නොවේ. | குழுக்கள் மட்டும். இந்த மாதம் கடைப்பிடித்த நேரங்களின் % அடிப்படையில், வேகம், தூரம் அல்லது அளவு அல்ல. |
+| v8.show | Show {crew} here | {crew} මෙහි පෙන්වන්න | {crew}-ஐ இங்கே காட்டு |
+| v8.optin | Opt-in. Your crew decides together. | කැමැත්තෙන් පමණි. ඔබේ කණ්ඩායම එකට තීරණය කරයි. | விருப்பத்தின் பேரில். உங்கள் குழு ஒன்றாக முடிவு செய்யும். |
+| v8.yours | Your crew | ඔබේ කණ්ඩායම | உங்கள் குழு |
+| v8.not_shown | Your crew is not shown. Tick the box above to join. | ඔබේ කණ්ඩායම පෙන්වන්නේ නැත. එක් වීමට ඉහත කොටුව සලකුණු කරන්න. | உங்கள் குழு காட்டப்படவில்லை. சேர மேலே உள்ள பெட்டியைக் குறியுங்கள். |
+| v8.note | Crews that have not opted in are not shown. Sample data. | කැමැත්ත නොදුන් කණ්ඩායම් පෙන්වන්නේ නැත. නියැදි දත්ත. | விருப்பம் தெரிவிக்காத குழுக்கள் காட்டப்படாது. மாதிரித் தரவு. |
+| g1.title | Community missions | ප්‍රජා මෙහෙයුම් | சமூக இலக்குகள் |
+| g1.mission | {target} confirmed food items in {area} this month | මේ මාසයේ {area} හි තහවුරු කළ ආහාර අයිතම {target} | இந்த மாதம் {area}-இல் உறுதிப்படுத்திய {target} உணவுப் பொருட்கள் |
+| g1.progress | {n} / {target} food items confirmed | ආහාර අයිතම {target}න් {n}ක් තහවුරුයි | {target}-இல் {n} உணவுப் பொருட்கள் உறுதி |
+| g1.counts | Counts only food the kitchen accepted at the receipt check. | ගණන් කරන්නේ ලැබීම පරීක්ෂාවේදී කුස්සිය පිළිගත් ආහාර පමණි. | பெறுதல் சோதனையில் சமையலகம் ஏற்ற உணவை மட்டுமே எண்ணும். |
+| g1.milestones | Milestones | සන්ධිස්ථාන | மைல்கற்கள் |
+| g1.ms | {n} items | අයිතම {n} | {n} பொருட்கள் |
+| g1.reached | Reached | ළඟා වුණා | அடைந்தது |
+| g1.goal | Goal | ඉලක්කය | இலக்கு |
+| g1.tonight | Tonight | අද රෑ | இன்றிரவு |
+| g1.tonight_line | +{n} items confirmed at {kitchen} from {donor}. | {donor} වෙතින් {kitchen} හි අයිතම +{n}ක් තහවුරුයි. | {donor}-இலிருந்து {kitchen}-இல் +{n} பொருட்கள் உறுதி. |
+| g1.nothing | Nothing confirmed yet tonight. | අද රෑ තවම කිසිවක් තහවුරු නැත. | இன்றிரவு இதுவரை எதுவும் உறுதியாகவில்லை. |
+| g1.pending | On the way to a kitchen (counted once the kitchen checks it) | කුස්සියකට යමින් (කුස්සිය පරීක්ෂා කළ පසු ගණන් වේ) | சமையலகத்திற்குச் செல்லும் வழியில் (சமையலகம் சரிபார்த்ததும் எண்ணப்படும்) |
+| g1.rejected | Turned away by the kitchen (never counted) | කුස්සිය ප්‍රතික්ෂේප කළ (කිසිවිටෙක ගණන් නොවේ) | சமையலகம் நிராகரித்தது (எப்போதும் எண்ணப்படாது) |
+| g1.shared | Shared screen: also linked from the donor and kitchen pages. Sample data. | පොදු තිරය: පරිත්‍යාගශීලී සහ කුස්සි පිටුවලින්ද සම්බන්ධයි. නියැදි දත්ත. | பகிரப்பட்ட திரை: நன்கொடையாளர் மற்றும் சமையலகப் பக்கங்களிலிருந்தும் இணைக்கப்பட்டுள்ளது. மாதிரித் தரவு. |

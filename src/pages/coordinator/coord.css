@@ -148,3 +148,10 @@
   .ladder li > :nth-child(3) { grid-column: 2; justify-content: flex-start !important; }
   .ladder li > :nth-child(3).btn { width: 100%; }
 }
+/* 200% text: ladder rows wrap inside the screen (review 13 Dec) */
+.ladder li > * { min-width: 0; }
+.ladder .pill { white-space: normal; }
+@media (max-width: 600px) {
+  .ladder li { grid-template-columns: 34px minmax(0, 1fr); }
+  .ladder li > :nth-child(n+3) { grid-column: 2; justify-self: start; justify-content: flex-start !important; }
+}

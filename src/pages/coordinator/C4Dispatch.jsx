@@ -107,7 +107,7 @@ export default function C4Dispatch() {
             </section>
             <section className="card" aria-labelledby="h-log">
               <h2 id="h-log" className="section-title">What happened</h2>
-              <ol className="audit">{(d.log || []).slice().reverse().map((l, i) => <li key={i}><span className="when">{atText(s, l)}</span><span><strong>{l.who}</strong> · {l.what}</span></li>)}</ol>
+              <ol className="audit" tabIndex={0} aria-label="Log">{(d.log || []).slice().reverse().map((l, i) => <li key={i}><span className="when">{atText(s, l)}</span><span><strong>{l.who}</strong> · {l.what}</span></li>)}</ol>
             </section>
           </div>
           <div>

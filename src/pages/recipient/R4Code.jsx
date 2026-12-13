@@ -1,7 +1,7 @@
 // R4 · Private pickup code + place/time. "No need to give your name."
 import { Link, useNavigate } from "react-router-dom";
 import { MapPin, Info, Undo2, CircleCheck } from "lucide-react";
-import { Screen, TopBar, ReadAloud } from "../../components/Shell.jsx";
+import { Screen, TopBar, ReadAloud, Hero } from "../../components/Shell.jsx";
 import { useDB, fmtRange } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import { myReservation, myRows, kitchenById, markCollected, releaseReservation } from "../../core/flow.js";
@@ -22,6 +22,7 @@ export default function R4Code() {
     return (
       <Screen>
         <TopBar role={t("r.role")} back="/recipient" />
+        <Hero title={t("r.nav_code")} />
         <main className="content" id="main">
           <div className="card"><p style={{ margin: 0 }}>{t("r4.none")}</p></div>
           <Link className="btn" to="/recipient/food">{t("r2.title")}</Link>

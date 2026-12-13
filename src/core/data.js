@@ -63,7 +63,7 @@ export const VOLUNTEERS = [
 ];
 
 export const MISSIONS = [
-  { id: "MI-1", area: "Dehiwala", title: "300 confirmed meals in Dehiwala this month", target: 300, base: 77,
+  { id: "MI-1", area: "Dehiwala", title: "300 confirmed food items in Dehiwala this month", target: 300, base: 77,
     milestones: [100, 200, 300] },
 ];
 

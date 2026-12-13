@@ -117,3 +117,5 @@
 
 /* low-data mode: no decorative ring animation */
 .low-data .ring .fill { transition: none; }
+/* 200% text: the three counters wrap onto new rows instead of spilling off the screen (review 13 Dec) */
+.stats { grid-template-columns: repeat(auto-fit, minmax(min(100%, 6.5rem), 1fr)); }

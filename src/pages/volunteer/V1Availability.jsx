@@ -6,13 +6,15 @@ import { Screen, TopBar, Hero, useToast } from "../../components/Shell.jsx";
 import { useDB, nowMin, fmtTime, toMin } from "../../core/store.js";
 import { saveAvailability } from "./logic.js";
 import { useMe, VolunteerNav } from "./common.jsx";
+import { useT } from "../../core/prefs.js";
 
-const VEHICLES = [["bike", "Bike"], ["car", "Car"], ["walk", "Walk"], ["bus", "Bus"]];
+const VEHICLES = ["bike", "car", "walk", "bus"];
 const AREAS = ["Dehiwala", "Wellawatte", "Mount Lavinia", "Moratuwa", "Ratmalana"];
 const hhmm = (m) => `${String(Math.floor(m / 60) % 24).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 
 export default function V1Availability() {
   const s = useDB();
+  const t = useT();
   const me = useMe();
   const nav = useNavigate();
   const toast = useToast();
@@ -28,54 +30,54 @@ export default function V1Availability() {
   const save = () => {
     const { id, ...fields } = form;
     saveAvailability(id, fields);
-    toast(s.offline ? "Saved on this phone. It will send when you are back online." : "Availability saved");
+    toast(s.offline ? t("v.saved_offline") : t("v1.saved"));
     nav("/volunteer");
   };
 
   return (
     <Screen>
-      <TopBar role="Volunteer" back="/" />
-      <Hero title="When can you help?" sub="We only show missions that fit you. Change this any time." />
+      <TopBar role={t("v.role")} back="/" />
+      <Hero title={t("v1.title")} sub={t("v1.sub")} />
       <main className="content" id="main">
         <div className="field">
-          <label htmlFor="free">Free until</label>
+          <label htmlFor="free">{t("v1.free")}</label>
           <select id="free" className="select" value={form.freeUntil} onChange={(e) => set({ freeUntil: e.target.value })}>
-            {options.map((o) => <option key={o} value={o}>{fmtTime(toMin(o))} today</option>)}
+            {options.map((o) => <option key={o} value={o}>{t("v1.today", { time: fmtTime(toMin(o)) })}</option>)}
           </select>
         </div>
 
         <fieldset className="radio-list">
-          <legend>How will you travel?</legend>
+          <legend>{t("v1.travel")}</legend>
           <div className="btn-row" style={{ gridTemplateColumns: "repeat(4, 1fr)" }}>
-            {VEHICLES.map(([k, label]) => (
+            {VEHICLES.map((k) => (
               <label key={k} className="radio" style={{ justifyContent: "center", padding: 8 }}>
                 <input type="radio" name="vehicle" className="visually-hidden" checked={form.vehicle === k} onChange={() => set({ vehicle: k })} />
-                {form.vehicle === k && <Check size={16} aria-hidden />}{label}
+                {form.vehicle === k && <Check size={16} aria-hidden />}{t("v.veh_" + k)}
               </label>
             ))}
           </div>
         </fieldset>
 
         <div className="stepper" role="group" aria-labelledby="cap-label">
-          <span className="label" id="cap-label">I can carry (kg)<span className="muted small" style={{ fontWeight: 400 }}>A guess is fine</span></span>
-          <button type="button" aria-label="Less" disabled={form.capacityKg <= 1} onClick={() => set({ capacityKg: form.capacityKg - 1 })}><Minus size={20} aria-hidden /></button>
+          <span className="label" id="cap-label">{t("v1.carry")}<span className="muted small" style={{ fontWeight: 400 }}>{t("v1.guess")}</span></span>
+          <button type="button" aria-label={t("v.less")} disabled={form.capacityKg <= 1} onClick={() => set({ capacityKg: form.capacityKg - 1 })}><Minus size={20} aria-hidden /></button>
           <output aria-live="polite">{form.capacityKg}</output>
-          <button type="button" aria-label="More" onClick={() => set({ capacityKg: form.capacityKg + 1 })}><Plus size={20} aria-hidden /></button>
+          <button type="button" aria-label={t("v.more")} onClick={() => set({ capacityKg: form.capacityKg + 1 })}><Plus size={20} aria-hidden /></button>
         </div>
 
         <label className="radio">
           <input type="checkbox" checked={form.insulatedBag} onChange={(e) => set({ insulatedBag: e.target.checked })} />
-          <span>I have an insulated bag<span className="help">Needed for hot cooked food.</span></span>
+          <span>{t("v1.bag")}<span className="help">{t("v1.bag_help")}</span></span>
         </label>
 
         <div className="field">
-          <label htmlFor="area">Area</label>
+          <label htmlFor="area">{t("v1.area")}</label>
           <select id="area" className="select" value={form.area} onChange={(e) => set({ area: e.target.value })}>
             {AREAS.map((a) => <option key={a}>{a}</option>)}
           </select>
         </div>
 
-        <button className="btn" onClick={save}>Save and see missions</button>
+        <button className="btn" onClick={save}>{t("v1.save")}</button>
       </main>
       <VolunteerNav />
     </Screen>

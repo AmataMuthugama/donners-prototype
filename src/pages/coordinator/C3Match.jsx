@@ -112,7 +112,7 @@ function MatchList() {
       {list.length === 0 && <Empty icon={<Inbox size={32} className="muted" aria-hidden />} text="Nothing to match right now. Listings arrive here after the food check (C1)."><Link className="btn secondary inline" to="/coordinator">Open the queue</Link></Empty>}
       {list.map((d) => (
         <article className="card" key={d.id}>
-          <div className="spread"><h3 style={{ margin: 0 }}>{d.id} · {donorOf(s, d)?.business}</h3><StatusPill d={d} /></div>
+          <div className="spread"><h2 style={{ margin: 0, fontSize: "var(--fs-title)" }}>{d.id} · {donorOf(s, d)?.business}</h2><StatusPill d={d} /></div>
           <span className="small">{itemsText(d)}</span>
           <div className="row wrap"><SafeBy s={s} d={d} /><Link className="btn inline" to={`/coordinator/match/${d.id}`} style={{ marginLeft: "auto" }}>Open Rescue Match<ArrowRight size={16} aria-hidden /></Link></div>
         </article>

@@ -77,7 +77,7 @@ export default function C2Review() {
 
           <section className="card" aria-labelledby="h-audit">
             <h2 id="h-audit" className="section-title row"><History size={18} aria-hidden />Audit trail</h2>
-            <ol className="audit">
+            <ol className="audit" tabIndex={0} aria-label="Audit trail">
               {(d.log || []).map((l, i) => <li key={i}><span className="when">{atText(s, l)}</span><span><strong>{l.who}</strong> · {l.what}</span></li>)}
             </ol>
           </section>

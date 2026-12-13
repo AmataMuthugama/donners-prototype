@@ -6,12 +6,16 @@
 //   Rescue Match: next feasible volunteers, then the crew lead), donation.alert = "ladder_exhausted" (E4).
 import { useSyncExternalStore } from "react";
 import { DB, nowMin, toMin, fmtTime } from "../../core/store.js";
+import { translate, currentLang } from "../../core/prefs.js";
+// Volunteer texts follow the chosen language (EN / SI / TA). Member 02, 13 Dec.
+const tr = (key, vars) => translate(currentLang(), key, vars);
 import { awardIfBoth, kitchenById, volunteerById, receiptTotals, missionProgress, HOPE } from "../../core/flow.js";
 import { seedTonight, markEligible, approvePlan, matchOptions } from "../../core/ladder.js";
 import { rescueMatch, getWeights } from "../../core/match.js";
 
 export const OFFER_MIN = 10;   // spec 6.3: wait 10 min (demo clock; "Skip 10 min" moves it)
 export const POINTS_RULE = "+10 when you and the kitchen both confirm the handover. Same for every mission, up to 50 a day.";
+export const pointsRule = () => tr("v.points_rule");
 
 // ---------- this device's setting: whose phone this is (demo) ----------
 const ME_KEY = "donners_vol_me_v1";
@@ -33,7 +37,9 @@ export const setMe = (id) => setDevice({ me: id });
 export const isHot = (d) => d.items.some((i) => i.holding === "hot");
 export const itemCount = (d) => d.items.reduce((a, i) => a + i.qty, 0);
 export const loadKg = (d) => (d.loadKg != null ? d.loadKg : Math.round(itemCount(d) * 0.2)); // fallback is an estimate
-export const title = (d) => d.items.map((i, n) => (n ? i.name.toLowerCase() : i.name)).join(" + ");
+// The story's two foods follow the chosen language; other sample food names stay as listed
+const foodName = (i) => (/^rice and curry/i.test(i.name) ? tr("food.rice") : /^bread rolls?$/i.test(i.name) ? tr("food.bread") : i.name);
+export const title = (d) => d.items.map((i, n) => (n ? foodName(i).toLowerCase() : foodName(i))).join(" + ");
 export const donorOf = (s, d) => s.donors.find((x) => x.id === d.donorId);
 
 export function travelMin(s, a, b, vehicle) {
@@ -50,11 +56,11 @@ export function fits(s, v, d) {
   const pickupAt = Math.max(nowMin(s) + toPickup, toMin(d.pickup.from));
   const arrive = pickupAt + toKitchen;
   const why = [];
-  if (pickupAt > toMin(d.pickup.to)) why.push(`You can't reach the pickup before it closes at ${fmtTime(toMin(d.pickup.to))}`);
-  if (toMin(v.freeUntil) < arrive) why.push(`It ends after you are free: you'd reach the kitchen at ${fmtTime(arrive)}, you're free until ${fmtTime(toMin(v.freeUntil))}`);
-  if (loadKg(d) > v.capacityKg) why.push(`${v.vehicle === "car" ? "Too heavy" : "Needs a car"}: the load is about ${loadKg(d)} kg and you can carry ${v.capacityKg} kg`);
-  if (isHot(d) && !v.insulatedBag) why.push("Needs an insulated bag to keep the hot food hot");
-  if (arrive > toMin(d.safeBy) - 15) why.push(`You can't reach the kitchen 15 minutes before the safe-by time (${fmtTime(toMin(d.safeBy))})`);
+  if (pickupAt > toMin(d.pickup.to)) why.push(tr("v.why_close", { time: fmtTime(toMin(d.pickup.to)) }));
+  if (toMin(v.freeUntil) < arrive) why.push(tr("v.why_free", { arrive: fmtTime(arrive), free: fmtTime(toMin(v.freeUntil)) }));
+  if (loadKg(d) > v.capacityKg) why.push(tr(v.vehicle === "car" ? "v.why_heavy" : "v.why_car", { kg: loadKg(d), cap: v.capacityKg }));
+  if (isHot(d) && !v.insulatedBag) why.push(tr("v.why_bag"));
+  if (arrive > toMin(d.safeBy) - 15) why.push(tr("v.why_safe", { time: fmtTime(toMin(d.safeBy)) }));
   return { ok: why.length === 0, why, toPickup, toKitchen, pickupAt, arrive };
 }
 
@@ -239,7 +245,7 @@ export const BADGES = [
   { id: "safe_handling", name: "Safe-handling basics", rule: "Short training, not a certificate" },
   { id: "crew_founder", name: "Crew founder", rule: "Start a crew in your area" },
 ];
-export const badgesFor = (v) => BADGES.map((b) => ({ ...b, earned: (v.badges || []).includes(b.id) }));
+export const badgesFor = (v) => BADGES.map((b) => ({ ...b, name: tr("v.badge_" + b.id), rule: tr("v.badge_" + b.id + "_rule"), earned: (v.badges || []).includes(b.id) }));
 
 export function leaderboard(s) {
   return s.crews.filter((c) => c.optedIn)

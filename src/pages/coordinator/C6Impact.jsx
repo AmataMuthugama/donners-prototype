@@ -45,7 +45,7 @@ export default function C6Impact() {
         <section className="card" aria-labelledby="h-d">
           <h2 id="h-d" className="section-title">Delivered tonight</h2>
           {delivered.length === 0 && <p className="muted small" style={{ margin: 0 }}>Nothing confirmed yet. Impact appears after the kitchen's receipt check (K5).</p>}
-          {delivered.map((d) => { const t = receiptTotals(d); return <div key={d.id} className="spread small"><span><strong>{d.id}</strong> · {itemsText(d)} → {kitchenOf(s, d.match.kitchenId)?.short || kitchenOf(s, d.match.kitchenId)?.name}</span><span className="pill success">{t.accepted} confirmed</span></div>; })}
+          {delivered.map((d) => { const t = receiptTotals(d); return <div key={d.id} className="spread small"><span><strong>{d.id}</strong> · {itemsText(d)} → {kitchenOf(s, d.match.kitchenId)?.short || kitchenOf(s, d.match.kitchenId)?.name}</span><span className="pill success" style={{ whiteSpace: "nowrap", flexShrink: 0 }}>{t.accepted} confirmed</span></div>; })}
           {rejectedLines.length > 0 && <><hr className="divider" /><strong className="small">Turned away (never passed on to anyone, E5)</strong>
             {rejectedLines.map((r, i) => <span key={i} className="small">{r.id}: {r.n} {r.name?.toLowerCase()} · {r.reason}</span>)}</>}
         </section>
@@ -62,7 +62,7 @@ export default function C6Impact() {
 
       <section className="card" aria-labelledby="h-f">
         <h2 id="h-f" className="section-title">Kitchens tonight · fairness check</h2>
-        <div className="table-wrap"><table className="ctable"><thead><tr><th>Kitchen</th><th>Meals needed</th><th>Received (accepted)</th><th>Still needed</th><th>Share of food this month (sample)</th><th>Last served (sample)</th></tr></thead>
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Kitchens tonight, fairness check (scrolls sideways)"><table className="ctable"><thead><tr><th>Kitchen</th><th>Meals needed</th><th>Received (accepted)</th><th>Still needed</th><th>Share of food this month (sample)</th><th>Last served (sample)</th></tr></thead>
           <tbody>{s.kitchens.map((k) => <tr key={k.id}><td>{k.name}</td><td>{k.needToday}</td><td>{k.receivedToday || 0}</td><td>{unmetNeed(k)}</td><td>{Math.round((k.shareThisMonth || 0) * 100)}%</td><td>{k.servedLast}</td></tr>)}</tbody></table></div>
         <p className="small muted" style={{ margin: 0 }}>Rescue Match gives up to 15 points for fairness, so nearby kitchens don't take every donation.</p>
       </section>

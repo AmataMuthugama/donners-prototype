@@ -81,10 +81,10 @@ export default function K42Share() {
         {share && share.method === "sms" && (
           <section className="card" aria-live="polite">
             <h2>{t(s.offline ? "k42.queued_toast" : "k42.sent_toast", { n: k.smsListSize || 50 })}</h2>
-            {share.items.map((it) => (
+            <dl style={{ margin: 0, display: "grid", gap: 6 }}>{share.items.map((it) => (
               <div key={it.itemId} className="kv"><dt>{t(it.food === "rice" ? "food.rice_packet" : "food.bread")}</dt>
                 <dd>{t("k42.reserved", { n: it.reserved, total: it.total })}</dd></div>
-            ))}
+            ))}</dl>
             <p className="muted small" style={{ margin: 0 }}>{t("r4.tonight", { from: fmtTime(toMin(from)), to: fmtTime(toMin(to)) })}</p>
             <Link className="btn secondary" to="/recipient/sms"><Smartphone size={20} aria-hidden />{t("r1.title")} (R1)</Link>
           </section>

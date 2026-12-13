@@ -26,7 +26,7 @@ function Table({ s, list, to, action, label }) {
   return (
     <div className="card table-wrap" style={{ padding: 8 }}>
       <table className="ctable c-cards" aria-label={label}>
-        <thead><tr><th>Listing</th><th>Donor</th><th>Food</th><th>Food check</th><th>Safe by</th><th /></tr></thead>
+        <thead><tr><th>Listing</th><th>Donor</th><th>Food</th><th>Food check</th><th>Safe by</th><th><span className="visually-hidden">Action</span></th></tr></thead>
         <tbody>{list.map((d) => <Row key={d.id} s={s} d={d} to={to && to(d)} action={action} />)}</tbody>
       </table>
     </div>
@@ -72,7 +72,7 @@ export default function C1Queue() {
         <h2 className="section-title">On the way</h2>
         <div className="card table-wrap" style={{ padding: 8 }}>
           <table className="ctable c-cards" aria-label="On the way">
-            <thead><tr><th>Listing</th><th>Food</th><th>Status</th><th>Safe by</th><th /></tr></thead>
+            <thead><tr><th>Listing</th><th>Food</th><th>Status</th><th>Safe by</th><th><span className="visually-hidden">Action</span></th></tr></thead>
             <tbody>{active.map((d) => (
               <tr key={d.id}><td><strong>{d.id}</strong></td><td>{itemsText(d)}</td><td><StatusPill d={d} /></td><td><SafeBy s={s} d={d} compact /></td>
                 <td><Link className="btn secondary" to={`/coordinator/dispatch/${d.id}`}>Ladder<ArrowRight size={16} aria-hidden /></Link></td></tr>
