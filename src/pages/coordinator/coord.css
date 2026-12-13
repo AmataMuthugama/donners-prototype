@@ -40,13 +40,13 @@
 .cols > div { display: grid; gap: 16px; min-width: 0; }
 .cols-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
 
-.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
-.tile { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 14px 16px; display: grid; gap: 2px; box-shadow: var(--shadow); }
-.tile .n { font-size: var(--fs-display); font-weight: 700; line-height: 1.15; }
-.tile .l { font-size: var(--fs-small); color: var(--color-muted); }
-.tile.good .n { color: var(--color-brand-text); }
-.tile.warn .n { color: var(--color-warning-text); }
-.tile.bad .n { color: var(--color-error); }
+.c-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+.c-stat { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-card); padding: 14px 16px; display: grid; gap: 2px; box-shadow: var(--shadow); }
+.c-stat .n { font-size: var(--fs-display); font-weight: 700; line-height: 1.15; }
+.c-stat .l { font-size: var(--fs-small); color: var(--color-muted); }
+.c-stat.good .n { color: var(--color-brand-text); }
+.c-stat.warn .n { color: var(--color-warning-text); }
+.c-stat.bad .n { color: var(--color-error); }
 
 /* tables */
 .ctable { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
@@ -54,7 +54,9 @@
 .ctable td { padding: 10px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
 .ctable tr:last-child td { border-bottom: 0; }
 .ctable td:first-child strong { white-space: nowrap; }
-.ctable .pill, .ladder .pill { white-space: nowrap; }
+.coord-app .pill { white-space: nowrap; }
+.coord-app .hero .pill, .coord-app .spread .pill { white-space: normal; }
+.table-wrap .ctable:not(.c-cards) { min-width: 560px; }
 .coord-nav a > span:not(.id):not(.count) { white-space: nowrap; }
 .ctable .btn { min-height: 40px; width: auto; padding: 6px 14px; white-space: nowrap; }
 .ctable .timer { padding: 4px 8px; font-size: var(--fs-small); display: inline-flex; }
@@ -121,7 +123,7 @@
 
 /* phones and narrow windows: nav becomes a scrolling row of tabs */
 @media (max-width: 899px) {
-  .coord-body { grid-template-columns: 1fr; }
+  .coord-body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-content: start; }
   .coord-nav { display: flex; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--color-border); padding: 6px; gap: 4px; position: sticky; top: 56px; z-index: 15; }
   .coord-nav a { white-space: nowrap; flex: none; }
   .coord-nav .nav-note { display: none; }
@@ -134,14 +136,14 @@
 
 /* Phones (fix from the 12 Dec phone test): queue tables become stacked cards, the ladder wraps under the name */
 @media (max-width: 699px) {
-  .ctable.stack thead { display: none; }
-  .ctable.stack, .ctable.stack tbody, .ctable.stack tr, .ctable.stack td { display: block; width: 100%; }
-  .ctable.stack tr { padding: 12px 6px; border-bottom: 1px solid var(--color-border); }
-  .ctable.stack tr:last-child { border-bottom: 0; }
-  .ctable.stack td { border: 0; padding: 3px 4px; }
-  .ctable.stack td:empty { display: none; }
-  .ctable.stack td:first-child strong { font-size: var(--fs-body); }
-  .ctable.stack .btn { width: 100%; margin-top: 6px; }
+  .ctable.c-cards thead { display: none; }
+  .ctable.c-cards, .ctable.c-cards tbody, .ctable.c-cards tr, .ctable.c-cards td { display: block; width: 100%; }
+  .ctable.c-cards tr { padding: 12px 6px; border-bottom: 1px solid var(--color-border); }
+  .ctable.c-cards tr:last-child { border-bottom: 0; }
+  .ctable.c-cards td { border: 0; padding: 3px 4px; }
+  .ctable.c-cards td:empty { display: none; }
+  .ctable.c-cards td:first-child strong { font-size: var(--fs-body); }
+  .ctable.c-cards .btn { width: 100%; margin-top: 6px; }
   .ladder li { grid-template-columns: 34px 1fr; }
   .ladder li > :nth-child(3) { grid-column: 2; justify-content: flex-start !important; }
   .ladder li > :nth-child(3).btn { width: 100%; }

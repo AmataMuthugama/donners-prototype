@@ -13,7 +13,7 @@ const REPLY = { accepted: ["success", "Accepted"], declined: ["info", "Said no Â
 
 function Ladder({ s, d }) {
   const nav = useNavigate();
-  const off = currentOffer(d);
+  const off = d.status === "offered" ? currentOffer(d) : null;
   const asked = new Set((d.ladder || []).map((l) => l.volunteerId));
   const next = (d.match?.backups || []).filter((id) => !asked.has(id));
   const k = kitchenOf(s, d.match?.kitchenId);
@@ -24,7 +24,7 @@ function Ladder({ s, d }) {
       {(d.ladder || []).map((l, i) => {
         const v = volOf(s, l.volunteerId);
         const now = off === l;
-        const [cls, text] = REPLY[l.reply] || ["warning", "Waiting for a reply"];
+        const [cls, text] = REPLY[l.reply] || (now ? ["warning", "Waiting for a reply"] : ["info", "Offer closed"]);
         return (
           <li key={i} className={now ? "now" : "done"}>
             <span className="n">{i + 1}</span>

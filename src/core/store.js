@@ -31,6 +31,13 @@ function emit(event, payload) {
 export const DB = {
   get() {
     if (!cache) { cache = load(); if (!read(KEY)) write(KEY, cache); }
+    // Member 04 (13 Dec, from a phone test): the demo clock follows real time. Left open overnight it ran ~18 hours,
+    // so every safe-by time had passed and every offer timed out. After 4 real hours we start the demo evening again
+    // (same base time, data kept), so an old tab or a next-day test never opens on a broken clock.
+    if (cache.clock && Date.now() - cache.clock.startedAt > CLOCK_STALE_MS) {
+      cache = { ...cache, clock: { ...cache.clock, startedAt: Date.now(), skip: 0 } };
+      write(KEY, cache);
+    }
     return cache;
   },
   update(fn, label) {
@@ -95,6 +102,7 @@ export function useDB() {
 }
 
 // ---------- demo clock ----------
+const CLOCK_STALE_MS = 4 * 60 * 60 * 1000;
 export function nowMin(state) {
   const c = state.clock;
   return c.base + Math.floor((Date.now() - c.startedAt) / 60000) + (c.skip || 0);

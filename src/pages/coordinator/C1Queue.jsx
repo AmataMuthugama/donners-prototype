@@ -25,7 +25,7 @@ function Row({ s, d, to, action }) {
 function Table({ s, list, to, action, label }) {
   return (
     <div className="card table-wrap" style={{ padding: 8 }}>
-      <table className="ctable stack" aria-label={label}>
+      <table className="ctable c-cards" aria-label={label}>
         <thead><tr><th>Listing</th><th>Donor</th><th>Food</th><th>Food check</th><th>Safe by</th><th /></tr></thead>
         <tbody>{list.map((d) => <Row key={d.id} s={s} d={d} to={to && to(d)} action={action} />)}</tbody>
       </table>
@@ -48,12 +48,12 @@ export default function C1Queue() {
 
   return (
     <CoordScreen title="Listings queue" sub="Cooked meals and unusual amounts wait here for a human check. The fixed food rules have already run on every listing.">
-      <div className="tiles">
-        <div className="tile warn"><span className="n">{queue.length}</span><span className="l">Need a human check</span></div>
-        <div className="tile good"><span className="n">{autoPass}</span><span className="l">Passed the rules on their own</span></div>
-        <div className="tile bad"><span className="n">{blocked.length}</span><span className="l">Blocked by the rules</span></div>
-        <div className="tile"><span className="n">{waiting.length}</span><span className="l">Waiting for the donor</span></div>
-        <div className="tile"><span className="n">{active.length}</span><span className="l">On the way now</span></div>
+      <div className="c-stats">
+        <div className="c-stat warn"><span className="n">{queue.length}</span><span className="l">Need a human check</span></div>
+        <div className="c-stat good"><span className="n">{autoPass}</span><span className="l">Passed the rules on their own</span></div>
+        <div className="c-stat bad"><span className="n">{blocked.length}</span><span className="l">Blocked by the rules</span></div>
+        <div className="c-stat"><span className="n">{waiting.length}</span><span className="l">Waiting for the donor</span></div>
+        <div className="c-stat"><span className="n">{active.length}</span><span className="l">On the way now</span></div>
       </div>
 
       <h2 className="section-title row"><Clock size={20} aria-hidden />Needs a human check · most urgent first</h2>
@@ -71,7 +71,7 @@ export default function C1Queue() {
       {active.length > 0 && <>
         <h2 className="section-title">On the way</h2>
         <div className="card table-wrap" style={{ padding: 8 }}>
-          <table className="ctable stack" aria-label="On the way">
+          <table className="ctable c-cards" aria-label="On the way">
             <thead><tr><th>Listing</th><th>Food</th><th>Status</th><th>Safe by</th><th /></tr></thead>
             <tbody>{active.map((d) => (
               <tr key={d.id}><td><strong>{d.id}</strong></td><td>{itemsText(d)}</td><td><StatusPill d={d} /></td><td><SafeBy s={s} d={d} compact /></td>

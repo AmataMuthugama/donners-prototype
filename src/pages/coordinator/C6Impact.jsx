@@ -34,11 +34,11 @@ export default function C6Impact() {
   return (
     <CoordScreen title="Impact + KPIs" sub="Only food the kitchen accepted at the receipt check counts. Waiting and turned-away food is shown apart, never added in."
       hero={<span className="pill"><Info size={14} aria-hidden />This session, sample data · not real-world impact</span>}>
-      <div className="tiles">
-        <div className="tile good"><span className="n">{accepted}</span><span className="l"><CircleCheck size={14} aria-hidden /> Items confirmed delivered ({meals} meals)</span></div>
-        <div className="tile bad"><span className="n">{rejected}</span><span className="l"><CircleX size={14} aria-hidden /> Turned away at receipt (not counted)</span></div>
-        <div className="tile warn"><span className="n">{pendingItems}</span><span className="l"><Clock size={14} aria-hidden /> Still on the way (not counted yet)</span></div>
-        <div className="tile"><span className="n">{cancelled.length}</span><span className="l"><Ban size={14} aria-hidden /> Donations cancelled safely</span></div>
+      <div className="c-stats">
+        <div className="c-stat good"><span className="n">{accepted}</span><span className="l"><CircleCheck size={14} aria-hidden /> Items confirmed delivered ({meals} meals)</span></div>
+        <div className="c-stat bad"><span className="n">{rejected}</span><span className="l"><CircleX size={14} aria-hidden /> Turned away at receipt (not counted)</span></div>
+        <div className="c-stat warn"><span className="n">{pendingItems}</span><span className="l"><Clock size={14} aria-hidden /> Still on the way (not counted yet)</span></div>
+        <div className="c-stat"><span className="n">{cancelled.length}</span><span className="l"><Ban size={14} aria-hidden /> Donations cancelled safely</span></div>
       </div>
 
       <div className="cols-2">
@@ -92,12 +92,12 @@ export default function C6Impact() {
         </div>
         <button className="btn inline" onClick={() => setSim(simulateNight(s, { pAccept: p }))}><Play size={18} aria-hidden />Run the simulated night</button>
         {sim && (
-          <div className="tiles">
-            <div className="tile"><span className="n">{pct(sim.withPlan, sim.n)}%</span><span className="l">listings with a safe plan ({sim.withPlan} of {sim.n})</span></div>
-            <div className="tile"><span className="n">{pct(sim.withBackup, sim.withPlan)}%</span><span className="l">of those had a backup volunteer</span></div>
-            <div className="tile good"><span className="n">{pct(sim.first + sim.second, sim.withPlan)}%</span><span className="l">accepted on the 1st or 2nd offer (simulated)</span></div>
-            <div className="tile warn"><span className="n">{pct(sim.later, sim.withPlan)}%</span><span className="l">went to the crew lead, kitchen pickup or safe cancel</span></div>
-            <div className="tile"><span className="n">{sim.withPlan ? Math.round(sim.scoreSum / sim.withPlan) : 0}</span><span className="l">average plan score</span></div>
+          <div className="c-stats">
+            <div className="c-stat"><span className="n">{pct(sim.withPlan, sim.n)}%</span><span className="l">listings with a safe plan ({sim.withPlan} of {sim.n})</span></div>
+            <div className="c-stat"><span className="n">{pct(sim.withBackup, sim.withPlan)}%</span><span className="l">of those had a backup volunteer</span></div>
+            <div className="c-stat good"><span className="n">{pct(sim.first + sim.second, sim.withPlan)}%</span><span className="l">accepted on the 1st or 2nd offer (simulated)</span></div>
+            <div className="c-stat warn"><span className="n">{pct(sim.later, sim.withPlan)}%</span><span className="l">went to the crew lead, kitchen pickup or safe cancel</span></div>
+            <div className="c-stat"><span className="n">{sim.withPlan ? Math.round(sim.scoreSum / sim.withPlan) : 0}</span><span className="l">average plan score</span></div>
           </div>
         )}
       </section>

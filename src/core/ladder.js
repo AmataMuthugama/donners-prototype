@@ -98,6 +98,7 @@ export function noteKitchenDecline(id) {
 export function runTimeouts() {
   const s = DB.get();
   s.donations.forEach((d) => {
+    if (d.status !== "offered") return; // never move an offer on a donation that is already accepted, delivered or cancelled
     const off = currentOffer(d);
     if (off && offerSecondsLeft(s, off) <= 0) passOffer(d.id, "no_reply");
   });
