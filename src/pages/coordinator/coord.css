@@ -54,6 +54,7 @@
 .ctable td { padding: 10px; border-bottom: 1px solid var(--color-border); vertical-align: middle; }
 .ctable tr:last-child td { border-bottom: 0; }
 .ctable td:first-child strong { white-space: nowrap; }
+.ctable .pill, .ladder .pill { white-space: nowrap; }
 .coord-nav a > span:not(.id):not(.count) { white-space: nowrap; }
 .ctable .btn { min-height: 40px; width: auto; padding: 6px 14px; white-space: nowrap; }
 .ctable .timer { padding: 4px 8px; font-size: var(--fs-small); display: inline-flex; }
@@ -129,4 +130,19 @@
   .coord-app .hero { padding: 12px 16px 18px; }
   .score-row { grid-template-columns: 1fr 56px; }
   .score-row .bar { grid-column: 1 / -1; grid-row: 2; }
+}
+
+/* Phones (fix from the 12 Dec phone test): queue tables become stacked cards, the ladder wraps under the name */
+@media (max-width: 699px) {
+  .ctable.stack thead { display: none; }
+  .ctable.stack, .ctable.stack tbody, .ctable.stack tr, .ctable.stack td { display: block; width: 100%; }
+  .ctable.stack tr { padding: 12px 6px; border-bottom: 1px solid var(--color-border); }
+  .ctable.stack tr:last-child { border-bottom: 0; }
+  .ctable.stack td { border: 0; padding: 3px 4px; }
+  .ctable.stack td:empty { display: none; }
+  .ctable.stack td:first-child strong { font-size: var(--fs-body); }
+  .ctable.stack .btn { width: 100%; margin-top: 6px; }
+  .ladder li { grid-template-columns: 34px 1fr; }
+  .ladder li > :nth-child(3) { grid-column: 2; justify-content: flex-start !important; }
+  .ladder li > :nth-child(3).btn { width: 100%; }
 }
