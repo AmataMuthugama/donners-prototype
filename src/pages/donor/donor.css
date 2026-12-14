@@ -110,12 +110,16 @@
 /* S0: the story card is shown in the page on phones; laptops already have the side panel */
 .s0-story { border: 2px solid var(--color-brand-text); }
 .s0-story .head { display: flex; gap: 10px; align-items: center; }
-.s0-story .story-head { position: relative; }
+.s0-story .story-head { position: relative; background: #007D5F; color: #fff; border-radius: 12px; padding: 12px 14px; min-height: 48px; transition: background .15s; }
+.s0-story .story-head h2, .s0-story .story-head .muted { color: #fff; }
+.s0-story .story-head .tile { background: #fff; color: #007D5F; }
+.s0-story .story-head svg { color: #fff; }
+.s0-story .story-head .tile svg { color: #007D5F; }
+.s0-story .story-head:hover { background: #00664D; }
 .s0-story .story-start { background: none; border: 0; padding: 0; margin: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
-.s0-story .story-start::after { content: ""; position: absolute; inset: -6px; border-radius: 10px; }
-.s0-story .story-head:hover .story-start { text-decoration: underline; }
+.s0-story .story-start::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
 .s0-story .story-start:focus-visible { outline: none; }
-.s0-story .story-start:focus-visible::after { outline: 3px solid var(--color-brand-text); }
+.s0-story .story-start:focus-visible::after { outline: 3px solid var(--color-brand-text); outline-offset: 3px; }
 .role-card { position: relative; }
 .role-card.story-target { background: #007D5F; color: #fff; border-color: #007D5F; box-shadow: 0 0 0 4px var(--color-tint); animation: story-pulse 1.4s ease-in-out 3; }
 .role-card.story-target .muted, .role-card.story-target strong { color: #fff; }

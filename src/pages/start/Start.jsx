@@ -56,7 +56,7 @@ export default function Start() {
               </h2>
               <span className="small muted">{t("s0.story_sub")}</span>
             </span>
-            <ChevronRight size={22} color="var(--color-brand-text)" aria-hidden />
+            <ChevronRight size={22} aria-hidden />
           </div>
           {guide && <p className="pill ok story-tip" role="status" style={{ margin: "10px 0 0" }}>{t("s0.story_tap", { n: (nextStep || steps[0]).id })}</p>}
           <div className="story-list-wrap"><StoryList /></div>
