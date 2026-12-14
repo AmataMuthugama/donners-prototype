@@ -47,18 +47,18 @@ export default function C5Alerts() {
       {alerts.map((a) => {
         const [cls, label] = SEV[a.sev];
         return (
-          <article key={a.key} className={"card alert-card " + a.sev} role={a.sev === "err" ? "alert" : undefined}>
-            <div className="spread"><h3 style={{ margin: 0 }}>{a.title}</h3>
+          <section key={a.key} className={"card alert-card " + a.sev} aria-label={a.title}>
+            <div className="spread"><h2 style={{ margin: 0, fontSize: "var(--fs-title)" }}>{a.title}</h2>
               <span className={"pill " + cls}>{a.sev === "err" ? <TriangleAlert size={14} aria-hidden /> : a.sev === "warn" ? <Eye size={14} aria-hidden /> : <Info size={14} aria-hidden />}{label}</span></div>
             <p className="small" style={{ margin: 0 }}>{a.text}</p>
             <Actions s={s} a={a} />
-          </article>
+          </section>
         );
       })}
 
       {partner.map((d) => (
         <article key={"pp-" + d.id} className="card alert-card info">
-          <h3 style={{ margin: 0 }}>{kitchenOf(s, d.match.kitchenId)?.name} is collecting {d.id} itself</h3>
+          <h2 style={{ margin: 0, fontSize: "var(--fs-title)" }}>{kitchenOf(s, d.match.kitchenId)?.name} is collecting {d.id} itself</h2>
           <p className="small" style={{ margin: 0 }}>Partner pickup agreed. When the kitchen has the food, mark it collected; the kitchen then does its receipt check as usual (no volunteer points).</p>
           <div className="actions"><button className="btn inline" onClick={() => kitchenCollected(d.id)}><CircleCheck size={18} aria-hidden />Kitchen has collected it</button></div>
         </article>

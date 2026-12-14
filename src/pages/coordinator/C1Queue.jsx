@@ -42,6 +42,8 @@ export default function C1Queue() {
   const waiting = s.donations.filter((d) => d.status === "info_needed");
   const blocked = s.donations.filter((d) => d.status === "blocked");
   const active = s.donations.filter((d) => ACTIVE.includes(d.status));
+  // Tester S-04 (14 Dec): after "nobody accepted", DN-0142 vanished from this screen. Listings that need a decision now come first.
+  const decide = s.donations.filter((d) => d.alert === "ladder_exhausted" || d.alert === "kitchen_declined");
   const all = s.donations.filter((d) => d.ruleResults);
   const autoPass = all.filter((d) => d.ruleResults.every((r) => resultOf(r) === "pass")).length;
   const seed = () => { seedTonight({ keepStory: !!s.donations.find((d) => d.id === "DN-0142" && d.status === "submitted") }); toast("Tonight's sample listings arrived. DN-0142 (Imesh) waits for your check."); };
@@ -57,6 +59,11 @@ export default function C1Queue() {
       </div>
 
       <h2 className="section-title row"><Clock size={20} aria-hidden />Needs a human check · most urgent first</h2>
+      {decide.length > 0 && <>
+        <h2 className="section-title" style={{ color: "var(--color-error)" }}>Needs your decision now</h2>
+        <Table s={s} list={decide} to={(d) => (d.alert === "kitchen_declined" ? `/coordinator/match/${d.id}` : "/coordinator/alerts")} action="Decide" label="Needs your decision now" />
+      </>}
+
       {queue.length ? <Table s={s} list={queue} to={(d) => `/coordinator/review/${d.id}`} action="Review" label="Needs a human check" /> : (
         <Empty icon={<Inbox size={32} className="muted" aria-hidden />} text={s.donations.length ? "Nothing waits for a check right now." : "No listings yet tonight."}>
           {!s.donations.find((d) => d.id === "DN-0142") && <button className="btn inline" onClick={seed}><Play size={18} aria-hidden />Demo: tonight's listings arrive (sample data)</button>}
@@ -89,7 +96,7 @@ export default function C1Queue() {
       <section className="demo-bar" aria-label="Demo controls">
         <h2>Demo controls (testing only)</h2>
         <div className="actions">
-          <button className="btn secondary inline" onClick={seed}><RotateCcw size={16} aria-hidden />Tonight's listings again (keeps a listing Imesh just sent)</button>
+          <button className="btn secondary inline" onClick={seed}><RotateCcw size={16} aria-hidden />Restart tonight's listings (starts DN-0142 again from the beginning; keeps a listing Imesh just sent)</button>
           <button className="btn secondary inline" onClick={() => { DEMO.skip10(); toast("Clock moved 10 minutes"); }}>Skip 10 min</button>
           <label className="switch"><input type="checkbox" checked={!!s.offline} onChange={(e) => DB.setOffline(e.target.checked)} />Offline (E6)</label>
         </div>
