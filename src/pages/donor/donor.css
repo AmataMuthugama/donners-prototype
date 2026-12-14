@@ -110,6 +110,14 @@
 /* S0: the story card is shown in the page on phones; laptops already have the side panel */
 .s0-story { border: 2px solid var(--color-brand-text); }
 .s0-story .head { display: flex; gap: 10px; align-items: center; }
+.s0-story .story-head { position: relative; }
+.s0-story .story-start { background: none; border: 0; padding: 0; margin: 0; text-align: left; color: inherit; font: inherit; cursor: pointer; }
+.s0-story .story-start::after { content: ""; position: absolute; inset: -6px; border-radius: 10px; }
+.s0-story .story-head:hover .story-start { text-decoration: underline; }
+.s0-story .story-start:focus-visible { outline: none; }
+.s0-story .story-start:focus-visible::after { outline: 3px solid var(--color-brand-text); }
+.s0-story > .btn { width: 100%; margin-top: 12px; }
+.s0-story > .link-btn { margin-top: 6px; }
 @media (min-width: 1000px) { .s0-story .story-list-wrap { display: none; } .s0-story .laptop-hint { display: block; } }
 .s0-story .laptop-hint { display: none; }
 .setting { display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 44px; }

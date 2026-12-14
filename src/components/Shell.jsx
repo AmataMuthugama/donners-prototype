@@ -129,7 +129,7 @@ export function TopBar({ role, back = "/" }) {
           aria-label={theme === "dark" ? t("common.theme_light") : t("common.theme_dark")}>
           {theme === "dark" ? <Sun size={20} aria-hidden /> : <Moon size={20} aria-hidden />}
         </button>
-        <button className="chip-btn" onClick={() => setSheet("lang")} aria-label={t("common.language")}>
+        <button className="chip-btn" onClick={() => setSheet("lang")} aria-label={short + " · " + t("common.language")}>
           {short} <ChevronDown size={14} aria-hidden />
         </button>
         <button className="icon-btn" onClick={() => setSheet("ai")} aria-label={t("ai.title")}><Info size={20} aria-hidden /></button>
