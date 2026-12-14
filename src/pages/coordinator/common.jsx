@@ -7,6 +7,7 @@ import { StoryPanel } from "../../components/StoryGuide.jsx";
 import { useDB, nowMin, toMin, fmtTime, fmtLeft, timerState } from "../../core/store.js";
 import { runTimeouts } from "../../core/ladder.js";
 import "./coord.css";
+import { usePrefs, useT } from "../../core/prefs.js";
 
 export function useTick(ms = 1000) {
   const [, set] = useState(0);
@@ -84,6 +85,8 @@ export function SimLabel() {
 // ---------- layout ----------
 export function CoordScreen({ title, sub, hero, children }) {
   const s = useDB();
+  const { lang } = usePrefs();
+  const t = useT();
   useTick();
   const { pathname } = useLocation();
   useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
@@ -104,6 +107,8 @@ export function CoordScreen({ title, sub, hero, children }) {
       <div className="console">
         <a className="skip-link" href="#main">Skip to content</a>
         <TopBar role="Coordinator console" />
+        {/* Spec: languages are for donor, kitchen and recipient screens. The console is for trained staff, in English (review 14 Dec). */}
+        {lang !== "en" && <p className="note" style={{ margin: 0, borderRadius: 0 }} lang={lang}><Info size={18} aria-hidden />{t("c.english_only")}</p>}
         <Hero title={title} sub={sub}>{hero}</Hero>
         <div className="coord-body">
           <nav className="coord-nav" aria-label="Coordinator">

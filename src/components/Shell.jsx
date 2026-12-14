@@ -24,7 +24,7 @@ export function ToastProvider({ children }) {
       {children}
       <div className="toast-wrap" role="status" aria-live="polite">
         {toast && (
-          <div className="toast" key={toast.id}>
+          <div className="toast" key={toast.id} onClick={() => setToast(null)} title="Tap to close">
             {toast.icon || <CircleCheck size={22} aria-hidden />}
             <span>{toast.message}</span>
           </div>

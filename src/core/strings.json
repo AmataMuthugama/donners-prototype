@@ -814,7 +814,8 @@
   "g1.nothing": "Nothing confirmed yet tonight.",
   "g1.pending": "On the way to a kitchen (counted once the kitchen checks it)",
   "g1.rejected": "Turned away by the kitchen (never counted)",
-  "g1.shared": "Shared screen: also linked from the donor and kitchen pages. Sample data."
+  "g1.shared": "Shared screen: also linked from the donor and kitchen pages. Sample data.",
+  "c.english_only": "The coordinator console is in English, for trained staff. Donor, volunteer, kitchen and recipient screens switch language."
  },
  "si": {
   "common.roles": "භූමිකා",
@@ -1631,7 +1632,8 @@
   "g1.nothing": "අද රෑ තවම කිසිවක් තහවුරු නැත.",
   "g1.pending": "කුස්සියකට යමින් (කුස්සිය පරීක්ෂා කළ පසු ගණන් වේ)",
   "g1.rejected": "කුස්සිය ප්‍රතික්ෂේප කළ (කිසිවිටෙක ගණන් නොවේ)",
-  "g1.shared": "පොදු තිරය: පරිත්‍යාගශීලී සහ කුස්සි පිටුවලින්ද සම්බන්ධයි. නියැදි දත්ත."
+  "g1.shared": "පොදු තිරය: පරිත්‍යාගශීලී සහ කුස්සි පිටුවලින්ද සම්බන්ධයි. නියැදි දත්ත.",
+  "c.english_only": "සම්බන්ධීකාරක පුවරුව පුහුණු කාර්ය මණ්ඩලය සඳහා ඉංග්‍රීසියෙන් පමණි. පරිත්‍යාගශීලී, ස්වේච්ඡා සේවක, කුස්සි සහ ලබන්නා තිර භාෂාව මාරු කරයි."
  },
  "ta": {
   "common.roles": "பாத்திரங்கள்",
@@ -2448,6 +2450,7 @@
   "g1.nothing": "இன்றிரவு இதுவரை எதுவும் உறுதியாகவில்லை.",
   "g1.pending": "சமையலகத்திற்குச் செல்லும் வழியில் (சமையலகம் சரிபார்த்ததும் எண்ணப்படும்)",
   "g1.rejected": "சமையலகம் நிராகரித்தது (எப்போதும் எண்ணப்படாது)",
-  "g1.shared": "பகிரப்பட்ட திரை: நன்கொடையாளர் மற்றும் சமையலகப் பக்கங்களிலிருந்தும் இணைக்கப்பட்டுள்ளது. மாதிரித் தரவு."
+  "g1.shared": "பகிரப்பட்ட திரை: நன்கொடையாளர் மற்றும் சமையலகப் பக்கங்களிலிருந்தும் இணைக்கப்பட்டுள்ளது. மாதிரித் தரவு.",
+  "c.english_only": "ஒருங்கிணைப்பாளர் பலகை பயிற்சி பெற்ற ஊழியர்களுக்காக ஆங்கிலத்தில் மட்டும். நன்கொடையாளர், தன்னார்வலர், சமையலகம், பெறுநர் திரைகள் மொழியை மாற்றும்."
  }
 }

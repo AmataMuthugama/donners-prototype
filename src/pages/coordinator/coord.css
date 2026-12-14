@@ -155,3 +155,7 @@
   .ladder li { grid-template-columns: 34px minmax(0, 1fr); }
   .ladder li > :nth-child(n+3) { grid-column: 2; justify-self: start; justify-content: flex-start !important; }
 }
+/* 200% text: plan head wraps (score badge above, label below) instead of pushing the page sideways (review 14 Dec) */
+.plan-head { flex-wrap: wrap; }
+.plan-head .grow { min-width: 0; flex-basis: 12rem; }
+.plan-head .pill { white-space: normal; }
