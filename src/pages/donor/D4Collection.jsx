@@ -2,10 +2,10 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { MapPin, Lock, CircleAlert } from "lucide-react";
-import { useDB, nowMin } from "../../core/store.js";
+import { useDB } from "../../core/store.js";
 import { useT } from "../../core/prefs.js";
 import ListShell, { Chips } from "./ListShell.jsx";
-import { useDraft, setDraft } from "./logic.js";
+import { useDraft, setDraft, slNowMin } from "./logic.js";
 
 const toHHMM = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
 const roundUp = (min) => Math.ceil(min / 5) * 5;
@@ -19,7 +19,7 @@ export default function D4Collection() {
   const p = draft?.pickup || {};
   const set = (patch) => setDraft({ pickup: { ...p, ...patch } });
   const [ready, setReady] = useState(null);
-  const pick = (k) => { setReady(k); const start = roundUp(nowMin(s)) + (k === "in30" ? 30 : k === "in60" ? 60 : 0); set({ from: toHHMM(start), to: toHHMM(start + 45) }); };
+  const pick = (k) => { setReady(k); const start = roundUp(slNowMin()) + (k === "in30" ? 30 : k === "in60" ? 60 : 0); set({ from: toHHMM(start), to: toHHMM(start + 45) }); };
   const windowBad = p.from && p.to && p.to <= p.from;
   const missing = !p.address?.trim() || !p.from || !p.to || !p.contact?.trim();
   const next = () => { setTried(true); if (!missing && !windowBad) nav("/donor/list/4"); };

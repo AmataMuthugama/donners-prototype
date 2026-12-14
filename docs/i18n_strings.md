@@ -457,6 +457,13 @@ Sinhala and Tamil are drafts, to be checked by a fluent speaker with the rest of
 | d3.repeat_note | Times and temperature are today's, so enter them fresh. | වේලාවන් සහ උෂ්ණත්වය අදට අදාළයි, එබැවින් අලුතින් දාන්න. | நேரமும் வெப்பநிலையும் இன்றையவை, எனவே புதிதாக உள்ளிடுங்கள். |
 | d3.next | Next: collection | ඊළඟ: එකතු කිරීම | அடுத்து: சேகரிப்பு |
 | d3.ai_note | Food safety uses fixed rules, never AI. | ආහාර සුරක්ෂිතතාවට ස්ථිර නීති පමණයි, AI නොවේ. | உணவுப் பாதுகாப்புக்கு நிலையான விதிகள் மட்டும், AI இல்லை. |
+| d3.sl_time | Times are Sri Lanka time · now {time} | වේලාවන් ශ්‍රී ලංකා වේලාවෙන් · දැන් {time} | நேரங்கள் இலங்கை நேரம் · இப்போது {time} |
+| d3.rules_title | When can cooked food be shared? | පිසූ ආහාර බෙදිය හැක්කේ කවදාද? | சமைத்த உணவை எப்போது பகிரலாம்? |
+| d3.rule_cooked | It is kept hot (60 °C or more) or chilled (5 °C or less), and you measured it with a thermometer. | එය උණුසුම්ව (60 °C හෝ වැඩි) හෝ ශීතලව (5 °C හෝ අඩු) තබා ඇති අතර, ඔබ උෂ්ණත්වමානයකින් එය මැන ඇත. | அது சூடாக (60 °C அல்லது அதிகம்) அல்லது குளிரூட்டி (5 °C அல்லது குறைவு) வைக்கப்பட்டு, வெப்பமானியால் அளக்கப்பட்டுள்ளது. |
+| d3.rule_2h | It is safe for 2 hours from "Kept this way since". After those 2 hours it can't be shared. | "මේ විදිහට තබා ඇත්තේ" වේලාවේ සිට පැය 2ක් ආරක්ෂිතයි. පැය 2 ගත වූ පසු එය බෙදිය නොහැක. | "இவ்வாறு வைக்கப்பட்ட நேரம்" முதல் 2 மணி நேரம் பாதுகாப்பானது. 2 மணி நேரத்திற்குப் பிறகு பகிர முடியாது. |
+| d3.rule_room | Cooked food left at room temperature can't be shared. | කාමර උෂ්ණත්වයේ තැබූ පිසූ ආහාර බෙදිය නොහැක. | அறை வெப்பநிலையில் வைத்த சமைத்த உணவைப் பகிர முடியாது. |
+| d3.rule_other | Same-day bakery food, sealed packaged food, dry rations and whole fruit can be shared today. | අද දින බේකරි ආහාර, මුද්‍රා තැබූ ඇසුරුම් ආහාර, වියළි ආහාර සහ පලතුරු අද බෙදිය හැක. | அன்றைய பேக்கரி உணவு, சீல் செய்த பொதி உணவு, உலர் உணவு, முழு பழங்களை இன்று பகிரலாம். |
+| d3.left | Safe until {time} (2 hours after {since}) · {left} | {time} දක්වා ආරක්ෂිතයි ({since} සිට පැය 2) · {left} | {time} வரை பாதுகாப்பானது ({since} முதல் 2 மணி நேரம்) · {left} |
 | coach.ok | Looks safe to share | බෙදීමට ආරක්ෂිත බව පෙනේ | பகிர பாதுகாப்பானதாகத் தெரிகிறது |
 | coach.wait | Looks safe. A coordinator also checks it. | ආරක්ෂිත බව පෙනේ. සම්බන්ධීකාරකයෙකුද එය පරීක්ෂා කරයි. | பாதுகாப்பானதாகத் தெரிகிறது. ஒருங்கிணைப்பாளரும் சரிபார்ப்பார். |
 | coach.missing | Still needed | තවම අවශ්‍යයි | இன்னும் தேவை |
@@ -476,6 +483,7 @@ Sinhala and Tamil are drafts, to be checked by a fluent speaker with the rest of
 | rule.home | Home-cooked food is not part of the pilot. | ගෙදර පිසූ ආහාර නියමු ව්‍යාපෘතියට අයත් නැත. | வீட்டில் சமைத்த உணவு முன்னோட்டத் திட்டத்தில் இல்லை. |
 | rule.missing | Please add: {list} | කරුණාකර එක් කරන්න: {list} | தயவுசெய்து சேர்க்கவும்: {list} |
 | rule.measure | Please measure the temperature with a thermometer and tick "I measured it". | කරුණාකර උෂ්ණත්වමානයකින් උෂ්ණත්වය මැන "මම එය මැන්නා" සලකුණු කරන්න. | வெப்பமானியால் வெப்பநிலையை அளந்து "நான் அளந்தேன்" என்பதைக் குறியிடுங்கள். |
+| rule.future | The time for {list} is later than now ({now}). Please check it. | {list} සඳහා වේලාව දැන් ({now}) ට වඩා පසුවයි. කරුණාකර පරීක්ෂා කරන්න. | {list} நேரம் இப்போதைய நேரத்தை ({now}) விட பிந்தியது. தயவுசெய்து சரிபார்க்கவும். |
 | rule.instead_title | What you can do instead | ඒ වෙනුවට ඔබට කළ හැකි දේ | அதற்குப் பதிலாக நீங்கள் செய்யக்கூடியவை |
 | rule.instead1 | Use it for staff meals or compost today. | අද එය සේවක ආහාරයට හෝ කොම්පෝස්ට් සඳහා යොදන්න. | இன்று அதை ஊழியர் உணவுக்கு அல்லது உரத்துக்குப் பயன்படுத்துங்கள். |
 | rule.instead2 | Next time, keep cooked food hot (60 °C or more) or chilled (5 °C or less) and list it early. | ඊළඟ වතාවේ, පිසූ ආහාර උණුසුම්ව (60 °C හෝ වැඩි) හෝ ශීතලව (5 °C හෝ අඩු) තබා ඉක්මනින් දාන්න. | அடுத்த முறை, சமைத்த உணவைச் சூடாக (60 °C அல்லது அதிகம்) அல்லது குளிர்ச்சியாக (5 °C அல்லது குறைவு) வைத்து விரைவில் பட்டியலிடுங்கள். |
@@ -517,6 +525,7 @@ Sinhala and Tamil are drafts, to be checked by a fluent speaker with the rest of
 | d5.contains | contains {list} | {list} අඩංගුයි | {list} உள்ளது |
 | d5.window | Ready {range} · {contact}, by {method} | සූදානම් {range} · {contact}, {method} මගින් | தயார் {range} · {contact}, {method} மூலம் |
 | d5.safeby_note | Cooked meal: 2 hours after it started being kept hot or chilled | පිසූ ආහාර: උණුසුම්ව හෝ ශීතලව තැබීම පටන් ගත් වේලාවේ සිට පැය 2 | சமைத்த உணவு: சூடாக அல்லது குளிர்ச்சியாக வைக்கத் தொடங்கியதிலிருந்து 2 மணி நேரம் |
+| d5.demo_clock | After you send it, the rest of the demo story runs on a demo evening clock, so the next screens show evening times. | ඔබ එය යැවූ පසු, ඩෙමෝ කතාවේ ඉතිරි කොටස සවස ඩෙමෝ ඔරලෝසුවක ක්‍රියා කරයි, එබැවින් ඊළඟ තිර සවස වේලාවන් පෙන්වයි. | நீங்கள் அனுப்பிய பிறகு, டெமோ கதையின் மீதி ஒரு மாலை டெமோ கடிகாரத்தில் ஓடும், எனவே அடுத்த திரைகள் மாலை நேரங்களைக் காட்டும். |
 | d5.human | Cooked meals are also checked by a coordinator. This usually takes a few minutes. | පිසූ ආහාර සම්බන්ධීකාරකයෙකු විසින්ද පරීක්ෂා කරයි. සාමාන්‍යයෙන් විනාඩි කිහිපයක් ගතවේ. | சமைத்த உணவை ஒருங்கிணைப்பாளரும் சரிபார்ப்பார். பொதுவாக சில நிமிடங்கள் ஆகும். |
 | d5.declare_err | Please tick the box to confirm. | කරුණාකර තහවුරු කිරීමට කොටුව සලකුණු කරන්න. | உறுதிப்படுத்த பெட்டியைக் குறியிடுங்கள். |
 | d5.sent_wait | Submitted. A coordinator is checking your cooked food. | යොමු කළා. සම්බන්ධීකාරකයෙකු ඔබේ පිසූ ආහාර පරීක්ෂා කරයි. | சமர்ப்பிக்கப்பட்டது. ஒருங்கிணைப்பாளர் உங்கள் சமைத்த உணவைச் சரிபார்க்கிறார். |

@@ -60,6 +60,7 @@ export default function D5Review() {
         <div className="card" style={{ gap: 6 }}>
           <SafeBy safeBy={check.safeBy} />
           <span className="small muted">{t("d5.safeby_note")}</span>
+          <span className="small muted">{t("d5.demo_clock")}</span>
         </div>
       )}
       {cooked && <Note>{t("d5.human")}</Note>}

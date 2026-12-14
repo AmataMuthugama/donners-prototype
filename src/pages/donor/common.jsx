@@ -52,7 +52,7 @@ export function RuleLine({ r, item }) {
     return (
       <div className="coach warning" role="status">
         <CircleAlert size={20} aria-hidden />
-        <div><strong>{t("coach.missing")}</strong><span>{r.code === "measure" ? t("rule.measure") : t("rule.missing", { list })}</span></div>
+        <div><strong>{t("coach.missing")}</strong><span>{r.code === "measure" ? t("rule.measure") : r.code === "future" ? t("rule.future", { list, now: r.vars.now }) : t("rule.missing", { list })}</span></div>
       </div>
     );
   }

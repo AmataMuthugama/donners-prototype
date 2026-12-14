@@ -60,10 +60,13 @@ function startEvening() {
   }, "Donor started a listing");
 }
 
+// The saved pickup window is kept on the demo clock; on the listing screens it is shown in Sri Lanka time
+function pickupInSLTime(p) { const by = clockShift(DB.get()); return { ...p, from: shiftHHMM(p.from, -by), to: shiftHHMM(p.to, -by) }; }
+
 export function startNew() {
   startEvening();
-  const p = donorOf(DB.get()).savedPickup;
-  saveDraft({ items: [newItem(1)], pickup: { ...p }, declared: false, open: 0, startedAt: Date.now(), repeated: false });
+  const p = pickupInSLTime(donorOf(DB.get()).savedPickup);
+  saveDraft({ items: [newItem(1)], pickup: p, declared: false, open: 0, startedAt: Date.now(), repeated: false });
 }
 
 // "Repeat last donation": items, amounts, packaging, how it is kept and allergens come back.
@@ -73,18 +76,60 @@ export function repeatLast() {
   const dn = donorOf(DB.get());
   const items = dn.lastDonation.map((x, i) => ({ ...newItem(i + 1), name: x.name, category: x.category, qty: x.qty, unit: x.unit,
     packaging: PACK_FROM_SAMPLE[x.packaging] || x.packaging, holding: x.holding, allergens: [...(x.allergens || [])] }));
-  saveDraft({ items, pickup: { ...dn.savedPickup }, declared: false, open: 0, startedAt: Date.now(), repeated: true });
+  saveDraft({ items, pickup: pickupInSLTime(dn.savedPickup), declared: false, open: 0, startedAt: Date.now(), repeated: true });
 }
 
 // ---------- the food check, live (safety coach) and on submit ----------
 export function ctxFor(s) { return { nowMin: nowMin(s), usualQty: donorOf(s).usualQty }; }
-export function liveCheck(s, items) { return checkDonation(items, ctxFor(s)); }
+// ---------- Sri Lanka time on the listing screens (Member 02, 14 Dec) ----------
+// The donor types real Sri Lanka times ("Now" = time in Colombo). The rest of the demo story runs on the
+// demo evening clock, so times are moved onto that clock (same gap from "now") when the check runs and on submit.
+export function slNowMin() {
+  const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Colombo", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+  const g = (k) => Number(parts.find((x) => x.type === k).value);
+  return (g("hour") % 24) * 60 + g("minute");
+}
+export function clockShift(s) { return nowMin(s) - slNowMin(); }
+const pad = (n) => String(n).padStart(2, "0");
+export function minToHHMM(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; }
+export function shiftHHMM(v, by) { return v ? minToHHMM(toMin(v) + by) : v; }
+function itemsOnDemoClock(items, by) {
+  return items.map((it) => ({ ...it, preparedAt: shiftHHMM(it.preparedAt, by), holdingSince: shiftHHMM(it.holdingSince, by) }));
+}
+// A time later than now (more than 5 min) is a typing mistake, so ask the donor to check it
+function futureFields(it, real) {
+  return ["preparedAt", "holdingSince"].filter((k) => {
+    if (!it[k]) return false;
+    let d = real - toMin(it[k]);
+    if (d < -12 * 60) d += 24 * 60; // made yesterday evening, listed after midnight
+    return d < -5;
+  });
+}
+function withFuture(results, items, real) {
+  return results.map((r, i) => {
+    const fut = futureFields(items[i] || {}, real);
+    return fut.length && r.result !== "blocked" ? { ...r, result: "info_needed", code: "future", fields: fut, vars: { ...r.vars, now: fmtTime(real) } } : r;
+  });
+}
+function statusOf(results) {
+  if (results.some((r) => r.result === "info_needed")) return "info_needed";
+  if (results.some((r) => r.result === "blocked")) return "blocked";
+  if (results.some((r) => r.result === "human_check")) return "submitted";
+  return "eligible";
+}
+// Live check for the listing screens: results and safe-by in Sri Lanka time
+export function liveCheck(s, items) {
+  const by = clockShift(s), real = slNowMin();
+  const c = checkDonation(itemsOnDemoClock(items, by), ctxFor(s));
+  const results = withFuture(c.results, items, real).map((r) => ({ ...r, safeByMin: r.safeByMin != null ? r.safeByMin - by : null }));
+  return { status: statusOf(results), results, safeBy: c.safeBy === "23:59" ? c.safeBy : shiftHHMM(c.safeBy, -by), nowMin: real };
+}
 
 function fill(str, vars) { return String(str || "").replace(/\{(\w+)\}/g, (_, k) => (vars[k] ?? "")); }
 function ruleText(r) {
   const en = STRINGS.en || {};
   const vars = { ...r.vars, time: r.safeByMin != null ? fmtTime(r.safeByMin) : "", list: (r.fields || []).map((f) => en["f." + f.toLowerCase()] || f).join(", ") };
-  if (r.result === "info_needed") return r.code === "measure" ? en["rule.measure"] : fill(en["rule.missing"], vars);
+  if (r.result === "info_needed") return r.code === "measure" ? en["rule.measure"] : r.code === "future" ? fill(en["rule.future"], { ...vars, now: r.vars.now }) : fill(en["rule.missing"], vars);
   return fill(en["rule." + r.code], vars) || r.code;
 }
 
@@ -98,16 +143,20 @@ export function submitListing() {
   const dr = draft;
   let result;
   DB.update((s) => {
-    const check = checkDonation(dr.items, ctxFor(s));
+    const by = clockShift(s);
+    const demoItems = itemsOnDemoClock(dr.items, by);
+    const raw = checkDonation(demoItems, ctxFor(s));
+    const results = withFuture(raw.results, dr.items, slNowMin());
+    const check = { status: statusOf(results), results, safeBy: raw.safeBy };
     const now = Date.now(), min = nowMin(s);
     const prev = s.donations.find((x) => x.id === STORY_ID);
     const tries = (prev && !prev.match ? prev.tries || 0 : 0) + 1;
     s.donations = s.donations.filter((x) => x.id !== STORY_ID);
-    const items = dr.items.map((it) => ({ ...it, qty: Number(it.qty), tempC: it.tempC === "" ? null : Number(it.tempC),
+    const items = demoItems.map((it) => ({ ...it, qty: Number(it.qty), tempC: it.tempC === "" ? null : Number(it.tempC),
       packaging: packagingLabel(it.packaging), packKey: it.packaging }));
     const d = {
       id: STORY_ID, donorId: DONOR_ID, createdAt: now, createdMin: min, tries,
-      items, pickup: { ...dr.pickup, area: dr.pickup.area || "Dehiwala" }, loadKg: loadKg(dr.items),
+      items, pickup: { ...dr.pickup, from: shiftHHMM(dr.pickup.from, by), to: shiftHHMM(dr.pickup.to, by), area: dr.pickup.area || "Dehiwala" }, loadKg: loadKg(dr.items),
       status: check.status, safeBy: check.safeBy, ruleResults: check.results.map((r) => ({ ...r, rule: ruleText(r) })),
       listingSeconds: Math.round((now - dr.startedAt) / 1000), repeated: !!dr.repeated,
       match: null, ladder: [], handover: { volunteerAt: null, kitchenAt: null }, pickupCheck: {}, receipt: [],
@@ -123,7 +172,8 @@ export function submitListing() {
       dn.lastDonation = dr.items.map((it) => ({ name: it.name, category: it.category, qty: Number(it.qty), unit: it.unit,
         packaging: it.packaging, holding: it.holding, allergens: it.allergens }));
       dn.completeListings = (dn.completeListings || 0) + 1;
-      dn.savedPickup = { ...dn.savedPickup, ...dr.pickup };
+      const by = clockShift(s);
+      dn.savedPickup = { ...dn.savedPickup, ...dr.pickup, from: shiftHHMM(dr.pickup.from, by), to: shiftHHMM(dr.pickup.to, by) };
     }, "Saved as last donation");
     clearDraft();
     seedTonight({ keepStory: true }); // tonight's other sample listings arrive in the coordinator's queue (Member 04)
