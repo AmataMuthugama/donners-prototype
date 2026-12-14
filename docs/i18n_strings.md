@@ -613,9 +613,8 @@ Sinhala and Tamil are drafts, to be checked by a fluent speaker with the rest of
 | s0.donor_text | Lotus Family Restaurant lists spare food · D1–D8 | Lotus Family Restaurant ඉතිරි ආහාර දමයි · D1–D8 | Lotus Family Restaurant மீதமுள்ள உணவைப் பட்டியலிடுகிறது · D1–D8 |
 | s0.story_title | Follow one donation | එක් පරිත්‍යාගයක් අනුගමනය කරන්න | ஒரு நன்கொடையைப் பின்தொடருங்கள் |
 | s0.story_sub | Story mode for judges and testers · 9 steps · about 4 minutes | විනිසුරුවන් සහ පරීක්ෂකයින් සඳහා කතා ආකාරය · පියවර 9 · විනාඩි 4ක් පමණ | நடுவர்கள், சோதனையாளர்களுக்கான கதை முறை · 9 படிகள் · சுமார் 4 நிமிடம் |
-| s0.story_start | Start the demo | ඩෙමෝව අරඹන්න | டெமோவைத் தொடங்கு |
-| s0.story_continue | Continue the demo · step {n} | ඩෙමෝව දිගටම කරන්න · පියවර {n} | டெமோவைத் தொடர் · படி {n} |
-| s0.story_restart | Start again from step 1 | පියවර 1 සිට නැවත අරඹන්න | படி 1-இலிருந்து மீண்டும் தொடங்கு |
+| s0.story_tap | Step {n}: tap the highlighted portal below to start | පියවර {n}: ආරම්භ කිරීමට පහත උද්දීපනය කළ ද්වාරය ඔබන්න | படி {n}: தொடங்க கீழே உள்ள முன்னிலைப்படுத்திய போர்ட்டலைத் தட்டவும் |
+| s0.story_here | Start here | මෙතැනින් අරඹන්න | இங்கே தொடங்கு |
 | s0.or_role | Or open one portal | නැත්නම් එක් ද්වාරයක් විවෘත කරන්න | அல்லது ஒரு பகுதியைத் திறக்கவும் |
 | s0.settings | Demo settings | ඩෙමෝ සැකසුම් | டெமோ அமைப்புகள் |
 | s0.lowdata | Low-data mode | අඩු දත්ත ආකාරය | குறைந்த தரவு முறை |

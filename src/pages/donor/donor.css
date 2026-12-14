@@ -116,8 +116,15 @@
 .s0-story .story-head:hover .story-start { text-decoration: underline; }
 .s0-story .story-start:focus-visible { outline: none; }
 .s0-story .story-start:focus-visible::after { outline: 3px solid var(--color-brand-text); }
-.s0-story > .btn { width: 100%; margin-top: 12px; }
-.s0-story > .link-btn { margin-top: 6px; }
+.role-card { position: relative; }
+.role-card.story-target { background: #007D5F; color: #fff; border-color: #007D5F; box-shadow: 0 0 0 4px var(--color-tint); animation: story-pulse 1.4s ease-in-out 3; }
+.role-card.story-target .muted, .role-card.story-target strong { color: #fff; }
+.role-card.story-target .ic { background: #fff; }
+.role-card.story-target svg { color: #fff; }
+.role-card.story-target .ic svg { color: #007D5F; }
+.role-card .story-badge { position: absolute; top: -10px; right: 12px; background: #fff; color: #00664D; border: 2px solid #007D5F; border-radius: 999px; padding: 2px 10px; font-size: 13px; font-weight: 700; }
+@keyframes story-pulse { 50% { box-shadow: 0 0 0 8px var(--color-tint); } }
+@media (prefers-reduced-motion: reduce) { .role-card.story-target { animation: none; } }
 @media (min-width: 1000px) { .s0-story .story-list-wrap { display: none; } .s0-story .laptop-hint { display: block; } }
 .s0-story .laptop-hint { display: none; }
 .setting { display: flex; gap: 12px; align-items: center; justify-content: space-between; min-height: 44px; }

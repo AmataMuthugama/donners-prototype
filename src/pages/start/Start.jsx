@@ -1,8 +1,9 @@
 // S0 · Start and role switcher. OWNER: Member 01 (Figma frame "S0 · Start and role switcher").
 // Story mode first (judges must follow one donation from listing to impact), then one card per portal,
 // then the demo settings: language, low-data mode and offline (E6), and Reset demo.
-import { Link, useNavigate } from "react-router-dom";
-import { ChefHat, MessageSquare, Smartphone, Store, Bike, LayoutDashboard, RotateCcw, ChevronRight, Route as RouteIcon, Info, Play } from "lucide-react";
+import { useState, useRef } from "react";
+import { Link } from "react-router-dom";
+import { ChefHat, MessageSquare, Smartphone, Store, Bike, LayoutDashboard, RotateCcw, ChevronRight, Route as RouteIcon, Info } from "lucide-react";
 import { Screen, TopBar, Hero } from "../../components/Shell.jsx";
 import { StoryList } from "../../components/StoryGuide.jsx";
 import { storySteps } from "../../core/flow.js";
@@ -15,14 +16,23 @@ export default function Start() {
   const t = useT();
   const s = useDB();
   const { lang, lowData } = usePrefs();
-  const nav = useNavigate();
-  // Member 02 (14 Dec): the "Follow one donation" card starts the demo. Fresh start = reset, then step 1 (donor).
-  // If the story is already under way, the card continues at the next step instead.
+  // Member 02 (14 Dec): tapping "Follow one donation" scrolls a little and lights up the portal for the next story step
+  // (the donor portal at the start). The person then taps that portal to begin, so they see where each step lives.
   const steps = storySteps(s);
   const nextStep = steps.find((x) => !x.done);
-  const started = steps.some((x) => x.done);
-  const startStory = () => { DB.reset(); nav(steps[0].to); };
-  const continueStory = () => nav(nextStep ? nextStep.to : steps[steps.length - 1].to);
+  const portalFor = { donor: "/donor", coordinator: "/coordinator", volunteer: "/volunteer", kitchen: "/kitchen", recipient: "/recipient/sms", impact: "/kitchen" };
+  const [guide, setGuide] = useState(false);
+  const target = guide ? portalFor[(nextStep || steps[0]).who] : null;
+  const targetRef = useRef(null);
+  const follow = () => {
+    setGuide(true);
+    setTimeout(() => {
+      const el = targetRef.current;
+      if (!el) return;
+      el.scrollIntoView({ behavior: "smooth", block: "center" });
+      el.focus({ preventScroll: true });
+    }, 50);
+  };
   // Story order. In real use each person only has their own portal (pilot finding 11 Dec: roles were unclear).
   const roles = [
     { to: "/donor", icon: <Store aria-hidden />, name: t("s0.donor"), text: t("s0.donor_text") },
@@ -42,16 +52,13 @@ export default function Start() {
             <span className="tile"><RouteIcon size={22} aria-hidden /></span>
             <span className="grow">
               <h2 id="story-h" style={{ fontSize: "var(--fs-title)" }}>
-                <button type="button" className="story-start" onClick={started ? continueStory : startStory}>{t("s0.story_title")}</button>
+                <button type="button" className="story-start" onClick={follow}>{t("s0.story_title")}</button>
               </h2>
               <span className="small muted">{t("s0.story_sub")}</span>
             </span>
             <ChevronRight size={22} color="var(--color-brand-text)" aria-hidden />
           </div>
-          <button type="button" className="btn" onClick={started ? continueStory : startStory}>
-            <Play size={18} aria-hidden /> {started ? t("s0.story_continue", { n: nextStep ? nextStep.id : steps.length }) : t("s0.story_start")}
-          </button>
-          {started && <button type="button" className="link-btn" onClick={startStory}><RotateCcw size={14} aria-hidden /> {t("s0.story_restart")}</button>}
+          {guide && <p className="pill ok story-tip" role="status" style={{ margin: "10px 0 0" }}>{t("s0.story_tap", { n: (nextStep || steps[0]).id })}</p>}
           <div className="story-list-wrap"><StoryList /></div>
           <p className="laptop-hint small muted" style={{ margin: 0 }}>{t("story.title_long")} →</p>
         </section>
@@ -66,7 +73,14 @@ export default function Start() {
             </>
           );
           if (r.soon) return <div key={r.name} className="card role-card disabled" aria-disabled="true">{body}</div>;
-          return <Link key={r.name} className="card role-card" to={r.to}>{body}</Link>;
+          const on = target === r.to;
+          return (
+            <Link key={r.name} ref={on ? targetRef : undefined} className={"card role-card" + (on ? " story-target" : "")} to={r.to}
+              aria-describedby={on ? "story-tip" : undefined}>
+              {body}
+              {on && <span id="story-tip" className="story-badge">{t("s0.story_here")}</span>}
+            </Link>
+          );
         })}
 
         <section className="card" aria-labelledby="set-h">
